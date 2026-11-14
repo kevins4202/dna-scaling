@@ -1,5 +1,9 @@
 # DNA generation scaling project
 
+## Data preparation and generation code
+
+Start with the [data-pipeline guide](docs/DATA_PIPELINES.md) and the [pipeline command interface](pipelines/README.md). It covers source downloads, GTDB genome splits, filtering, nested training streams and DNA generation. Run `python -m pipelines.data list` from the repository root.
+
 We train a controlled StripedHyena 2 model family with Savanna and evaluate DNA continuations with a frozen project CNN and a separately reproduced benchmark CNN procedure. Detector rankings are evaluator-sensitive and do not establish biological quality. The original proposal is [proposal/main.tex](proposal/main.tex); the current execution plan is [docs/PLAN.md](docs/PLAN.md).
 
 ## Current state

@@ -1,0 +1,69 @@
+{
+  "baselines": {
+    "fixed_validation_unigram_nll": 1.3862907814563172,
+    "training_target_base_counts": {
+      "A": 491946217,
+      "C": 507941857,
+      "G": 507697179,
+      "T": 492409627
+    },
+    "training_target_base_frequencies": {
+      "A": 0.24597373819276977,
+      "C": 0.2539715786672414,
+      "G": 0.25384923935405274,
+      "T": 0.2462054437859361
+    },
+    "uniform_ACGT_nll": 1.3862943611198906
+  },
+  "context_bases": 4096,
+  "data_order": "literal frozen 5M stream first, then previously unused windows ordered in seeded genome-balanced rounds",
+  "files_sha256": {
+    "data/gtdb-100m-v1/test.jsonl": "cb20fc1c093dcf23878e51923150d4e74b14fcae72827a604a91b71e89ee1682",
+    "data/gtdb-100m-v1/train-100m-coordinates.jsonl": "2b0c34818303089641f05bc766e24aa421315e85693fa3ad76b0c1f21db499dd",
+    "data/gtdb-100m-v1/train-100m.bin": "49b1ed031d09a85159ea1cadca275f747a46acac283a1afaaf8d7ef9652c45cf",
+    "data/gtdb-100m-v1/training-panel.jsonl": "e2b2641604ff13febe673787ef8a5b8861f372768733ae707593ccb2755fbb09",
+    "data/gtdb-100m-v1/validation-quick.jsonl": "5a95b625661a1709afbc3dcc73b1d226f2a8e9870a46e187309dec0f0afa32ed",
+    "data/gtdb-100m-v1/validation.jsonl": "0fedb811622531001b07d06bcf27add4eab8677da0f2ad9e7a9e1f2fb55220d2"
+  },
+  "inputs_sha256": {
+    "data/gtdb-study-v1/inventory.jsonl": "2878cfe7cb6cb79fa8eb7e4b90887935653c4160c3c162aa5f27767362bbbd7f",
+    "data/gtdb-study-v1/train-5m-coordinates.jsonl": "71d6b8fc82c047af264e197c94739c2a8e90ee3e4b9255dbbdb63b814152a84b",
+    "data/gtdb-study-v1/train-5m.bin": "68d4e77cd9c3e1119b3dd780fad057e013fec5e3c802a2ad94f39bc65506b82e",
+    "reports/gtdb-5m-lr-v1/archive-complete.json": "492b0aad90622e41fd3241bb408bcc70bddd8a7cf1d0e1f301286b6f6b233369",
+    "reports/gtdb-5m-lr-v1/dataset.json": "2baa3a97a064e275c5fbf8feb1b57c204d64326b885bcdf8ae845b5f6ca923e9",
+    "reports/gtdb-study-v1/train-genomes.jsonl": "e5bfa78271e59429dab4e9b267d908cc47b8ffaeeacc0b239f9f959e396da3dc",
+    "scripts/gtdb_100m/prepare.py": "fec79c739731d776627cc136a12951540fcf2eda4847b2571504a249c82927bf",
+    "scripts/gtdb_study/prepare.py": "d91c3ae6d8653b5d6b8c53ed56dd29e890bc45bf735019dbd154e27a3844c0eb"
+  },
+  "literal_5m_binary_prefix_sha256": "68d4e77cd9c3e1119b3dd780fad057e013fec5e3c802a2ad94f39bc65506b82e",
+  "optimizer_updates_at_32768_tokens": 61035,
+  "original_5m_prefix_bytes": 99999576,
+  "original_5m_prefix_samples": 24408,
+  "quick_validation_genomes": 64,
+  "quick_validation_windows": 512,
+  "scope": "GTDB v220 update cohort only; identical fixed heldout genomes/panels to the 5M study",
+  "screen": {
+    "duplicate_training_windows_excluded": 0,
+    "eligible_added_windows": 584067,
+    "exact_heldout_exclusions": 0,
+    "excluded_near_match_windows": 93,
+    "paf_sha256": "d85cd1e6800236d3bccff2f977b25346dbe2bed5172abeb652cf8afef842f1cf",
+    "qualifying_alignments": 93,
+    "query_windows": 584160,
+    "scope": "fixed validation/test evaluation windows; genome/species split applies to all selected data; partial homology across complete genomes is not ruled out",
+    "threshold": ">=90% query span at >=90% alignment identity, asm10 plus exact/RC 4096-base hashes"
+  },
+  "status": "DATA_READY_TRAINING_NOT_LAUNCHED",
+  "stored_bases_per_sample": 4097,
+  "study": "gtdb-100m-v1",
+  "test_genomes": 512,
+  "test_windows": 4096,
+  "train_context_tokens": 1999994880,
+  "train_genomes": 25357,
+  "train_samples": 488280,
+  "training_launched": false,
+  "validation_genomes": 512,
+  "validation_windows": 4096,
+  "windows_per_training_genome_max": 20,
+  "windows_per_training_genome_min": 17
+}

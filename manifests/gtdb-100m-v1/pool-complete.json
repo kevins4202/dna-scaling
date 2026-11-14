@@ -1,0 +1,7 @@
+{
+  "candidate_windows": 608568,
+  "original_prefix_windows_found": 24408,
+  "training_genomes": 25357,
+  "windowing_source_sha256": "d91c3ae6d8653b5d6b8c53ed56dd29e890bc45bf735019dbd154e27a3844c0eb",
+  "windows_per_genome_cap": 24
+}

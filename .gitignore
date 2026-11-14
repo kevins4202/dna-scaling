@@ -11,3 +11,7 @@ __pycache__/
 /.venv-*/
 /reports/**/*.pt
 .DS_Store
+
+# Model weights are artifacts; source and reference manifests remain versioned.
+/artifacts/**/*.pt
+/artifacts/**/*.pth

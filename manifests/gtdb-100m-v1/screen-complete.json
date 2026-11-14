@@ -1,0 +1,11 @@
+{
+  "duplicate_training_windows_excluded": 0,
+  "eligible_added_windows": 584067,
+  "exact_heldout_exclusions": 0,
+  "excluded_near_match_windows": 93,
+  "paf_sha256": "d85cd1e6800236d3bccff2f977b25346dbe2bed5172abeb652cf8afef842f1cf",
+  "qualifying_alignments": 93,
+  "query_windows": 584160,
+  "scope": "fixed validation/test evaluation windows; genome/species split applies to all selected data; partial homology across complete genomes is not ruled out",
+  "threshold": ">=90% query span at >=90% alignment identity, asm10 plus exact/RC 4096-base hashes"
+}

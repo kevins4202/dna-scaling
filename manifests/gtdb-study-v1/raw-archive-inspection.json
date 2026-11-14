@@ -1,0 +1,155 @@
+{
+  "url": "https://huggingface.co/datasets/arcinstitute/opengenome2/resolve/84d2a7e690c8bb395d1f4868822dfa031ea561c6/fasta/gtdb_v220/v220_update.tar",
+  "archive_size_bytes": 25597573120,
+  "members": [
+    {
+      "name": "v220_update",
+      "size": 0,
+      "offset": 512,
+      "is_file": false
+    },
+    {
+      "name": "v220_update/GCF_026341125.1.fasta.gz",
+      "size": 3007447,
+      "offset": 1024,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_029240935.1.fasta.gz",
+      "size": 1208665,
+      "offset": 3009024,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_030252795.1.fasta.gz",
+      "size": 962388,
+      "offset": 4218368,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_949419965.1.fasta.gz",
+      "size": 421170,
+      "offset": 5181440,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCF_905480005.1.fasta.gz",
+      "size": 938549,
+      "offset": 5603328,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_026395035.1.fasta.gz",
+      "size": 252872,
+      "offset": 6542848,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_947625305.1.fasta.gz",
+      "size": 597418,
+      "offset": 6796288,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_937981765.1.fasta.gz",
+      "size": 719119,
+      "offset": 7394304,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_947626565.1.fasta.gz",
+      "size": 395609,
+      "offset": 8114176,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_025455985.1.fasta.gz",
+      "size": 911698,
+      "offset": 8510464,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_030529655.1.fasta.gz",
+      "size": 494890,
+      "offset": 9422848,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_937870795.1.fasta.gz",
+      "size": 1404250,
+      "offset": 9918464,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCF_002749975.1.fasta.gz",
+      "size": 1824351,
+      "offset": 11323392,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_029858305.1.fasta.gz",
+      "size": 949585,
+      "offset": 13148672,
+      "is_file": true
+    },
+    {
+      "name": "v220_update/GCA_026710285.1.fasta.gz",
+      "size": 1095645,
+      "offset": 14098944,
+      "is_file": true
+    }
+  ],
+  "sample_genomes": [
+    {
+      "member": "v220_update/GCF_026341125.1.fasta.gz",
+      "member_sha256": "627f80b71aa82e2b962744cf8e48b89d6425842686013f46a06481a3b6226ef0",
+      "compressed_bytes": 3007447,
+      "DNA_bases": 10104557,
+      "contigs": 15,
+      "header_examples": [
+        "NZ_JAPEOR010000002.1 Streptomyces sp. NBC_01142 NBC_01142_10, whole genome shotgun sequence",
+        "NZ_JAPEOR010000014.1 Streptomyces sp. NBC_01142 NBC_01142_11, whole genome shotgun sequence"
+      ],
+      "GC": 0.697232545672215,
+      "non_ACGT_fraction": 0.0
+    },
+    {
+      "member": "v220_update/GCA_029240935.1.fasta.gz",
+      "member_sha256": "1a81486b3bc6e13d71da996e97deb9d5fe27baf3552bb724d39aed4ab3a7eff5",
+      "compressed_bytes": 1208665,
+      "DNA_bases": 3946469,
+      "contigs": 493,
+      "header_examples": [
+        "JARDZI010000113.1 MAG: Clostridiales bacterium isolate L_E1_T20_C_bin.95 scaffold_10040, whole genome shotgun sequence",
+        "JARDZI010000485.1 MAG: Clostridiales bacterium isolate L_E1_T20_C_bin.95 scaffold_100483, whole genome shotgun sequence"
+      ],
+      "GC": 0.3418564037435391,
+      "non_ACGT_fraction": 1.0895815981348811e-05
+    },
+    {
+      "member": "v220_update/GCA_030252795.1.fasta.gz",
+      "member_sha256": "e6d2a0f7c80076ca42ac2f1db949de89b03eec2341a87b32dc7f2120196c6a4c",
+      "compressed_bytes": 962388,
+      "DNA_bases": 3132333,
+      "contigs": 1,
+      "header_examples": [
+        "CP127080.1 Porticoccaceae bacterium LTM1 chromosome, complete genome"
+      ],
+      "GC": 0.5037130471121685,
+      "non_ACGT_fraction": 0.0
+    },
+    {
+      "member": "v220_update/GCA_949419965.1.fasta.gz",
+      "member_sha256": "ccc13cbc67df4e73d5be2635a9a4b8ffda7e7a93f1741febe98c3abe0a245dcb",
+      "compressed_bytes": 421170,
+      "DNA_bases": 1372002,
+      "contigs": 39,
+      "header_examples": [
+        "CASPAC010000001.1 MAG: Bacteroidales bacterium isolate MC-6-5_111223.19_1677754686 genome assembly, contig: NODE_15_length_156747_cov_33.129962, whole genome shotgun sequence",
+        "CASPAC010000002.1 MAG: Bacteroidales bacterium isolate MC-6-5_111223.19_1677754686 genome assembly, contig: NODE_70_length_90591_cov_29.859735, whole genome shotgun sequence"
+      ],
+      "GC": 0.6049765233578377,
+      "non_ACGT_fraction": 0.0
+    }
+  ]
+}

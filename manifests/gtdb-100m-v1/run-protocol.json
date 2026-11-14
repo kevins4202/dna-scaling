@@ -1,0 +1,75 @@
+{
+  "authorization": "User prioritized starting 100M runs, spread across GPUs/servers according to availability",
+  "batch_tokens": 32768,
+  "checkpoint_reload": "native optimizer-managed BF16 layout, reference FFT64 evaluation, unchanged <1e-6 per-window difference",
+  "comparison_limits": "Matched validation and nested training data; intermediate checkpoints use a longer cosine schedule than the completed 5M run, so differences are not attributable solely to parameter count. One training seed per LR.",
+  "context": 4096,
+  "data": "exact frozen 5M input stream first, then additional disjoint ACGT windows from the original training-only GTDB genomes",
+  "files_sha256": {
+    "configs/gtdb-100m-v1/100m-lr1e-3.yml": "8c37a84a250286596f4b9c9ab01b47e6797ea3384349d25246a249539a5daea3",
+    "configs/gtdb-100m-v1/100m-lr3e-4.yml": "176c5faf3a207e3cc2012313801985d80b4a119c01d64ff5434ef8c8edd39ac8",
+    "configs/gtdb-100m-v1/100m-lr6e-4.yml": "6370b20232bc02f332fad1ee88c6642c496033348ce8d113d425c31391a3bb69",
+    "reports/gtdb-100m-v1/dataset.json": "3b9efea9fa1c5d91b581c9e629cd1296920d4559fcad181c40eea59805cdfd4d",
+    "scripts/gpu7_env.sh": "1dc6bc59981147bab6529d19722a6ecee7db20d629463a4a70ff822d71ab6849",
+    "scripts/gtdb_100m/prepare.py": "fec79c739731d776627cc136a12951540fcf2eda4847b2571504a249c82927bf",
+    "scripts/gtdb_100m/queue_prepare.sh": "f435e6569f7b25d623db5ca6c9379009d04c46e867e81e4f03de573f47cabf49",
+    "scripts/gtdb_100m/register_training.py": "acf4fbfccc324bfda2c55c329ff7de648ce8fa13a03fd94d8f49aaa0adadfa2f",
+    "scripts/gtdb_100m/run.py": "f3a83848e7970ff1a0c243b6002eeed4b7aa9e727d17aaa8e215c0d3424ecf8f",
+    "scripts/gtdb_100m/worker.sh": "04fff153583a01bbe05153fe12a2de1bd0f33e25d11c4ce4e11e61dd4a0e6dd1",
+    "scripts/loss_budget/common.py": "36f785d31fc265f58af4c2b387d931fe794034317c1181fd6ecab598574a4152",
+    "scripts/lr_sweep/common.py": "729990c8e30ed88d81f168f363798a833b641ca2d256b022f865c1fef4168227",
+    "scripts/lr_sweep/run.py": "ef55f5043a0bb93634f099d458f0c832c7bbbe435dc2ef5b27382c44dbdbb5c4",
+    "vendor/savanna/savanna/checkpointing.py": "eb10a83a50a15b9e4eb8e4124f0be7d843627661813658c24939113c8a8d9027",
+    "vendor/savanna/savanna/model/backbone.py": "3be4ae28ea5e9e9eb60a4574daab027af30ec5d0179ae7b709b7bf7059574bfe",
+    "vendor/savanna/savanna/model/operators/hyena/hyena.py": "cd1e1ded215ce27799bc03f66127f3189d064b1dced679c042a02811ce6e8e2c",
+    "vendor/savanna/savanna/model/utils.py": "e2b0abf3c21fd4585ca7c3e8fcba6d466d372be0b8cc6a745981a02451810a8e",
+    "vendor/savanna/savanna/training.py": "11bbbd3ca71f3371952296b6497d97fb9f5e8f44f81ef68f6a6546fec71fb9e6"
+  },
+  "full_validation_updates": [
+    3051,
+    6103,
+    30518,
+    61035
+  ],
+  "initial_evaluation": "quick panel and fixed training panel; no full 512-genome initial pass",
+  "optimizer_updates": 61035,
+  "parameters": 97352024,
+  "quick_validation_updates": [
+    0,
+    610,
+    3051,
+    6103,
+    12207,
+    18311,
+    24414,
+    30518,
+    36621,
+    42725,
+    48828,
+    54932,
+    61035
+  ],
+  "resource_plan": {
+    "100m-lr1e-3": "Vivace, first idle GPU when available",
+    "100m-lr3e-4": "Presto, first idle GPU",
+    "100m-lr6e-4": "Presto, another idle GPU when available"
+  },
+  "schedule": "linear warmup then cosine decay to 10% peak",
+  "seed": 6200,
+  "study": "gtdb-100m-v1",
+  "tokens_per_trial": 1999994880,
+  "trials": {
+    "100m-lr1e-3": 0.001,
+    "100m-lr3e-4": 0.0003,
+    "100m-lr6e-4": 0.0006
+  },
+  "validation": "identical 512-genome full and 64-genome quick panels to all GTDB 5M runs; test not scored",
+  "wandb": {
+    "entity": "ksong_",
+    "group": "gtdb-100m-v1",
+    "live": true,
+    "project": "dna-scaling"
+  },
+  "warmup_updates": 610,
+  "weight_decay": 0.1
+}
