@@ -9,3 +9,13 @@ A separate process reloads each checkpoint again and replays three full-validati
 These are halfway measurements from runs whose warmup/cosine schedules were planned for approximately 100M tokens. They are not substitutes for independently scheduled training runs ending at 50M tokens.
 
 Code: `scripts/gtdb_5m_midpoint/{prepare.py,run.py,queue.sh,report.py}`. The queue uses idle Allegro GPUs 0, 1 and 7 with per-GPU and study locks. W&B scalar logging uses the already authenticated Presto account without transferring credentials.
+
+## Verified midpoint results
+
+| Peak learning rate | Validation NLL at 49.152M training tokens | Accuracy |
+|---|---:|---:|
+| 1e-4 | 1.271881581 | 39.6858% |
+| 3e-4 | 1.265549561 | 40.1626% |
+| 1e-3 | 1.263977956 | 40.2567% |
+
+All three saved-quick and fresh-process validation replays matched exactly (zero mean-NLL difference). Results are in `reports/gtdb-5m-midpoint-v1/RESULTS.md` and W&B group `gtdb-5m-midpoint-v1`. No training updates were performed.
