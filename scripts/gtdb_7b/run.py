@@ -9,6 +9,8 @@ from compat import install
 install()
 from evo2 import Evo2
 from vortex.model.model import StripedHyena
+from causal import install as install_causal_reference
+CAUSAL_REFERENCE=install_causal_reference()
 assert os.environ['CUDA_VISIBLE_DEVICES'] in ['0','1','2','7'] and torch.cuda.device_count()==1
 rank=int(os.environ.get('GTDB7B_SHARD','0'));workers=4
 assert rank in range(workers)
@@ -44,7 +46,7 @@ StripedHyena.custom_load_state_dict=checked
 wrapper=Evo2('evo2_7b_base',local_path=str(ROOT/protocol['checkpoint']),use_kernels=False)
 model=wrapper.model.eval().requires_grad_(False)
 assert wrapper.tokenizer.tokenize('ACGTN')==list(b'ACGTN') and not model.config.use_fp8_input_projections
-metadata={'load_evidence':evidence,'parameters':sum(p.numel() for p in model.parameters()),'dtype_counts':dict(collections.Counter(str(p.dtype) for p in model.parameters())),'torch':torch.__version__,'gpu':torch.cuda.get_device_name(),'physical_gpu':int(os.environ['CUDA_VISIBLE_DEVICES']),'shard':rank,'protocol_sha256':ph}
+metadata={'causal_reference':CAUSAL_REFERENCE,'load_evidence':evidence,'parameters':sum(p.numel() for p in model.parameters()),'dtype_counts':dict(collections.Counter(str(p.dtype) for p in model.parameters())),'torch':torch.__version__,'gpu':torch.cuda.get_device_name(),'physical_gpu':int(os.environ['CUDA_VISIBLE_DEVICES']),'shard':rank,'protocol_sha256':ph}
 panel=rows(DATA/'validation.jsonl');indices=[0,len(panel)//2,len(panel)-1]
 def forward(x):return model(x,inference_params_dict=None)[0]
 @torch.no_grad()
@@ -56,6 +58,16 @@ def run():
     row=panel[i];x,y,n=tensors(row);r=score(forward(x),y,n);old=previous['evaluation']['records'][i];assert old['id']==row['id'] and old['tokens']==n
     diff=abs(old['nll_sum']-r['nll_sum'])/n;assert diff<1e-6,diff;checks.append({'id':row['id'],'mean_nll_difference':diff})
   guard();write(OUT/'verification.json',{'strict_reload':metadata,'protocol_sha256':ph,'result_sha256':sha(OUT/'result.json'),'replay':checks,'optimizer_updates':0});print('FRESH_RELOAD_VERIFIED',checks,flush=True);return
+ preflight=[]
+ with reference_fft():
+  for i in indices:
+   x,y,n=tensors(panel[i]);z=forward(x);repeat=forward(x.clone());assert torch.equal(z,repeat),'Preflight exact replay failed'
+   changed=x.clone();changed[:,2048:]=changed[:,2048:].flip(-1);other=forward(changed)
+   delta=float((z[:,:2048].float().softmax(-1)-other[:,:2048].float().softmax(-1)).abs().sum(-1).max());assert delta<=1e-6,delta
+   preflight.append({'id':panel[i]['id'],'exact_replay':True,'prefix2048_max_probability_l1':delta})
+ write(OUT/f'preflight-shard{rank}.json',{'probes':preflight,'metadata':metadata,'protocol_sha256':ph})
+ print('PREFLIGHT_PASSED',rank,preflight,flush=True)
+ if os.environ.get('GTDB7B_PREFLIGHT')=='1':return
  records=[];start=time.monotonic()
  with reference_fft():
   for i,row in enumerate(panel):

@@ -21,6 +21,8 @@ done
 echo REGISTERING > logs/gtdb-7b-reference-v1/status
 .venv-evo2/bin/python scripts/gtdb_7b/prepare.py
 if [[ ! -f reports/gtdb-7b-reference-v1/result.json ]];then
+ echo PREFLIGHT > logs/gtdb-7b-reference-v1/status
+ CUDA_VISIBLE_DEVICES=7 GTDB7B_SHARD=3 GTDB7B_PREFLIGHT=1 .venv-evo2/bin/python -u scripts/gtdb_7b/run.py >> logs/gtdb-7b-reference-v1/preflight.log 2>&1
  echo EVALUATING > logs/gtdb-7b-reference-v1/status
  pids=();gpus=(0 1 2 7)
  for shard in 0 1 2 3;do
