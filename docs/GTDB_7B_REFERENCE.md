@@ -1,0 +1,23 @@
+# Released 7B evaluation on fixed GTDB validation
+
+This evaluates the frozen `evo2_7b_base` checkpoint on the exact full validation panel used by the new GTDB 5M and 100M experiments. It does not train the released model, generate DNA, score the test split, or use the CNN.
+
+The panel contains 512 genomes, eight windows per genome, and 4,096 bases per window. Each forward pass uses batch 1 and a 4,096-position input. Exactly 4,095 within-window next-base targets are scored; the appended padding target is excluded. There is no BOS, cache, lowercase weighting, or ACGT-only renormalization. The loss is FP32 full-512-vocabulary cross-entropy, summed in FP64. The primary result is the mean window loss within each genome, followed by the mean across genomes. The fixed panel has equal window counts and lengths, so the token-weighted aggregate agrees with the genome macro average up to floating-point summation differences.
+
+Runtime follows the official non-FP8 BF16 parameter policy with float64/complex128 reference FFTs, matching the established precision-controlled evaluator. Checkpoint loading verifies all required values, including the official attention Q/K/V row permutation; only unused FP8 metadata and an exactly redundant tied output embedding are permitted extra keys. No checkpoint weights or kernels are modified.
+
+Every window is saved atomically with the input protocol hash. Completion additionally requires finite logits, CE agreement with independent FP64 logsumexp within 2e-6, three exact-repeat/suffix-causality probes, checkpoint hash integrity, and a separate process reloading and replaying three windows with less than 1e-6 mean NLL difference. A separate completion step reconstructs the aggregate from the saved window records.
+
+Commands on Allegro:
+
+```bash
+bash scripts/gtdb_7b/queue.sh
+```
+
+The worker holds research, distance-study, study, and physical-GPU-0/1/2/7 locks. It assigns original window indices modulo four to independent workers; every forward remains batch 1. Three common probe windows verify agreement across all four GPUs within the same 1e-6 per-window mean-NLL limit. It uses the existing isolated `.venv-evo2`, existing verified checkpoint, and pinned Evo2/Vortex sources. Artifacts are in `reports/gtdb-7b-reference-v1`; logs are in `logs/gtdb-7b-reference-v1`. The protocol binds the evaluator source and exact validation-panel hashes to the existing 100M dataset manifest.
+
+The initial single-GPU execution was preserved under `single-gpu-execution-archive` before registering four independent shards to shorten the wall time. Its records are retained as evidence; the four-shard run re-scores the complete unchanged panel.
+
+A pre-evaluation attempt failed because the value checker had not accounted for the official attention row permutation. No windows were scored. Its protocol, source, and failure log are preserved under `pre-evaluation-loader-check-failure`; the corrected check verifies the precise official transformation, with no relaxed tolerance.
+
+This is an external pretrained reference. Its pretraining history and token budget differ, and its pretraining may include these GTDB genomes. The same evaluation calculation does not establish a controlled comparison of parameter count or guarantee heldout data for 7B. The 100M models are still training, and their intermediate checkpoints also use a different cosine schedule from the completed 5M trials.
