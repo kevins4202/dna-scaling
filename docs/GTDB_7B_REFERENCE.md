@@ -23,3 +23,15 @@ A pre-evaluation attempt failed because the value checker had not accounted for 
 This is an external pretrained reference. Its pretraining history and token budget differ, and its pretraining may include these GTDB genomes. The same evaluation calculation does not establish a controlled comparison of parameter count or guarantee heldout data for 7B. The 100M models are still training, and their intermediate checkpoints also use a different cosine schedule from the completed 5M trials.
 
 The first complete FFT-medium pass failed the unchanged suffix-causality check (maximum prefix probability L1 0.0390 versus limit 1e-6). Its protocol, source, all 4,096 window records, and failure logs are preserved under `rejected-fft-causality` and the study logs. These scores are not accepted benchmark results. Layer hooks localized the first discrepancy to a medium convolution. Disabling TF32/cuDNN or rounding inverse-FFT output to FP32 did not fix it. The equivalent direct FP64 medium filter produced exactly zero prefix probability difference on all three prespecified probes. An independent explicit lag-sum test verifies kernel orientation, D skip, output dtype, and exact prefix invariance. The corrected protocol requires preflight probes before any window scoring, then re-scores the entire fixed panel and retains the original completion/reload limits.
+
+## Verified results: fixed GTDB validation comparison (November 15, 2026)
+
+All rows use the same 4,096 windows from 512 genomes and the same ordinary full-512-vocabulary next-base cross-entropy calculation. Lower loss is better.
+
+| Model | Training exposure at checkpoint | Validation NLL (nats) | Next-base accuracy |
+|---|---:|---:|---:|
+| 5M (best completed GTDB trial) | 0.100B | 1.2545 | 40.98% |
+| 100M (6e-4; training continues) | 1.000B | 1.2195 | 43.34% |
+| Released Evo 2 7B base | External pretraining | 0.8434 | 63.17% |
+
+The 100M value is an intermediate 1B-token checkpoint, not its final 2B-token result. The released model has a different pretraining history/budget, and these GTDB genomes may occur in its pretraining. This is a matched evaluation, not controlled parameter-only scaling. The 7B evaluator required a recorded direct FP64 medium-convolution reference to pass causal checks; weights, windows, loss, and acceptance thresholds are unchanged. Cross-GPU agreement, exact repeatability, causality probes, and independent checkpoint reload passed. See [evaluation details](GTDB_7B_REFERENCE.md).

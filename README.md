@@ -6,6 +6,18 @@ Start with the [data-pipeline guide](docs/DATA_PIPELINES.md) and the [pipeline c
 
 We train a controlled StripedHyena 2 model family with Savanna and evaluate DNA continuations with a frozen project CNN and a separately reproduced benchmark CNN procedure. Detector rankings are evaluator-sensitive and do not establish biological quality. The original proposal is [proposal/main.tex](proposal/main.tex); the current execution plan is [docs/PLAN.md](docs/PLAN.md).
 
+## Fixed GTDB validation comparison (November 15, 2026)
+
+All rows use the same 4,096 windows from 512 genomes and the same ordinary full-512-vocabulary next-base cross-entropy calculation. Lower loss is better.
+
+| Model | Training exposure at checkpoint | Validation NLL (nats) | Next-base accuracy |
+|---|---:|---:|---:|
+| 5M (best completed GTDB trial) | 0.100B | 1.2545 | 40.98% |
+| 100M (6e-4; training continues) | 1.000B | 1.2195 | 43.34% |
+| Released Evo 2 7B base | External pretraining | 0.8434 | 63.17% |
+
+The 100M value is an intermediate 1B-token checkpoint, not its final 2B-token result. The released model has a different pretraining history/budget, and these GTDB genomes may occur in its pretraining. This is a matched evaluation, not controlled parameter-only scaling. The 7B evaluator required a recorded direct FP64 medium-convolution reference to pass causal checks; weights, windows, loss, and acceptance thresholds are unchanged. Cross-GPU agreement, exact repeatability, causality probes, and independent checkpoint reload passed. See [evaluation details](docs/GTDB_7B_REFERENCE.md).
+
 ## Current state
 
 | Component | State |
