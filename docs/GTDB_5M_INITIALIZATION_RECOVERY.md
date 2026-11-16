@@ -15,3 +15,7 @@ The original protocol `cc9a2f1c9df8bc53827586a3efd8aa8f80da479eb13f23da1309696e7
 The worker holds a per-GPU lock, the original study queue lock, and a recovery lock. Fresh-process final full-validation checkpoint verification remains scheduled after training with the original per-window mean-NLL limit below 1e-6. The original failed marker on Presto is retained until verified completion, preventing the old queue from duplicating this run.
 
 Artifacts: `reports/gtdb-5m-init-recovery-v1`; logs: `logs/gtdb-5m-init-recovery-v1`; training output: `reports/gtdb-5m-lr-wd-v1/5m-lr3e-3-wd1e-1`. The existing W&B login on Vivace is used without credential transfer.
+
+## Verified outcome
+
+The recovered trial completed all 3,051 updates and 99,975,168 targets. Final full-validation genome-macro NLL is **1.2544454919506505**, with accuracy **0.4095794342376374**. Independent native checkpoint reload reproduced every full-validation window with zero mean-NLL difference, below the unchanged1e-6 limit. W&B run `3c45ff96de00bbac` records training and verification.

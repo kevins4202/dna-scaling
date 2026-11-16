@@ -18,3 +18,18 @@ Execution: one idle Presto GPU, acquired when free; all three runs execute seque
 W&B project: https://forge.coreweave.com/wandb/ksong_/dna-scaling . New group: gtdb-5m-lr-wd-v1. Original control: https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/8249231658e66359 .
 
 Sources: scripts/gtdb_lr_wd/ and configs/gtdb-5m-lr-wd-v1/. Registered inputs/control: reports/gtdb-5m-lr-wd-v1/. Current execution state: logs/gtdb-5m-lr-wd-v1/status on Presto. The original study, datasets, checkpoints and results are preserved. This remains one seed per cell; the comparison does not quantify training-seed variability.
+
+## Verified completion after initialization recovery
+
+All four factorial cells now have verified final results at 99,975,168 training targets on the same full 512-genome GTDB validation panel. The original 1e-3 / decay0.1 run is reused as the control.
+
+| Peak LR | Weight decay | Final validation NLL |
+|---|---:|---:|
+| 1e-3 | 0.1 | 1.256293853 |
+| 1e-3 | 0.01 | 1.256302409 |
+| 3e-3 | 0.1 | 1.254445492 |
+| 3e-3 | 0.01 | 1.254494146 |
+
+The recovered 3e-3 / decay0.1 run completed on Vivace GPU7, and native final-checkpoint replay had exactly zero per-window mean-NLL difference. Its original failed attempt remains archived. The historical differing initial state was not saved and could not be reconstructed; the successful recovery pins an exact original-control-matching zero-update native checkpoint, with strict parameter, optimizer-master and original initial-validation replay checks. See [recovery details](GTDB_5M_INITIALIZATION_RECOVERY.md). Live/final W&B record: https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/3c45ff96de00bbac .
+
+The two weight-decay choices are essentially tied at each LR. The higher-LR cells have slightly lower validation loss than the controls. This is one seed per cell; tiny differences do not establish a robust preference between weight-decay settings. No test-set scores were used.
