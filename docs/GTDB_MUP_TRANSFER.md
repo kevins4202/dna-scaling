@@ -31,3 +31,5 @@ PID3006353 on Presto was verified alive with W&B connected and status WAITING_FO
 Three CPU tests passed locally and on Presto: parent-preflight blocking, dependency/verification integrity and final-loss selection, and the width512 runner geometry/base-width contract. Scientific source/config parity was checked before queue launch.
 
 Sources: scripts/gtdb_mup_transfer/. Configs: configs/gtdb-25m-mup-transfer-v1/. Receipts: reports/gtdb-25m-mup-transfer-v1/. Both parent and transfer protocols remain versioned; this queue does not modify the frozen5M implementation.
+
+Parent coordinate correction (2026-11-19): the5M harness now follows the registered31-update warmup and checks33 updates through peak LR, retaining the4.0 threshold. The transfer queue was re-registered with the corrected parent source; prior registration is retained in `pre-training-parent-repair-1`. The transfer wrapper retains its original smoke namespace. No25M science settings or full-grid authorization changed.

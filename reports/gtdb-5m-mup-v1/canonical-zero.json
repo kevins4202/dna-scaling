@@ -1,0 +1,15 @@
+{
+  "optimizer_updates": 0,
+  "parameter_count": 5223358,
+  "parameter_buffer_sha256": "d34f81022c84ffaf8d8c5639b4492c8a54c4744cbf88e4d9c4afb8f87d7c0715",
+  "fp32_masters_sha256": "c75ad79aec04dec22efb34f2466a6cd4bd9c25cb154aff4f8bbcdf79b45c4bcf",
+  "checkpoint_dir": "checkpoints/gtdb-5m-mup-v1/canonical-zero",
+  "files_sha256": {
+    "checkpoints/gtdb-5m-mup-v1/canonical-zero/global_step0/mp_rank_00_model_states.pt": "a9ddbfa4c1fb1dea3549bf4347d18ffd7dea8565705635d5781d50f6f9a2815c",
+    "checkpoints/gtdb-5m-mup-v1/canonical-zero/global_step0/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt": "21e9b32584082658e3c79bb2d0d94067870fd3234862f4d1b69a11a646f3079b"
+  },
+  "protocol_sha256": "e52607eaf013ec478a08d709b6e3353cc3b72631f5aff1aa4fc4b5866c8d7778",
+  "carried_forward_from_protocol_sha256": "eb0ea7eed0ada17dca1de676e5c06209ecea23d780aa4f7224510e7ea530b5d7",
+  "original_receipt_sha256": "46aa55a87e8f6f6c4d8a0b5977b23d4e6688a3953073eba0a712704a8179f939",
+  "reason": "Coordinate harness correction only; unchanged initialization, masters, optimizer and RNG checkpoint blobs verified byte-identical"
+}

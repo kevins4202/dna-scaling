@@ -3,7 +3,7 @@
   "registered_utc": "2026-11-19T19:12:33.993455+00:00",
   "authorization": "Queue25M transfer comparison after both5M \u03bcP runs finish; W&B; multipleGPUs permitted; no full-grid launch until explicit user confirmation",
   "parent_study": "gtdb-5m-mup-v1",
-  "parent_protocol_at_registration": "eb0ea7eed0ada17dca1de676e5c06209ecea23d780aa4f7224510e7ea530b5d7",
+  "parent_protocol_at_registration": "e52607eaf013ec478a08d709b6e3353cc3b72631f5aff1aa4fc4b5866c8d7778",
   "parent_critical_files_sha256": {
     "scripts/gtdb_mup/adapter.py": "46d75217bcd091f203530d8b6ab6660b00514d9c44383ccfc56c3afe78396c57",
     "configs/gtdb-5m-mup-v1/5m-lr1e-3.yml": "ccfe20d5fb582e6c646037468380f9d5de62224a495feed5c2830884aef70ad3",
@@ -62,16 +62,16 @@
     "reports/gtdb-5m-mup-v1/native-template-shapes.json": "f8180ee42d882a44c45f64ed151f4848d20006aac6b6b02da2af9c9aaa36091e",
     "scripts/gtdb_250m/run.py": "b98bfe527025ee44df086b26d79d9298beac0c009b0834ad133b09b4f38e875d",
     "scripts/gtdb_mup/adapter.py": "46d75217bcd091f203530d8b6ab6660b00514d9c44383ccfc56c3afe78396c57",
-    "scripts/gtdb_mup/freeze.py": "3e38c134b0ca9af4424b9f2dae569bec1390532fc1c2f9a94ca0c7384460bdd0",
-    "scripts/gtdb_mup/launcher.py": "3333efb84e6513ed7d4ec1601cc8fd2f6a71ae871a158364621576b06c8a37aa",
-    "scripts/gtdb_mup/preflight.py": "68b4ac85f80dec872ef1aaa3b467cd5d61f1d74c02edb6ffce884dc56bee822b",
+    "scripts/gtdb_mup/freeze.py": "5fef67b557207f950fb38d32450c8d75d02a6005f7869fc9fff97e621082e0cb",
+    "scripts/gtdb_mup/launcher.py": "ca8d804b11c495a20737fee3176b636e7bba0d329f6d796e7fabb5287b5b71f3",
+    "scripts/gtdb_mup/preflight.py": "37f73e6ee59e778977fc303504eadbcea759928010c39329ad6c93ae8498012f",
     "scripts/gtdb_mup/queue.sh": "5e23ae58ca74f536617a825729fadef4fa4a2743f8933ebfc7a65414ffb3f0e4",
-    "scripts/gtdb_mup/run.py": "2f20bcb63a9f793194f4cd34abef04d2291e4f7787db921afebae0f457c6f648",
+    "scripts/gtdb_mup/run.py": "a57f26ebc6ce9284b9d32f9aa58a6946acdeec4617c001acaaccee98d3d491dd",
     "scripts/gtdb_mup_transfer/launcher.py": "3dd3ea591f78790b711e5409cd394d8db3a3049a727a66dfe071ee0e3625dcb1",
     "scripts/gtdb_mup_transfer/policy.py": "6f27bc601df9f909924a74dbe4d74ad4b25ad1f2f8384d518156a24adee354d2",
     "scripts/gtdb_mup_transfer/queue.sh": "884e4522e65203641658766379dc907d376c8951ec87592b0b02c0a3caf72b49",
     "scripts/gtdb_mup_transfer/report.py": "545d8257a36aaba5e84b5ee9ba907b503ba85cbd2eae2909c5ffe1cffc9bc87e",
-    "scripts/gtdb_mup_transfer/run.py": "e934950aa8208882ed1aaeec12cae7ed564b4dfb46646fc3f19f70efeb89eb7f",
+    "scripts/gtdb_mup_transfer/run.py": "6cff4e5e2c7950020f3bb6baa23d1d8dd1e4f9956475ef0bf45690e44e3dc050",
     "scripts/gtdb_study/create_splits.py": "a772b4d99a9b0d2465eee805f1c97322a03e99db673f2abcbd264c7f6440be02",
     "scripts/gtdb_study/finish.py": "0227c17bfda4376f8ad440cd2907c24600e74fab5c56bc446cbc3e8e92cf2b11",
     "scripts/gtdb_study/freeze.py": "c6ed803bf5eb8b7e07c85d90c9d3d2c3d67233f3e0207f6c67c717e78eb5129f",
@@ -84,7 +84,7 @@
     "scripts/loss_budget/common.py": "36f785d31fc265f58af4c2b387d931fe794034317c1181fd6ecab598574a4152",
     "scripts/lr_sweep/common.py": "729990c8e30ed88d81f168f363798a833b641ca2d256b022f865c1fef4168227",
     "scripts/lr_sweep/run.py": "ef55f5043a0bb93634f099d458f0c832c7bbbe435dc2ef5b27382c44dbdbb5c4",
-    "tests/test_gtdb_mup.py": "42893da4ea3c3112dc3d1eb28395e7512d31739aa2dfc790d9df71b8043e6d88",
+    "tests/test_gtdb_mup.py": "1bca5b3ef4a5be981a9065bad5845d31946983cdd4d592e89e596081c7fbcb89",
     "tests/test_gtdb_mup_transfer.py": "bad9640a716dfa330e04ca1e5c4f00e708e5d7e3d9401e3f6b88ac69e50560c0",
     "third_party/mup/LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
     "third_party/mup/UPSTREAM.json": "63b227e221413f2572e1adcbfda82799d44facf3b137938ca1098965a49781bd",
@@ -101,5 +101,10 @@
     "vendor/savanna/savanna/training.py": "11bbbd3ca71f3371952296b6497d97fb9f5e8f44f81ef68f6a6546fec71fb9e6",
     "reports/gtdb-25m-mup-transfer-v1/native-template-shapes.json": "f8180ee42d882a44c45f64ed151f4848d20006aac6b6b02da2af9c9aaa36091e",
     "reports/gtdb-25m-mup-transfer-v1/dataset.json": "2baa3a97a064e275c5fbf8feb1b57c204d64326b885bcdf8ae845b5f6ca923e9"
+  },
+  "correction": {
+    "old_protocol_sha256": "e505a1543d4c56032f8166067a83fddf123bda0b347fefc1b15e380eae27bfb1",
+    "reason": "Rebind corrected parent coordinate harness and isolated smoke namespace; transfer science recipe unchanged",
+    "registered_utc": "2026-11-19T20:36:33.935896+00:00"
   }
 }

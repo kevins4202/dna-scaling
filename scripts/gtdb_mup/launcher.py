@@ -72,9 +72,9 @@ def main():
       if not launch('coord',f'coord-w{width}',seed):return
    if not (OUT/'canonical-zero.json').exists():
     if not launch('capture','5m-lr1e-3'):return
-   if not (OUT/'smoke-5m-lr1e-3/step2-checkpoint.json').exists():
+   if not (OUT/'smoke-recipe33-5m-lr1e-3/step2-checkpoint.json').exists():
     if not launch('smoke','5m-lr1e-3'):return
-   if not (OUT/'smoke-5m-lr1e-3/complete.json').exists():
+   if not (OUT/'smoke-recipe33-5m-lr1e-3/complete.json').exists():
     if not launch('smoke-verify','5m-lr1e-3'):return
    from preflight import assess
    result=assess();run.summary['native_preflight_passed']=True;run.summary['maximum_activation_ratio']=result['maximum_activation_ratio']

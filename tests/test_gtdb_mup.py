@@ -73,4 +73,14 @@ class Tests(unittest.TestCase):
   opt.step();buffer=io.BytesIO();torch.save(opt.state_dict(),buffer);buffer.seek(0);opt.load_state_dict(torch.load(buffer,weights_only=False))
   adapter.apply_lr(opt.param_groups,.001)
   self.assertEqual(sorted({g['lr'] for g in opt.param_groups}),[.0005,.001])
+ def test_coordinate_harness_uses_science_schedule_through_peak(self):
+  import ast
+  source=(Path(__file__).resolve().parents[1]/'scripts/gtdb_mup/run.py').read_text()
+  tree=ast.parse(source)
+  assignments={n.targets[0].id:n.value for n in ast.walk(tree) if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ['end','base_lr']}
+  self.assertIsInstance(assignments['base_lr'],ast.Call)
+  self.assertEqual(assignments['base_lr'].func.attr,'scheduled_base_lr')
+  self.assertEqual(assignments['end'].body.value,33)
+  self.assertAlmostEqual(adapter.scheduled_base_lr(1,.003),.003/31)
+  self.assertAlmostEqual(max(adapter.scheduled_base_lr(s,.003) for s in range(1,34)),.003)
 if __name__=='__main__':unittest.main()

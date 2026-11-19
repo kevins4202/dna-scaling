@@ -1,15 +1,6 @@
 {
-  "host": "presto",
-  "pid": 2964264,
-  "queued_utc": "2026-11-19T18:56:22.529248+00:00",
-  "candidate_gpus": [
-    2,
-    3,
-    4,
-    6
-  ],
-  "correction": "pre-training-repair-1",
-  "source_parity_verified": true,
-  "cpu_tests_passed": 5,
-  "no_shared_environment_changes": true
+  "pid": 3177156,
+  "started_utc": "2026-11-19T20:37:06.085278+00:00",
+  "script": "scripts/gtdb_mup/queue.sh",
+  "reason": "Warmup-faithful coordinate gate correction, original thresholds retained"
 }

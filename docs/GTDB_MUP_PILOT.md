@@ -18,11 +18,11 @@ Attention uses1/32 softmax scaling on the actual FlashAttention module. Updating
 
 ## Queue gates and verification
 
-Four CPU tests passed on Vivace: full parameter-role audit at widths224/384/512, equality with officialMuAdamW per-parameter LR/WD, scheduler/native-state-style optimizer restoration preserving ratios, and actual attention-scale configuration. These are implementation tests, not proof of hyperparameter transfer.
+Six CPU tests now pass on Presto, including a regression that requires the coordinate harness to use the science scheduler through peak LR. The original tests cover: full parameter-role audit at widths224/384/512, equality with officialMuAdamW per-parameter LR/WD, scheduler/native-state-style optimizer restoration preserving ratios, and actual attention-scale configuration. These are implementation tests, not proof of hyperparameter transfer.
 
-Queue process: one worker on Vivace; waits for an entirely idle GPU among5,6,7 with study and per-GPU locks. Existing250M/500M remain stopped. Before science runs:
+Queue process: one worker on Presto; waits for an entirely idle GPU among2,3,4,6 with study and per-GPU locks. Existing250M/500M remain stopped. Before science runs:
 
-1. Three-update coordinate diagnostics at widths224,384,512 and seeds6200/6201, at baseLR3e-3. Record activation magnitudes and representative weight updates. Coarse gate: finite positive activations, maximum/minimum mean activation ratio across widths at most4 for each observed layer/step; nonzero hidden-matrix updates. Passing is a finite-width sanity check, not a guarantee of optimum-LR transfer.
+1. 33-update coordinate diagnostics at widths224,384,512 and seeds6200/6201, with peak baseLR3e-3 and the exact science31-update warmup/cosine schedule, including peak update31 and two subsequent updates. Record activation magnitudes and representative weight updates. Coarse gate: finite positive activations, maximum/minimum mean activation ratio across widths at most4 for each observed layer/step; nonzero hidden-matrix updates. Passing is a finite-width sanity check, not a guarantee of optimum-LR transfer.
 2. Capture a fresh native zero-update state for width224.
 3. Two-update smoke and separate-process native reload/full two-window replay with per-window NLL difference below1e-6.
 4. Only after all gates pass, run1e-3 then3e-3 sequentially to100M targets and independently reload/replay each final full-validation panel before marking completion.
@@ -46,3 +46,11 @@ The isolated adapter now omits only that unit input multiplier. Input embedding 
 The old Vivace queue is inactive and disabled by its STOP marker. Exactly one corrected queue was started on Presto, PID2964264, using its existing W&B login and CUDA toolkit. Candidate GPUs2,3,4,6; GPU0 is not used. GPU2 was acquired and the first native coordinate case (width224,seed6200) completed all3 optimizer updates successfully. Remaining native preflight and bothscience runs proceed sequentially; no science result is claimed yet.
 
 Current W&B queue: https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/255cafbf39570601 . Current first coordinate check: https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/7bcbbbd35dd2c107 . Original Vivace tracker remains a failed historical attempt, not current status.
+
+## Coordinate harness correction, 2026-11-19
+
+The original coordinate harness bypassed warmup and applied peak3e-3 from update1,31 times the science first-update LR. This produced the failed9.100805 activation ratio. No science run had begun. A controlled A/B retained the same initial parameter/buffer and FP32-master hashes, optimizer, data, precision and fixed4.0 ratio limit. Immediate-peak cold start reproduced instability; all6 scheduled width/seed cases completed33 updates with finite losses1.3113–1.3452. Maximum pooled activation ratio across all observed layers and33 steps was1.692016; worst single-seed ratio1.972507. This supports a harness/recipe mismatch. It does not establish empirical LR transfer.
+
+The production harness now calls the science scheduler without a coordinate-mode bypass and tests33 updates instead of3. The4.0 activation criterion and1e-6 reload criterion are unchanged. Adapter math, initialization, science LRs,3051-update budget, optimizer, data and validation are unchanged. Failed source/protocols and diagnostic evidence are preserved under `reports/gtdb-5m-mup-v1/pre-training-repair-2` and `reports/gtdb-mup-coordinate-diagnosis-v1`. Diagnostic scripts were executed against the preserved pre-correction source snapshot; their original protocol hashes remain unchanged.
+
+The original zero-update checkpoint blobs were hash-verified and carried forward with an explicit receipt, including FP32 optimizer masters and RNG. A fresh smoke uses `smoke-recipe33-5m-lr1e-3`, preserving old smoke/checkpoint evidence. The dependent25M queue was paused and re-registered against the corrected parent source. It still requires both verified5M endpoints; full-grid launch remains disabled pending explicit confirmation.

@@ -1,17 +1,6 @@
 {
-  "host": "presto",
-  "pid": 3006353,
-  "queued_utc": "2026-11-19T19:15:16.622668+00:00",
-  "source_parity_verified": true,
-  "dependency": "both5M verified endpoints and passed5M \u03bcP preflight",
-  "maximum_parallel_science_gpus": 2,
-  "gpu_candidates": [
-    2,
-    3,
-    4,
-    6
-  ],
-  "gpus_reserved_while_waiting_for_parent": 0,
-  "full_grid_launch_allowed": false,
-  "full_grid_requires_explicit_user_confirmation": true
+  "pid": 3177158,
+  "started_utc": "2026-11-19T20:37:06.088868+00:00",
+  "script": "scripts/gtdb_mup_transfer/queue.sh",
+  "reason": "Warmup-faithful coordinate gate correction, original thresholds retained"
 }

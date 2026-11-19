@@ -1,0 +1,1056 @@
+{
+  "diagnosis": "Coordinate harness bypassed the science31-update warmup and applied peakLR from update1.",
+  "old_failed_gate_ratio": 9.100805382255679,
+  "activation_ratio_limit_unchanged": 4.0,
+  "actual_schedule_cases": [
+    {
+      "width": 224,
+      "seed": 6200,
+      "last_loss": 1.3139230012893677,
+      "last_gradient_norm": 1.3516422510147095
+    },
+    {
+      "width": 224,
+      "seed": 6201,
+      "last_loss": 1.3112905025482178,
+      "last_gradient_norm": 1.1137548685073853
+    },
+    {
+      "width": 384,
+      "seed": 6200,
+      "last_loss": 1.3184453248977661,
+      "last_gradient_norm": 1.1942176818847656
+    },
+    {
+      "width": 384,
+      "seed": 6201,
+      "last_loss": 1.3452377319335938,
+      "last_gradient_norm": 2.7227742671966553
+    },
+    {
+      "width": 512,
+      "seed": 6200,
+      "last_loss": 1.3176192045211792,
+      "last_gradient_norm": 0.901192307472229
+    },
+    {
+      "width": 512,
+      "seed": 6201,
+      "last_loss": 1.325369119644165,
+      "last_gradient_norm": 1.0991562604904175
+    }
+  ],
+  "actual_schedule_updates_per_case": 33,
+  "pooled_maximum_activation_ratio": 1.692015824299633,
+  "single_seed_maximum_activation_ratio": 1.9725074783319507,
+  "actual_schedule_all_original_ratio_checks_pass": true,
+  "actual_schedule_extended_through_peak_update31": true,
+  "matched_initial_parameters_and_buffers": true,
+  "matched_fp32_masters": true,
+  "matched_first_forward_loss": 5.387641906738281,
+  "cold_first3_losses": [
+    5.387641906738281,
+    5.980832099914551,
+    5.084816932678223
+  ],
+  "scheduled_first3_losses": [
+    5.387641906738281,
+    4.661673545837402,
+    3.6527645587921143
+  ],
+  "scheduled_last_loss": 1.3452377319335938,
+  "first_update_LR_ratio_cold_over_science": 31,
+  "ratios": [
+    {
+      "module": "logits",
+      "step": 1,
+      "ratio": 1.4981217933095712
+    },
+    {
+      "module": "logits",
+      "step": 2,
+      "ratio": 1.499288525878393
+    },
+    {
+      "module": "logits",
+      "step": 3,
+      "ratio": 1.4940400518436134
+    },
+    {
+      "module": "logits",
+      "step": 4,
+      "ratio": 1.473585821603151
+    },
+    {
+      "module": "logits",
+      "step": 5,
+      "ratio": 1.4214971260928089
+    },
+    {
+      "module": "logits",
+      "step": 6,
+      "ratio": 1.3745839119729812
+    },
+    {
+      "module": "logits",
+      "step": 7,
+      "ratio": 1.3070931306954254
+    },
+    {
+      "module": "logits",
+      "step": 8,
+      "ratio": 1.2358549035281416
+    },
+    {
+      "module": "logits",
+      "step": 9,
+      "ratio": 1.1903564433924272
+    },
+    {
+      "module": "logits",
+      "step": 10,
+      "ratio": 1.1480269956992266
+    },
+    {
+      "module": "logits",
+      "step": 11,
+      "ratio": 1.1142992512883947
+    },
+    {
+      "module": "logits",
+      "step": 12,
+      "ratio": 1.080069136021657
+    },
+    {
+      "module": "logits",
+      "step": 13,
+      "ratio": 1.0714957378142562
+    },
+    {
+      "module": "logits",
+      "step": 14,
+      "ratio": 1.0617659774705368
+    },
+    {
+      "module": "logits",
+      "step": 15,
+      "ratio": 1.051617643838566
+    },
+    {
+      "module": "logits",
+      "step": 16,
+      "ratio": 1.0524114750267304
+    },
+    {
+      "module": "logits",
+      "step": 17,
+      "ratio": 1.067362919933861
+    },
+    {
+      "module": "logits",
+      "step": 18,
+      "ratio": 1.0677953457972802
+    },
+    {
+      "module": "logits",
+      "step": 19,
+      "ratio": 1.083250560904255
+    },
+    {
+      "module": "logits",
+      "step": 20,
+      "ratio": 1.0596301085044149
+    },
+    {
+      "module": "logits",
+      "step": 21,
+      "ratio": 1.0652691361741313
+    },
+    {
+      "module": "logits",
+      "step": 22,
+      "ratio": 1.063935221488333
+    },
+    {
+      "module": "logits",
+      "step": 23,
+      "ratio": 1.0628795365488946
+    },
+    {
+      "module": "logits",
+      "step": 24,
+      "ratio": 1.0533342770428082
+    },
+    {
+      "module": "logits",
+      "step": 25,
+      "ratio": 1.058562629773848
+    },
+    {
+      "module": "logits",
+      "step": 26,
+      "ratio": 1.055251232636816
+    },
+    {
+      "module": "logits",
+      "step": 27,
+      "ratio": 1.0771158369859242
+    },
+    {
+      "module": "logits",
+      "step": 28,
+      "ratio": 1.0510291608788491
+    },
+    {
+      "module": "logits",
+      "step": 29,
+      "ratio": 1.0600641485922095
+    },
+    {
+      "module": "logits",
+      "step": 30,
+      "ratio": 1.05913188055364
+    },
+    {
+      "module": "logits",
+      "step": 31,
+      "ratio": 1.053282245388489
+    },
+    {
+      "module": "logits",
+      "step": 32,
+      "ratio": 1.0508009434703904
+    },
+    {
+      "module": "logits",
+      "step": 33,
+      "ratio": 1.0620967154474565
+    },
+    {
+      "module": "sequential.0",
+      "step": 1,
+      "ratio": 1.0495162420167836
+    },
+    {
+      "module": "sequential.0",
+      "step": 2,
+      "ratio": 1.0487771438582634
+    },
+    {
+      "module": "sequential.0",
+      "step": 3,
+      "ratio": 1.0510820174768256
+    },
+    {
+      "module": "sequential.0",
+      "step": 4,
+      "ratio": 1.0499215395919184
+    },
+    {
+      "module": "sequential.0",
+      "step": 5,
+      "ratio": 1.0470096855151392
+    },
+    {
+      "module": "sequential.0",
+      "step": 6,
+      "ratio": 1.0469097701508616
+    },
+    {
+      "module": "sequential.0",
+      "step": 7,
+      "ratio": 1.0478838452691266
+    },
+    {
+      "module": "sequential.0",
+      "step": 8,
+      "ratio": 1.0481613261250822
+    },
+    {
+      "module": "sequential.0",
+      "step": 9,
+      "ratio": 1.045184888038502
+    },
+    {
+      "module": "sequential.0",
+      "step": 10,
+      "ratio": 1.046663116889391
+    },
+    {
+      "module": "sequential.0",
+      "step": 11,
+      "ratio": 1.0459745041091284
+    },
+    {
+      "module": "sequential.0",
+      "step": 12,
+      "ratio": 1.043671089920367
+    },
+    {
+      "module": "sequential.0",
+      "step": 13,
+      "ratio": 1.0442940751332965
+    },
+    {
+      "module": "sequential.0",
+      "step": 14,
+      "ratio": 1.0412806510516586
+    },
+    {
+      "module": "sequential.0",
+      "step": 15,
+      "ratio": 1.0404985683131323
+    },
+    {
+      "module": "sequential.0",
+      "step": 16,
+      "ratio": 1.0370534458517975
+    },
+    {
+      "module": "sequential.0",
+      "step": 17,
+      "ratio": 1.0337558430649934
+    },
+    {
+      "module": "sequential.0",
+      "step": 18,
+      "ratio": 1.031415526692911
+    },
+    {
+      "module": "sequential.0",
+      "step": 19,
+      "ratio": 1.0264230292211796
+    },
+    {
+      "module": "sequential.0",
+      "step": 20,
+      "ratio": 1.024125779654205
+    },
+    {
+      "module": "sequential.0",
+      "step": 21,
+      "ratio": 1.0209654771185452
+    },
+    {
+      "module": "sequential.0",
+      "step": 22,
+      "ratio": 1.0184310022747796
+    },
+    {
+      "module": "sequential.0",
+      "step": 23,
+      "ratio": 1.0161622765068803
+    },
+    {
+      "module": "sequential.0",
+      "step": 24,
+      "ratio": 1.015746363554771
+    },
+    {
+      "module": "sequential.0",
+      "step": 25,
+      "ratio": 1.0168270498505712
+    },
+    {
+      "module": "sequential.0",
+      "step": 26,
+      "ratio": 1.0183424860665142
+    },
+    {
+      "module": "sequential.0",
+      "step": 27,
+      "ratio": 1.0193625616946342
+    },
+    {
+      "module": "sequential.0",
+      "step": 28,
+      "ratio": 1.0202646592496465
+    },
+    {
+      "module": "sequential.0",
+      "step": 29,
+      "ratio": 1.0212605944021533
+    },
+    {
+      "module": "sequential.0",
+      "step": 30,
+      "ratio": 1.0219958615575968
+    },
+    {
+      "module": "sequential.0",
+      "step": 31,
+      "ratio": 1.022976373275797
+    },
+    {
+      "module": "sequential.0",
+      "step": 32,
+      "ratio": 1.0235335582703509
+    },
+    {
+      "module": "sequential.0",
+      "step": 33,
+      "ratio": 1.0254835008373955
+    },
+    {
+      "module": "sequential.13",
+      "step": 1,
+      "ratio": 1.0205678762739163
+    },
+    {
+      "module": "sequential.13",
+      "step": 2,
+      "ratio": 1.032517429670129
+    },
+    {
+      "module": "sequential.13",
+      "step": 3,
+      "ratio": 1.1402730260408052
+    },
+    {
+      "module": "sequential.13",
+      "step": 4,
+      "ratio": 1.0568418124573207
+    },
+    {
+      "module": "sequential.13",
+      "step": 5,
+      "ratio": 1.0986325595381934
+    },
+    {
+      "module": "sequential.13",
+      "step": 6,
+      "ratio": 1.0866269539511502
+    },
+    {
+      "module": "sequential.13",
+      "step": 7,
+      "ratio": 1.0621178699895368
+    },
+    {
+      "module": "sequential.13",
+      "step": 8,
+      "ratio": 1.0375851509713343
+    },
+    {
+      "module": "sequential.13",
+      "step": 9,
+      "ratio": 1.0475310227468417
+    },
+    {
+      "module": "sequential.13",
+      "step": 10,
+      "ratio": 1.0856319060509017
+    },
+    {
+      "module": "sequential.13",
+      "step": 11,
+      "ratio": 1.056980311609489
+    },
+    {
+      "module": "sequential.13",
+      "step": 12,
+      "ratio": 1.0986014852086374
+    },
+    {
+      "module": "sequential.13",
+      "step": 13,
+      "ratio": 1.0501868295195629
+    },
+    {
+      "module": "sequential.13",
+      "step": 14,
+      "ratio": 1.0878017952345034
+    },
+    {
+      "module": "sequential.13",
+      "step": 15,
+      "ratio": 1.2309406005372472
+    },
+    {
+      "module": "sequential.13",
+      "step": 16,
+      "ratio": 1.1921820562343968
+    },
+    {
+      "module": "sequential.13",
+      "step": 17,
+      "ratio": 1.1939163790058411
+    },
+    {
+      "module": "sequential.13",
+      "step": 18,
+      "ratio": 1.118454463867774
+    },
+    {
+      "module": "sequential.13",
+      "step": 19,
+      "ratio": 1.1701578372469874
+    },
+    {
+      "module": "sequential.13",
+      "step": 20,
+      "ratio": 1.2445259283851438
+    },
+    {
+      "module": "sequential.13",
+      "step": 21,
+      "ratio": 1.229359998237688
+    },
+    {
+      "module": "sequential.13",
+      "step": 22,
+      "ratio": 1.2086380480091035
+    },
+    {
+      "module": "sequential.13",
+      "step": 23,
+      "ratio": 1.4161354678423557
+    },
+    {
+      "module": "sequential.13",
+      "step": 24,
+      "ratio": 1.229373171825824
+    },
+    {
+      "module": "sequential.13",
+      "step": 25,
+      "ratio": 1.1691277466915815
+    },
+    {
+      "module": "sequential.13",
+      "step": 26,
+      "ratio": 1.3680494811047643
+    },
+    {
+      "module": "sequential.13",
+      "step": 27,
+      "ratio": 1.692015824299633
+    },
+    {
+      "module": "sequential.13",
+      "step": 28,
+      "ratio": 1.2705043019802547
+    },
+    {
+      "module": "sequential.13",
+      "step": 29,
+      "ratio": 1.288432984843671
+    },
+    {
+      "module": "sequential.13",
+      "step": 30,
+      "ratio": 1.2061814849912977
+    },
+    {
+      "module": "sequential.13",
+      "step": 31,
+      "ratio": 1.0978748054410494
+    },
+    {
+      "module": "sequential.13",
+      "step": 32,
+      "ratio": 1.0298482492565149
+    },
+    {
+      "module": "sequential.13",
+      "step": 33,
+      "ratio": 1.157292459937047
+    },
+    {
+      "module": "sequential.15",
+      "step": 1,
+      "ratio": 1.0050630719362823
+    },
+    {
+      "module": "sequential.15",
+      "step": 2,
+      "ratio": 1.0048150631503243
+    },
+    {
+      "module": "sequential.15",
+      "step": 3,
+      "ratio": 1.0045142820172366
+    },
+    {
+      "module": "sequential.15",
+      "step": 4,
+      "ratio": 1.0006234784402894
+    },
+    {
+      "module": "sequential.15",
+      "step": 5,
+      "ratio": 1.0046434446638086
+    },
+    {
+      "module": "sequential.15",
+      "step": 6,
+      "ratio": 1.0201077635808713
+    },
+    {
+      "module": "sequential.15",
+      "step": 7,
+      "ratio": 1.0168674784598117
+    },
+    {
+      "module": "sequential.15",
+      "step": 8,
+      "ratio": 1.022323404009192
+    },
+    {
+      "module": "sequential.15",
+      "step": 9,
+      "ratio": 1.0187939133968165
+    },
+    {
+      "module": "sequential.15",
+      "step": 10,
+      "ratio": 1.0218594902177818
+    },
+    {
+      "module": "sequential.15",
+      "step": 11,
+      "ratio": 1.0230378046206587
+    },
+    {
+      "module": "sequential.15",
+      "step": 12,
+      "ratio": 1.024819488843771
+    },
+    {
+      "module": "sequential.15",
+      "step": 13,
+      "ratio": 1.0179505963977094
+    },
+    {
+      "module": "sequential.15",
+      "step": 14,
+      "ratio": 1.0247533170213197
+    },
+    {
+      "module": "sequential.15",
+      "step": 15,
+      "ratio": 1.02998431257376
+    },
+    {
+      "module": "sequential.15",
+      "step": 16,
+      "ratio": 1.021721121890463
+    },
+    {
+      "module": "sequential.15",
+      "step": 17,
+      "ratio": 1.0309787524972613
+    },
+    {
+      "module": "sequential.15",
+      "step": 18,
+      "ratio": 1.031268073607124
+    },
+    {
+      "module": "sequential.15",
+      "step": 19,
+      "ratio": 1.038369437834747
+    },
+    {
+      "module": "sequential.15",
+      "step": 20,
+      "ratio": 1.027347825702489
+    },
+    {
+      "module": "sequential.15",
+      "step": 21,
+      "ratio": 1.0324070728782624
+    },
+    {
+      "module": "sequential.15",
+      "step": 22,
+      "ratio": 1.0337781056177744
+    },
+    {
+      "module": "sequential.15",
+      "step": 23,
+      "ratio": 1.0317214807334418
+    },
+    {
+      "module": "sequential.15",
+      "step": 24,
+      "ratio": 1.0276968196597467
+    },
+    {
+      "module": "sequential.15",
+      "step": 25,
+      "ratio": 1.033226015089771
+    },
+    {
+      "module": "sequential.15",
+      "step": 26,
+      "ratio": 1.0300269173152947
+    },
+    {
+      "module": "sequential.15",
+      "step": 27,
+      "ratio": 1.0260926948864595
+    },
+    {
+      "module": "sequential.15",
+      "step": 28,
+      "ratio": 1.0282761169540475
+    },
+    {
+      "module": "sequential.15",
+      "step": 29,
+      "ratio": 1.0304313951659283
+    },
+    {
+      "module": "sequential.15",
+      "step": 30,
+      "ratio": 1.0332534561612743
+    },
+    {
+      "module": "sequential.15",
+      "step": 31,
+      "ratio": 1.0332784830327286
+    },
+    {
+      "module": "sequential.15",
+      "step": 32,
+      "ratio": 1.031530376616455
+    },
+    {
+      "module": "sequential.15",
+      "step": 33,
+      "ratio": 1.029703547333809
+    },
+    {
+      "module": "sequential.2",
+      "step": 1,
+      "ratio": 1.051057902917337
+    },
+    {
+      "module": "sequential.2",
+      "step": 2,
+      "ratio": 1.0507594872367554
+    },
+    {
+      "module": "sequential.2",
+      "step": 3,
+      "ratio": 1.0528677257687988
+    },
+    {
+      "module": "sequential.2",
+      "step": 4,
+      "ratio": 1.052170126905674
+    },
+    {
+      "module": "sequential.2",
+      "step": 5,
+      "ratio": 1.048797193879973
+    },
+    {
+      "module": "sequential.2",
+      "step": 6,
+      "ratio": 1.0503434485754866
+    },
+    {
+      "module": "sequential.2",
+      "step": 7,
+      "ratio": 1.0501332378862431
+    },
+    {
+      "module": "sequential.2",
+      "step": 8,
+      "ratio": 1.0511479373194332
+    },
+    {
+      "module": "sequential.2",
+      "step": 9,
+      "ratio": 1.0468952976012853
+    },
+    {
+      "module": "sequential.2",
+      "step": 10,
+      "ratio": 1.0472347359660699
+    },
+    {
+      "module": "sequential.2",
+      "step": 11,
+      "ratio": 1.0462559421281699
+    },
+    {
+      "module": "sequential.2",
+      "step": 12,
+      "ratio": 1.0500449013327007
+    },
+    {
+      "module": "sequential.2",
+      "step": 13,
+      "ratio": 1.0588347712152912
+    },
+    {
+      "module": "sequential.2",
+      "step": 14,
+      "ratio": 1.0564934613542967
+    },
+    {
+      "module": "sequential.2",
+      "step": 15,
+      "ratio": 1.0593870064994053
+    },
+    {
+      "module": "sequential.2",
+      "step": 16,
+      "ratio": 1.0605913647499146
+    },
+    {
+      "module": "sequential.2",
+      "step": 17,
+      "ratio": 1.0631378137233503
+    },
+    {
+      "module": "sequential.2",
+      "step": 18,
+      "ratio": 1.060946935062291
+    },
+    {
+      "module": "sequential.2",
+      "step": 19,
+      "ratio": 1.0594826356261426
+    },
+    {
+      "module": "sequential.2",
+      "step": 20,
+      "ratio": 1.0583429439025462
+    },
+    {
+      "module": "sequential.2",
+      "step": 21,
+      "ratio": 1.0571842849019788
+    },
+    {
+      "module": "sequential.2",
+      "step": 22,
+      "ratio": 1.037821161207392
+    },
+    {
+      "module": "sequential.2",
+      "step": 23,
+      "ratio": 1.0237742641309737
+    },
+    {
+      "module": "sequential.2",
+      "step": 24,
+      "ratio": 1.0326137669296458
+    },
+    {
+      "module": "sequential.2",
+      "step": 25,
+      "ratio": 1.0595428520120311
+    },
+    {
+      "module": "sequential.2",
+      "step": 26,
+      "ratio": 1.0918813982678477
+    },
+    {
+      "module": "sequential.2",
+      "step": 27,
+      "ratio": 1.1171868302069794
+    },
+    {
+      "module": "sequential.2",
+      "step": 28,
+      "ratio": 1.1528914877011012
+    },
+    {
+      "module": "sequential.2",
+      "step": 29,
+      "ratio": 1.1468245930078644
+    },
+    {
+      "module": "sequential.2",
+      "step": 30,
+      "ratio": 1.1593385086884818
+    },
+    {
+      "module": "sequential.2",
+      "step": 31,
+      "ratio": 1.1829280431475833
+    },
+    {
+      "module": "sequential.2",
+      "step": 32,
+      "ratio": 1.2440049791661434
+    },
+    {
+      "module": "sequential.2",
+      "step": 33,
+      "ratio": 1.2370574850632166
+    },
+    {
+      "module": "sequential.7",
+      "step": 1,
+      "ratio": 1.020900047995314
+    },
+    {
+      "module": "sequential.7",
+      "step": 2,
+      "ratio": 1.0298407960988596
+    },
+    {
+      "module": "sequential.7",
+      "step": 3,
+      "ratio": 1.019062994602578
+    },
+    {
+      "module": "sequential.7",
+      "step": 4,
+      "ratio": 1.0863358650437653
+    },
+    {
+      "module": "sequential.7",
+      "step": 5,
+      "ratio": 1.131791827960395
+    },
+    {
+      "module": "sequential.7",
+      "step": 6,
+      "ratio": 1.1151440959322052
+    },
+    {
+      "module": "sequential.7",
+      "step": 7,
+      "ratio": 1.0384892432762733
+    },
+    {
+      "module": "sequential.7",
+      "step": 8,
+      "ratio": 1.064044005261318
+    },
+    {
+      "module": "sequential.7",
+      "step": 9,
+      "ratio": 1.1823789547397274
+    },
+    {
+      "module": "sequential.7",
+      "step": 10,
+      "ratio": 1.0841963900240488
+    },
+    {
+      "module": "sequential.7",
+      "step": 11,
+      "ratio": 1.2849682192161809
+    },
+    {
+      "module": "sequential.7",
+      "step": 12,
+      "ratio": 1.421779894468772
+    },
+    {
+      "module": "sequential.7",
+      "step": 13,
+      "ratio": 1.2779168612594243
+    },
+    {
+      "module": "sequential.7",
+      "step": 14,
+      "ratio": 1.3028135075566603
+    },
+    {
+      "module": "sequential.7",
+      "step": 15,
+      "ratio": 1.1478241703741325
+    },
+    {
+      "module": "sequential.7",
+      "step": 16,
+      "ratio": 1.099118279949532
+    },
+    {
+      "module": "sequential.7",
+      "step": 17,
+      "ratio": 1.228092878399576
+    },
+    {
+      "module": "sequential.7",
+      "step": 18,
+      "ratio": 1.1048987786707773
+    },
+    {
+      "module": "sequential.7",
+      "step": 19,
+      "ratio": 1.2957383525167445
+    },
+    {
+      "module": "sequential.7",
+      "step": 20,
+      "ratio": 1.1629418098903022
+    },
+    {
+      "module": "sequential.7",
+      "step": 21,
+      "ratio": 1.250060637651663
+    },
+    {
+      "module": "sequential.7",
+      "step": 22,
+      "ratio": 1.4100784119000935
+    },
+    {
+      "module": "sequential.7",
+      "step": 23,
+      "ratio": 1.3630982655268267
+    },
+    {
+      "module": "sequential.7",
+      "step": 24,
+      "ratio": 1.3481807997691568
+    },
+    {
+      "module": "sequential.7",
+      "step": 25,
+      "ratio": 1.3216648216752067
+    },
+    {
+      "module": "sequential.7",
+      "step": 26,
+      "ratio": 1.2026536001828345
+    },
+    {
+      "module": "sequential.7",
+      "step": 27,
+      "ratio": 1.1069676742304135
+    },
+    {
+      "module": "sequential.7",
+      "step": 28,
+      "ratio": 1.4697608763778502
+    },
+    {
+      "module": "sequential.7",
+      "step": 29,
+      "ratio": 1.3865859797774613
+    },
+    {
+      "module": "sequential.7",
+      "step": 30,
+      "ratio": 1.3532158777887475
+    },
+    {
+      "module": "sequential.7",
+      "step": 31,
+      "ratio": 1.4256449928154433
+    },
+    {
+      "module": "sequential.7",
+      "step": 32,
+      "ratio": 1.425676124870351
+    },
+    {
+      "module": "sequential.7",
+      "step": 33,
+      "ratio": 1.266466124605858
+    }
+  ],
+  "limits": "Controlled finite-width training-prefix evidence. Does not prove asymptotic \u03bcP behavior, optimal LR transfer, or stability for the entire100M-token run. Failed cold-start stress case is retained, not reclassified as passing."
+}

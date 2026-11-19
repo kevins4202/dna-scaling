@@ -37,7 +37,7 @@ def main():
  assert c.to_upper is None and c.lowercase_loss_reweighting==1. and c.weight_decay==.1
  if mode=='coord':c.seed=int(os.environ.get('GTDB_MUP_COORD_SEED','6200'));assert c.seed in [6200,6201]
  else:assert c.hidden_size==224 and c.seed==6200
- tag=f'coord-w{c.hidden_size}-s{c.seed}' if mode=='coord' else ('smoke-'+name if mode.startswith('smoke') else name)
+ tag=f'coord-w{c.hidden_size}-s{c.seed}' if mode=='coord' else ('smoke-recipe33-'+name if mode.startswith('smoke') else name)
  trial=OUT/tag;trial.mkdir(parents=True,exist_ok=True)
  folder=CKPT/tag;folder.mkdir(parents=True,exist_ok=True);c.save=str(folder);c.log_dir=str(LOG/tag);c.load=None
  initialize_megatron(global_config=c);torch.set_num_threads(4)
@@ -65,7 +65,7 @@ def main():
   check_checkpoint_args(global_config=c,checkpoint_args=client['args']);restore_rng(client)
   assert ref.helpers.parameter_digest(engine.module)==zero['parameter_buffer_sha256']
   assert ref.master_digest(engine)==zero['fp32_masters_sha256']
- end=3 if mode=='coord' else 2 if mode.startswith('smoke') else TOTAL
+ end=33 if mode=='coord' else 2 if mode.startswith('smoke') else TOTAL
  resume=0
  if mode!='coord':
   receipts=[]
@@ -167,7 +167,7 @@ def main():
     if mode=='coord':
      wanted=['sequential.0.word_embeddings.weight','sequential.2.mixer.dense_projection.weight','sequential.3.mixer.mixer.filter.h','sequential.4.mixer.mixer.filter.R']
      tracked={n:p.detach().clone() for n,p in engine.module.named_parameters() if n in wanted};assert len(tracked)==4
-    base_lr=peak if mode=='coord' else adapter.scheduled_base_lr(step,peak)
+    base_lr=adapter.scheduled_base_lr(step,peak)
     adapter.apply_lr(engine.optimizer.param_groups,base_lr);start=time.monotonic()
     with open(os.devnull,'w') as sink,contextlib.redirect_stdout(sink):losses,skipped=training.train_step(c,timers,iterator,engine,optimizer,None,None,profiler)
     if mode=='coord':

@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/gtdb_mup'))
 source=(ROOT/'scripts/gtdb_mup/run.py').read_text()
 changes={
+ "smoke-recipe33-":"smoke-",
  "gtdb-5m-mup-v1":"gtdb-25m-mup-transfer-v1",
  "else:assert c.hidden_size==224 and c.seed==6200":"else:assert c.hidden_size==512 and c.seed==6200",
  "if c.hidden_size==224:assert actual_count==5223358,actual_count":"if c.hidden_size==512:assert actual_count==26094880,actual_count",
