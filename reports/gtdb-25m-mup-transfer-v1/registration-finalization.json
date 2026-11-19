@@ -1,0 +1,6 @@
+{
+  "prelaunch_draft_protocol_sha256": "016bca9c6009d8fe86d7ad28e02cda93f8f3d635991897a09e3d94dfb1748fee",
+  "final_protocol_sha256": "e505a1543d4c56032f8166067a83fddf123bda0b347fefc1b15e380eae27bfb1",
+  "changes": "Bind explicit width512 template/dataset inputs and final dependency validation checks before launching queue.",
+  "any_science_started": false
+}
