@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/microsoft/mup",
+  "commit": "19814971934ef91dd546f88e913fc963e096d11c",
+  "license": "MIT",
+  "unmodified_python_files_sha256": {
+    "mup/__init__.py": "a1749099ed9ca0da8c0b7426910c1faccbd8a363f1aad8ebf8b5e0e56c5e2b9c",
+    "mup/infshape.py": "730ed5f999f9129cde699726ebf25d3964e864b760aea2f6ac537db2f3cd3a5a",
+    "mup/layer.py": "82e4b2f7cdacd5dcf61bd41d21f73cbedbf77a178e7b56f761d668b3194b335f",
+    "mup/shape.py": "f523ee702c2c5fbed30025431534df2e98ce2e8595f27ce7919837c6f4e8047a",
+    "mup/init.py": "802fa1523b04815a3766105aef36f8f6f39ddea00f29f6be50c00539748a80d6",
+    "mup/optim.py": "00a42007eb2a17f57ece92830c2b0d84247674c89d3459d04cfd058be37a8f0d",
+    "mup/coord_check.py": "249db9f4fd02a02dde1da8261d5697f6ca20a6d7921d807039b8d7d7e1e46174"
+  }
+}

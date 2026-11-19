@@ -1,0 +1,38 @@
+# GTDB 12-layer 5M muP comparison
+
+Authorized November18,2026: implement width-muP and queue base peak learning rates1e-3 and3e-3 with live W&B. This pilot replaces the proposed repeated standard-parameterization LR searches; it does not authorize launching the rest of the size/data grid.
+
+Both science runs use12 layers, width224, expected5,223,358 parameters, one complete original12-layer Hyena/attention motif, head dimension32, tied512-token embedding/output, seed6200 and a shared fresh zero-update native checkpoint. Native construction/count is verified by the queued preflight before science training. No old trained weights are reused.
+
+Training: original frozen GTDB100M prefix (99,975,168 next-base targets),3,051 updates, context4,096, microbatch1, accumulation8, global32,768 targets/update. Ordinary full512-vocabulary next-base CE; existing fixed512-genome full and64-genome quick validation; test unused. FusedAdam with AdamW-style decoupled decay, betas0.9/0.95, epsilon1e-8, baseWD0.1 with existing exclusions, global gradient clip1, BF16 with FP32 optimizer masters, no dropout.31-update linear warmup then cosine to10% of peak at3,051.
+
+## Isolated muP implementation
+
+No shared Savanna source or installed environment package is changed. `scripts/gtdb_mup/adapter.py` adapts native model construction and optimizer creation in this process only. Official Microsoft mup source is pinned at19814971934ef91dd546f88e913fc963e096d11c under `third_party/mup`, retaining its MIT license.
+
+Base width224. Every trainable tensor gets an infinite-shape annotation derived from the audited native tensor geometry, with exact name/shape validation. Hidden projection matrices have two width axes; embeddings, norms, biases, channelwise filter parameters and depthwise convolutions have one. Filter-order/kernel/context axes remain finite. Native hidden-matrix initializers already give width^-1/2 scaling; tied embedding initialization is corrected to constant base-width variance and the native tied-readout path applies1/width_multiplier. Norms/channelwise filters retain their native width-independent initialization rules. This is an explicitly tested hybrid adaptation, not a published theorem for this precise Hyena implementation.
+
+Fused AdamW parameter groups match upstream MuAdamW default scaling: matrix-like LR divided by width_multiplier and WD multiplied by width_multiplier; vector-like groups retain baseLR/baseWD, with zero-decay exclusions unchanged. At the224-wide base model, all multipliers equal1. The scheduler applies the base schedule times each group's fixed multiplier every update; optimizer restore preserves those multipliers. This avoids overwriting all effective LRs with one scalar. Both base and effective groupLR/WD are logged.
+
+Attention uses1/32 softmax scaling on the actual FlashAttention module. Updating only Savanna's generic norm_factor would not affect that kernel path. Native tied-readout outputs are checked against an explicit reference projection at the unchanged1e-6 limit.
+
+## Queue gates and verification
+
+Four CPU tests passed on Vivace: full parameter-role audit at widths224/384/512, equality with officialMuAdamW per-parameter LR/WD, scheduler/native-state-style optimizer restoration preserving ratios, and actual attention-scale configuration. These are implementation tests, not proof of hyperparameter transfer.
+
+Queue process: one worker on Vivace; waits for an entirely idle GPU among5,6,7 with study and per-GPU locks. Existing250M/500M remain stopped. Before science runs:
+
+1. Three-update coordinate diagnostics at widths224,384,512 and seeds6200/6201, at baseLR3e-3. Record activation magnitudes and representative weight updates. Coarse gate: finite positive activations, maximum/minimum mean activation ratio across widths at most4 for each observed layer/step; nonzero hidden-matrix updates. Passing is a finite-width sanity check, not a guarantee of optimum-LR transfer.
+2. Capture a fresh native zero-update state for width224.
+3. Two-update smoke and separate-process native reload/full two-window replay with per-window NLL difference below1e-6.
+4. Only after all gates pass, run1e-3 then3e-3 sequentially to100M targets and independently reload/replay each final full-validation panel before marking completion.
+
+Full evaluation at steps1000,2000,3051; quick/training-panel evaluation every250 updates and after warmup. Native checkpoints every250 updates, after warmup and at endpoints. Cooperative STOP marker/signal checkpoints at an update boundary. Preserve/receipt any uncheckpointed JSONL tail before resuming. No tolerance relaxation or silent optimizer/data/schedule changes are allowed.
+
+W&B group `gtdb-5m-mup-v1` in private project `dna-scaling`: queue status, complete training configs, provenance artifacts, coordinate activations/updates, training NLL, gradient norm, base/effective LRs and decay, throughput/GPU memory, validation NLL/perplexity/accuracy, and final strict-reload evidence. Queue tracker: https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/953cf01dd7e7c3cf . Science run links are written to each trial's wandb.json when actually started.
+
+## Observed launch state
+
+Queue PID208084 on Vivace was verified alive, W&B connected and status WAITING_FOR_IDLE_GPU. CPU tests passed. Native GPU preflight and science training had not started at this observation. Do not describe the pending GPU checks as passed.
+
+Protocol: reports/gtdb-5m-mup-v1/protocol.json. Queue receipts/status: queue-launch.json,queue-status.json,queue-wandb.json,cpu-tests.json. Source/config parity was checked on Vivace before queue start. No new model run is launched outside this registered comparison.

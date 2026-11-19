@@ -1,0 +1,18 @@
+{
+  "queued_utc": "2026-11-19T04:33:37.997996+00:00",
+  "host": "vivace",
+  "pid": 208084,
+  "protocol_sha256": "0a14c7f2089d1db53746fd06baab56193e756c425c44dcc064cada994308b3a2",
+  "remote_source_parity_verified": true,
+  "candidate_gpus": [
+    5,
+    6,
+    7
+  ],
+  "science_trials": [
+    "5m-lr1e-3",
+    "5m-lr3e-3"
+  ],
+  "native_preflight_required_before_training": true,
+  "stopped250M_and500M_unchanged": true
+}

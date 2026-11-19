@@ -1,0 +1,60 @@
+{
+  "archive_genomes": 28174,
+  "baselines": {
+    "fixed_validation_unigram_nll": 1.3862977999747588,
+    "interpretation": "Base-frequency baseline fitted on training targets only; evaluated on the fixed validation panel, not test.",
+    "training_target_base_counts": {
+      "A": 24563299,
+      "C": 25407059,
+      "G": 25405820,
+      "T": 24598990
+    },
+    "training_target_base_frequencies": {
+      "A": 0.24569400073426234,
+      "C": 0.2541336964795098,
+      "G": 0.2541213034020608,
+      "T": 0.24605099938416708
+    },
+    "uniform_ACGT_nll": 1.3862943611198906
+  },
+  "context_bases": 4096,
+  "eligible_genomes": {
+    "test": 1408,
+    "validation": 1409
+  },
+  "files_sha256": {
+    "data/gtdb-study-v1/inventory.jsonl": "2878cfe7cb6cb79fa8eb7e4b90887935653c4160c3c162aa5f27767362bbbd7f",
+    "data/gtdb-study-v1/test.jsonl": "cb20fc1c093dcf23878e51923150d4e74b14fcae72827a604a91b71e89ee1682",
+    "data/gtdb-study-v1/train-5m-coordinates.jsonl": "71d6b8fc82c047af264e197c94739c2a8e90ee3e4b9255dbbdb63b814152a84b",
+    "data/gtdb-study-v1/train-5m.bin": "68d4e77cd9c3e1119b3dd780fad057e013fec5e3c802a2ad94f39bc65506b82e",
+    "data/gtdb-study-v1/training-panel.jsonl": "e2b2641604ff13febe673787ef8a5b8861f372768733ae707593ccb2755fbb09",
+    "data/gtdb-study-v1/validation-quick.jsonl": "5a95b625661a1709afbc3dcc73b1d226f2a8e9870a46e187309dec0f0afa32ed",
+    "data/gtdb-study-v1/validation.jsonl": "0fedb811622531001b07d06bcf27add4eab8677da0f2ad9e7a9e1f2fb55220d2",
+    "reports/gtdb-5m-lr-v1/archive-complete.json": "492b0aad90622e41fd3241bb408bcc70bddd8a7cf1d0e1f301286b6f6b233369",
+    "reports/gtdb-5m-lr-v1/archive-coverage.json": "3da70f93b76029688e75d42711f28456abab9d3110436b2949a13013f81ef492",
+    "reports/gtdb-5m-lr-v1/sequence-screen.json": "3e522a139db21f5026c10b24c2c7e0691765d3b3a180d46167e62ad6a9bb7c27",
+    "reports/gtdb-study-v1/protocol.json": "ca3ebd7c84519fd68a22de148e88c4519cd16364fbb3f1ceae9dfe4b3c744db9",
+    "reports/gtdb-study-v1/test-genomes.jsonl": "56a36bff5014cbae21a8e5cfa8c278e010e13fe09d1f252b69836964126875b0",
+    "reports/gtdb-study-v1/train-genomes.jsonl": "e5bfa78271e59429dab4e9b267d908cc47b8ffaeeacc0b239f9f959e396da3dc",
+    "reports/gtdb-study-v1/validation-genomes.jsonl": "0e16dcccf2c023d020b33f980baac0eddfb960e5820d5b4d524974e01fbc9d4d",
+    "scripts/gtdb_study/prepare.py": "d91c3ae6d8653b5d6b8c53ed56dd29e890bc45bf735019dbd154e27a3844c0eb"
+  },
+  "normalization": "uppercase ACGT-only windows, no lowercase weighting, no EOD or cross-contig training target",
+  "quick_validation_genomes": 64,
+  "quick_validation_windows": 512,
+  "scope": "GTDB v220 update cohort only; IMG/PR and older v214 excluded",
+  "sequence_screen_sha256": "3e522a139db21f5026c10b24c2c7e0691765d3b3a180d46167e62ad6a9bb7c27",
+  "split_protocol_sha256": "ca3ebd7c84519fd68a22de148e88c4519cd16364fbb3f1ceae9dfe4b3c744db9",
+  "stored_bases_per_training_sample": 4097,
+  "study": "gtdb-5m-lr-v1",
+  "test_genomes": 512,
+  "test_windows": 4096,
+  "total_archive_bases": 83588467432,
+  "train_context_tokens": 99975168,
+  "train_genomes": 24408,
+  "train_samples": 24408,
+  "training_order": "round 0 across eligible genomes, hash-shuffled; then round 1. Larger budgets must extend ordering and screen added windows against unchanged holdouts.",
+  "validation_genomes": 512,
+  "validation_targets_per_window": 4095,
+  "validation_windows": 4096
+}
