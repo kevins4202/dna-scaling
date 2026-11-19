@@ -34,6 +34,24 @@ class Tests(unittest.TestCase):
   adapter.configure_forward(model)
   self.assertEqual(attn.attn.softmax_scale,1/32)
   self.assertEqual(hyena.norm_factor,32**.5)
+ def test_embedding_custom_autograd_view_is_not_modified_inplace(self):
+  class IdentityView(torch.autograd.Function):
+   @staticmethod
+   def forward(ctx,x):return x.view_as(x)
+   @staticmethod
+   def backward(ctx,g):return g
+  class Embedding(torch.nn.Module):
+   def __init__(self):super().__init__();self.use_mup=True;self.mup_embedding_mult=1.
+   def forward(self,x):
+    y=IdentityView.apply(x)
+    if self.use_mup:y.mul_(self.mup_embedding_mult)
+    return y
+  model=torch.nn.Module();emb=Embedding();model.add_module('embed',emb)
+  attn=torch.nn.Module();attn.use_flash_attention_v2=True;attn.hidden_size_per_attention_head=32;attn.attn=torch.nn.Module();attn.attn.softmax_scale=None;model.add_module('attn',attn)
+  adapter.configure_forward(model)
+  x=torch.ones(4,requires_grad=True);emb(x).sum().backward()
+  self.assertTrue(torch.equal(x.grad,torch.ones_like(x)))
+  self.assertFalse(emb.use_mup)
  def test_matches_official_muadamw(self):
   base=Tiny(8);target=Tiny(16);mup.set_base_shapes(target,base,delta=Tiny(16),rescale_params=False)
   raw=[{'params':[p for n,p in target.named_parameters() if not n.endswith('bias')],'weight_decay':.1},{'params':[target.hidden.bias],'weight_decay':0.}]

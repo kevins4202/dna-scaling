@@ -36,3 +36,13 @@ W&B group `gtdb-5m-mup-v1` in private project `dna-scaling`: queue status, compl
 Queue PID208084 on Vivace was verified alive, W&B connected and status WAITING_FOR_IDLE_GPU. CPU tests passed. Native GPU preflight and science training had not started at this observation. Do not describe the pending GPU checks as passed.
 
 Protocol: reports/gtdb-5m-mup-v1/protocol.json. Queue receipts/status: queue-launch.json,queue-status.json,queue-wandb.json,cpu-tests.json. Source/config parity was checked on Vivace before queue start. No new model run is launched outside this registered comparison.
+
+## November19 repair and move to Presto
+
+The original Vivace queue acquired capacity but failed its first coordinate training update at05:31 Eastern. PyTorch rejected an inplace embedding multiply by1 on a custom-autograd view. No science optimizer updates occurred. The old protocol, source snapshot, coordinate metadata and failed log are retained under reports/gtdb-5m-mup-v1/pre-training-repair-1 and in original commit5bb0b73.
+
+The isolated adapter now omits only that unit input multiplier. Input embedding variance, tied-readout1/width scaling, optimizer rules, bothscienceLRs, data and all numerical limits are unchanged. A regression test exercises the custom-autograd-view backward path; all5 CPU tests passed on Presto. The correction is explicitly registered by a new protocol hash, with the original retained. No shared environment or vendor/Savanna source was changed.
+
+The old Vivace queue is inactive and disabled by its STOP marker. Exactly one corrected queue was started on Presto, PID2964264, using its existing W&B login and CUDA toolkit. Candidate GPUs2,3,4,6; GPU0 is not used. GPU2 was acquired and the first native coordinate case (width224,seed6200) completed all3 optimizer updates successfully. Remaining native preflight and bothscience runs proceed sequentially; no science result is claimed yet.
+
+Current W&B queue: https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/255cafbf39570601 . Current first coordinate check: https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/7bcbbbd35dd2c107 . Original Vivace tracker remains a failed historical attempt, not current status.

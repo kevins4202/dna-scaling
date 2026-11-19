@@ -75,7 +75,10 @@ def configure_forward(model):
             module.attn.softmax_scale=1/32
             attention_count+=1
         if module.__class__.__name__ in ['Embedding','EmbeddingPipe'] and hasattr(module,'use_mup'):
-            module.use_mup=True
+            # Embedding.forward uses an inplace multiply on a custom-autograd view.
+            # Its registered input multiplier is exactly1, so omit that no-op safely.
+            assert module.mup_embedding_mult==1.
+            module.use_mup=False
     assert attention_count==1,attention_count
 
 def install(template,report_callback=None):

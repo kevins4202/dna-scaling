@@ -1,6 +1,6 @@
 """One interruptible detached queue; native preflight gates every scientific trial."""
 from pathlib import Path
-import os,sys,json,time,fcntl,subprocess,hashlib,signal,datetime
+import os,sys,json,time,fcntl,subprocess,hashlib,signal,datetime,socket
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'reports/gtdb-5m-mup-v1';LOG=ROOT/'logs/gtdb-5m-mup-v1'
 sys.path.insert(0,str(Path(__file__).parent))
 from freeze import sha
@@ -37,8 +37,10 @@ def main():
  run.summary['cpu_tests_passed']=True
  assigned=None;gpu_lock=None
  try:
+  host=socket.gethostname().split('.')[0]
+  candidates=[2,3,4,6] if host=='presto' else [5,6,7]
   while not STOP:
-   for gpu in [5,6,7]:
+   for gpu in candidates:
     handle=(ROOT/f'logs/research/gpu-{gpu}.lock').open('w')
     try:fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except BlockingIOError:handle.close();continue
@@ -47,7 +49,7 @@ def main():
     if not apps and int(vals[0])<1000 and int(vals[1])<10:assigned=gpu;gpu_lock=handle;break
     handle.close()
    if assigned is not None:break
-   state=status('WAITING_FOR_IDLE_GPU',candidate_gpus=[5,6,7],cpu_tests_passed=True);run.summary.update(state);run.log({'queue/waiting_for_gpu':1});time.sleep(30)
+   state=status('WAITING_FOR_IDLE_GPU',candidate_gpus=candidates,host=host,cpu_tests_passed=True);run.summary.update(state);run.log({'queue/waiting_for_gpu':1});time.sleep(30)
   if STOP:status('STOPPED_BY_USER');run.summary['status']='stopped_by_user';return
   env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(assigned));run.summary['physical_gpu']=assigned
   def launch(mode,name,seed=None):

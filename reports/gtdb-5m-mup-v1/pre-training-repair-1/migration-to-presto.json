@@ -1,0 +1,7 @@
+{
+  "migrated_utc": "2026-11-19T18:56:21.884667+00:00",
+  "old_queue_inactive": true,
+  "old_queue_disabled_by_STOP_marker": true,
+  "destination": "presto",
+  "reason": "Preflight autograd no-op fix; idle Presto capacity; existing W&B credentials."
+}
