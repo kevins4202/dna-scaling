@@ -1,3 +1,5 @@
+> Current status, 2026-11-19: blocked by the unresolved μP initialization/scaling audit. A warmup-only parent preflight cannot release transfer. See [audit](GTDB_MUP_INITIALIZATION_AUDIT.md).
+
 # Dependent25M muP transfer comparison
 
 Authorized November19,2026: queue the nominal25M transfer comparison after both5M runs finish, log everything to W&B, allow multiple GPUs, and launch no scaling grid until the user explicitly confirms transfer works.

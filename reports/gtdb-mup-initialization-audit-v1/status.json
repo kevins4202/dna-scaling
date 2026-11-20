@@ -1,0 +1,27 @@
+{
+  "updated_utc": "2026-11-20T00:11:23.316621+00:00",
+  "status": "UNRESOLVED_COLD_COORDINATE_FAILURE",
+  "initialization_bug_fixed_in_source": true,
+  "original_3e3_failure_resolved": false,
+  "mup_certified": false,
+  "full_grid_launch_allowed": false,
+  "transfer_launch_allowed": false,
+  "provisional_science_paused_at_update": 2708,
+  "cpu_tests_passed": 13,
+  "stable_lr_control": {
+    "lr": 0.001,
+    "warmup": false,
+    "cases": 6,
+    "updates_per_case": 33,
+    "maximum_original_module_activation_ratio": 1.7622435607234166,
+    "unchanged_limit": 4.0,
+    "does_not_certify_3e3": true
+  },
+  "pending": [
+    "Final production-cold33 result retrieval",
+    "Independent full initialization digest comparison",
+    "Final report/source sync to Presto"
+  ],
+  "retrieval_blocker": "Presto SSH timed out on two bounded read-only attempts; no relaunch attempted",
+  "new_exploratory_experiments_allowed": false
+}

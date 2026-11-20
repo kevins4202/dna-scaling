@@ -6,10 +6,13 @@ NAMES=['5m-lr1e-3','5m-lr3e-3']
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(path):return json.loads(path.read_text())
 def parent_selection(root):
+ hold=root/'reports/gtdb-mup-initialization-audit-v1/HOLD.json'
+ if hold.exists() and not read(hold).get('transfer_launch_allowed',False):return None,'BLOCKED_BY_MUP_INITIALIZATION_AUDIT'
  out=root/'reports/gtdb-5m-mup-v1'
  if not (out/'preflight.json').exists():return None,'WAITING_FOR_5M_PREFLIGHT'
  ph=sha(out/'protocol.json');pre=read(out/'preflight.json')
  assert pre['passed'] and pre['protocol_sha256']==ph,'Parent preflight/protocol mismatch'
+ assert pre.get('learning_rate_mode')=='constant_peak_no_warmup','Warmup-only preflight cannot certify muP transfer'
  runs=[]
  for name,lr in zip(NAMES,RATES):
   p=out/name

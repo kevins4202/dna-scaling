@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'third_party/mup'))
 import torch
 import mup
+from initialization import initialize_hyena_skip_coefficients
 BASE_WIDTH=224
 
 def shape_maps(template):
@@ -91,6 +92,9 @@ def install(template,report_callback=None):
         c.use_mup=False
         try:model=native_get_model(c,use_cache=use_cache)
         finally:c.use_mup=True
+        # Native Hyena skip coefficients use torch.empty and otherwise retain allocator data.
+        initialized=initialize_hyena_skip_coefficients(model)
+        assert len(initialized)==8,(c.num_layers,initialized)
         manifest=annotate(model,template,c.hidden_size)
         wm=c.hidden_size/BASE_WIDTH
         with torch.no_grad():

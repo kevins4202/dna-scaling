@@ -20,6 +20,9 @@ def main():
  try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
  except BlockingIOError:print('Queue already running');return
  signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
+ hold=ROOT/'reports/gtdb-mup-initialization-audit-v1/HOLD.json'
+ if hold.exists() and not json.loads(hold.read_text()).get('pilot_launch_allowed',False):
+  status('BLOCKED_BY_MUP_INITIALIZATION_AUDIT',reason='Original cold3e-3 coordinate gate remains unresolved; warmup-only preflight cannot release training');return
  assert not (LOG/'STOP').exists(),'Queue is explicitly stopped; no automatic restart'
  protocol=json.loads((OUT/'protocol.json').read_text());ph=sha(OUT/'protocol.json')
  for n,h in protocol['files_sha256'].items():assert sha(ROOT/n)==h,n

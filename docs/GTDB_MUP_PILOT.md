@@ -1,3 +1,5 @@
+> Current status, 2026-11-19: initialization audit unresolved at constant3e-3. The previous warmup-only pass is not μP certification. The pilot is checkpointed/paused, and pilot/transfer/grid launch holds are active. See [initialization audit](GTDB_MUP_INITIALIZATION_AUDIT.md). The production coordinate check now uses constant peak LR without warmup and explicitly initialized Hyena skip parameters. Old protocols remain historical and cannot authorize a corrected run.
+
 # GTDB 12-layer 5M muP comparison
 
 Authorized November18,2026: implement width-muP and queue base peak learning rates1e-3 and3e-3 with live W&B. This pilot replaces the proposed repeated standard-parameterization LR searches; it does not authorize launching the rest of the size/data grid.

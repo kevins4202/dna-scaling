@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-11-19T21:44:51.414008+00:00",
+  "reason": "User requests original constant-LR initialization/scaling failure resolved; warmup-only pass insufficient",
+  "full_grid_launch_allowed": false,
+  "transfer_launch_allowed": false,
+  "science_runs_provisional": true,
+  "pause_preserves_native_checkpoint": true,
+  "pilot_launch_allowed": false,
+  "observed_provisional_pause": {
+    "step": 2708,
+    "native_checkpoint_receipt": "reports/gtdb-5m-mup-v1/5m-lr1e-3/paused.json"
+  }
+}
