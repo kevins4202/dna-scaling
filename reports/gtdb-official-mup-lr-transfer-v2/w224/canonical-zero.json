@@ -1,0 +1,13 @@
+{
+  "optimizer_updates": 0,
+  "parameter_count": 5223358,
+  "parameter_buffer_sha256": "ad4133b5487fa9a073399281da0ff4e40a36627b4d6dc3bbb9a54e27855be805",
+  "fp32_masters_sha256": "5835326234c6eb8c44945144f3d86f7fbb9da6a08e91a7336e754c1e8a220e70",
+  "checkpoint_dir": "checkpoints/gtdb-official-mup-transfer3e4-v1/w224/canonical-zero",
+  "files_sha256": {
+    "checkpoints/gtdb-official-mup-transfer3e4-v1/w224/canonical-zero/global_step0/mp_rank_00_model_states.pt": "fc9439f82ca89c029f1e26c0199d158e7726e26c7d9efe25b4a5cb45d2166ecc",
+    "checkpoints/gtdb-official-mup-transfer3e4-v1/w224/canonical-zero/global_step0/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt": "b25fd40bf5f9b18f5a858d93fe903fb47cf4c95005eeadc75fb2598ae2a87221"
+  },
+  "protocol_sha256": "8a1f23cf38687ca9b0d2645e7d8d48545e49a7e0e3f27052487cbe8d16da00ec",
+  "source_receipt_sha256": "61e42e26a91dc4b5f84770b3fbee82fe6c083b9af96223ebac01b842871786ca"
+}

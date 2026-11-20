@@ -1,0 +1,22 @@
+{
+  "5m-lr3e3": {
+    "width": 224,
+    "base_peak_lr": 0.003,
+    "gpu": 2
+  },
+  "26m-lr1e4": {
+    "width": 512,
+    "base_peak_lr": 0.0001,
+    "gpu": 3
+  },
+  "26m-lr1e3": {
+    "width": 512,
+    "base_peak_lr": 0.001,
+    "gpu": 4
+  },
+  "26m-lr3e3": {
+    "width": 512,
+    "base_peak_lr": 0.003,
+    "gpu": 6
+  }
+}

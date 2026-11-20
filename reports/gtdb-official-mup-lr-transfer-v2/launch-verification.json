@@ -1,0 +1,53 @@
+{
+  "verified_utc": "2026-11-20T22:03:52.714951+00:00",
+  "all_four_native_smokes_passed": true,
+  "cases": [
+    {
+      "trial": "5m-lr3e3",
+      "gpu": 2,
+      "width": 224,
+      "base_peak_lr": 0.003,
+      "effective_matrix_peak_lr": 0.003,
+      "native_zero_matches_reused_cases": true,
+      "smoke_reload_max_window_difference": 0.0,
+      "wandb": "https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/0144f538ffce3d3e"
+    },
+    {
+      "trial": "26m-lr1e4",
+      "gpu": 3,
+      "width": 512,
+      "base_peak_lr": 0.0001,
+      "effective_matrix_peak_lr": 4.375e-05,
+      "native_zero_matches_reused_cases": true,
+      "smoke_reload_max_window_difference": 0.0,
+      "wandb": "https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/ada1e79f3d1d259d"
+    },
+    {
+      "trial": "26m-lr1e3",
+      "gpu": 4,
+      "width": 512,
+      "base_peak_lr": 0.001,
+      "effective_matrix_peak_lr": 0.0004375,
+      "native_zero_matches_reused_cases": true,
+      "smoke_reload_max_window_difference": 0.0,
+      "wandb": "https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/77c3e6cb91c17ff1"
+    },
+    {
+      "trial": "26m-lr3e3",
+      "gpu": 6,
+      "width": 512,
+      "base_peak_lr": 0.003,
+      "effective_matrix_peak_lr": 0.0013125,
+      "native_zero_matches_reused_cases": true,
+      "smoke_reload_max_window_difference": 0.0,
+      "wandb": "https://forge.coreweave.com/wandb/ksong_/dna-scaling/runs/43cc5e597069c7d2"
+    }
+  ],
+  "reused_completed_cells": 4,
+  "full_grid_launch_allowed": false,
+  "native_checkpoint_hashes_verified_on_pre_argument_registration_and_runtime": true,
+  "native_checkpoint_files_remote_only": [
+    "checkpoints/gtdb-official-mup-transfer3e4-v1/w224/canonical-zero/global_step0/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt",
+    "checkpoints/gtdb-official-mup-transfer3e4-v1/w224/canonical-zero/global_step0/mp_rank_00_model_states.pt"
+  ]
+}

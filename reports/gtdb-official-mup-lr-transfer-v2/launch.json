@@ -1,0 +1,33 @@
+{
+  "launched_utc": "2026-11-20T22:01:06.552263+00:00",
+  "host": "presto",
+  "dispatcher_pid": 3758962,
+  "protocol_sha256": "aae5a3bfc523344924074384afec9b67903fbe2923db1a833a6f15a159117253",
+  "workers": {
+    "5m-lr3e3": {
+      "pid": 3758967,
+      "width": 224,
+      "base_peak_lr": 0.003,
+      "gpu": 2
+    },
+    "26m-lr1e4": {
+      "pid": 3758968,
+      "width": 512,
+      "base_peak_lr": 0.0001,
+      "gpu": 3
+    },
+    "26m-lr1e3": {
+      "pid": 3758969,
+      "width": 512,
+      "base_peak_lr": 0.001,
+      "gpu": 4
+    },
+    "26m-lr3e3": {
+      "pid": 3758970,
+      "width": 512,
+      "base_peak_lr": 0.003,
+      "gpu": 6
+    }
+  },
+  "full_grid_launch_allowed": false
+}
