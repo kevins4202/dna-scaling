@@ -1,0 +1,34 @@
+{
+  "checked_utc": "2026-11-21T06:33:49.820464+00:00",
+  "grid_cells": 25,
+  "new_training_cells": 23,
+  "reused_completed_cells": 2,
+  "protocol_sha256": "f32f26e3d4c86caca7023e2edc851e0e5790ab00c8757a21997484955615fd04",
+  "local_source_and_config_hashes_match_registered_protocol": true,
+  "schedule_endpoints_checked_for_all25": true,
+  "lane_assignments_unique": true,
+  "hosts": {
+    "presto": {
+      "dispatcher_pid": 455250,
+      "gpus": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "vivace": {
+      "dispatcher_pid": 1260999,
+      "gpus": [
+        0,
+        1,
+        2,
+        4
+      ]
+    }
+  },
+  "final_launch_check_utc": "2026-11-21T06:34:40.294565+00:00",
+  "eight_workers_passed_native_smoke_replay": true,
+  "first_real_optimizer_updates_confirmed": true,
+  "queue_scope": "8active+15queued+2reused=25"
+}
