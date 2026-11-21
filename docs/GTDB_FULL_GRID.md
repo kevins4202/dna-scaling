@@ -22,3 +22,7 @@ Source: `scripts/gtdb_mup_grid/`. Configurations: `configs/gtdb-official-mup-gri
 ## Subsequent analysis
 
 Keep the full proposal's five prediction holdouts fixed:5M/50M,10M/250M,15M/1B,20M/100M,25M/500M. Fit the five-parameter loss surface on20 cells and report heldout prediction errors before any25-cell refit. Reusing the two LR-selected100M endpoints must be disclosed. Shared initialization/nested data create dependence; one seed does not measure training-seed variation. Inspect fit conditioning and sensitivity before claiming identifiable exponents or compute-optimal allocation. The externally pretrained7B reference is excluded from this controlled fit.
+
+## Scheduling correction, November21
+
+The initial fixed GPU lanes left the final 5M/1B cell waiting behind another run while Presto GPU4 was idle. The replacement `rebalance.py` stops only the original scheduling parent, adopts the three live workers without stopping training, and assigns the untouched pending cell to idle GPU4 under the existing trial/GPU locks. It checks for further pending work as GPUs finish. The original protocol, lane manifest, training source, data, initialization and schedules remain unchanged. `scheduling-correction.json` records the superseding scheduling action and replacement source hash. This changes execution order only.

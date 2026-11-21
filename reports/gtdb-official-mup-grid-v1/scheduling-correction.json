@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-21T20:34:45.698884+00:00",
+  "reason": "Fixed lanes left pending5M/1B behind activeGPU7 whileGPU4idle; user requested fix",
+  "protocol_sha256_unchanged": "f32f26e3d4c86caca7023e2edc851e0e5790ab00c8757a21997484955615fd04",
+  "old_dispatcher_pid": 455250,
+  "old_dispatcher_only_terminated": true,
+  "active_worker_locks_before": {
+    "w224-d50m": false,
+    "w224-d250m": false,
+    "w224-d500m": false,
+    "w224-d1000m": false,
+    "w320-d50m": false,
+    "w320-d100m": false,
+    "w320-d250m": false,
+    "w320-d500m": true,
+    "w320-d1000m": true,
+    "w384-d50m": false,
+    "w384-d100m": false,
+    "w384-d250m": false,
+    "w384-d500m": true,
+    "w384-d1000m": false
+  },
+  "replacement_dispatcher_pid": 2386224,
+  "scientific_inputs_unchanged": true,
+  "eligible_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "script_sha256": "34ca036de0c89bd15e6aad7c01a116b5130b9c0e5d56a0f551e50d6079b8f880"
+}
