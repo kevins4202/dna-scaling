@@ -1,0 +1,45 @@
+{
+  "complete": true,
+  "counts": {
+    "lafleur3a": {
+      "all": 5391,
+      "clean_primary": 5391,
+      "full_exact": 0,
+      "full_near90": 0,
+      "component_RBS_exact": 0
+    },
+    "hossain3d": {
+      "all": 4350,
+      "clean_primary": 4350,
+      "full_exact": 0,
+      "full_near90": 0,
+      "component_RBS_exact": 0
+    },
+    "urtecho3c": {
+      "all": 10898,
+      "clean_primary": 10898,
+      "full_exact": 0,
+      "full_near90": 0,
+      "component_RBS_exact": 0
+    },
+    "yuS3": {
+      "all": 1493,
+      "clean_primary": 1493,
+      "full_exact": 0,
+      "full_near90": 0,
+      "component_RBS_exact": 0
+    },
+    "kosuri_protein": {
+      "all": 11696,
+      "clean_primary": 11696,
+      "full_exact": 0,
+      "full_near90": 0,
+      "component_RBS_exact": 111
+    }
+  },
+  "screened_records_sha256": "fa6db8f38f95cb055f222b5757dc7c015f2d99bbcd889751c4e42b63ea0d42ef",
+  "training_sha256": "49b1ed031d09a85159ea1cadca275f747a46acac283a1afaaf8d7ef9652c45cf",
+  "training_windows": 488280,
+  "scope": "Full 1,999,994,880-target (2B) GTDB stream; contains exact 50M/100M/250M/500M/1B prefixes, both DNA strands",
+  "elapsed_seconds": 8800.159839868546
+}

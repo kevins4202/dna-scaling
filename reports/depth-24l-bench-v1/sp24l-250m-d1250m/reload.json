@@ -1,0 +1,13 @@
+{
+  "model_id": "sp24l-250m-d1250m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "f0f80a5c2f021eab6577e8346ad828b76e732c08e54ccf1bc1446fe5d12deeb2",
+  "parameter_digest": "a1b19ff76f3d5279dc21715d914d2992f69c8224c971b7691fe61e9f580ba0c6",
+  "model_state_hashes": {
+    "checkpoints/gtdb-250m-v1/250m-lr3e-4/global_step38147/mp_rank_00_model_states.pt": "594e2e5bc4c2cffd75e06032ab15d32433918ccddb5233ea620e2da1f4c3bbb8"
+  }
+}

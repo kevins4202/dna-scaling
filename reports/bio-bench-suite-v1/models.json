@@ -1,0 +1,286 @@
+{
+  "study": "bio-bench-suite-v1",
+  "selection": "Col A (all 7 widths at 1B) union Last Row (w1024 across 50M..2B) = 12 unique checkpoints",
+  "benchmarks": {
+    "b2_coding_mutations": {
+      "description": "Zero-shot prokaryotic genetic-code & reading-frame mutational sensitivity on 256 held-out GTDB validation ORFs (>=750 bp, NCBI Table 11)",
+      "contrasts": [
+        "syn_pos3",
+        "mis_pos3",
+        "mis_pos12",
+        "nonsense",
+        "inframe_3bp_del",
+        "frameshift_1bp"
+      ],
+      "scoring": "batch 1, 4096-bp native context, BF16 weights, reference_fft, FP32 CE, FP64 accumulation"
+    },
+    "b3_codon_periodicity": {
+      "description": "3-bp codon periodicity in per-base NLL across 512 genome-balanced GTDB validation windows + exact codon pos 1/2/3 NLL inside 256 curated ORFs",
+      "scoring": "batch 1, 4096-bp context, BF16 weights, reference_fft, FP32 CE, FP64 accumulation"
+    },
+    "b4a_gtdb_test_nll": {
+      "description": "One-shot untouched GTDB 512-genome Test split NLL (4,096 windows)",
+      "scoring": "exact ref.evaluate, batch 1, BF16 weights, reference_fft, FP32 CE, FP64 accumulation"
+    },
+    "b4b_generation_structure": {
+      "description": "Free-generation prokaryotic biological structure (no CNN): 64 GC-stratified held-out 512-bp prompts -> 1,024-bp continuations (T=1.0, full-vocab sampling) vs matched natural continuations",
+      "metrics": [
+        "valid_acgt_fraction",
+        "gc_abs_error_vs_prompt",
+        "gc_corr_with_prompt",
+        "longest_orf_bp_mean",
+        "longest_orf_bp_median",
+        "orf_ge300_coverage",
+        "frame_stop_asymmetry",
+        "kmer3_jsd",
+        "kmer6_jsd",
+        "kmer4_entropy_bits",
+        "homopolymer_ge10_rate",
+        "zlib_compression_ratio"
+      ]
+    }
+  },
+  "models": {
+    "w512-d1000m": {
+      "width": 512,
+      "parameters": 26094880,
+      "source_study": "gtdb-official-mup-grid-v1",
+      "source_cell": "w512-d1000m",
+      "schedule": "cosine",
+      "nominal_tokens": 1000000000,
+      "step": 30517,
+      "actual_targets": 999981056,
+      "priority": 1,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-grid-v1/w512/w512-d1000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-grid-v1/w512/w512-d1000m/step30517-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-grid-v1/w512/w512-d1000m/eval-step30517-validation.json",
+      "source_complete": "reports/gtdb-official-mup-grid-v1/w512/w512-d1000m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w512-d1000m.yml",
+      "slices": [
+        "col_a_1b"
+      ]
+    },
+    "w768-d1000m": {
+      "width": 768,
+      "parameters": 58016688,
+      "source_study": "gtdb-official-mup-ext-v1",
+      "source_cell": "w768-wsd-d1000m",
+      "schedule": "wsd",
+      "nominal_tokens": 1000000000,
+      "step": 30517,
+      "actual_targets": 999981056,
+      "priority": 2,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-ext-v1/w768/w768-wsd-d1000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-ext-v1/w768/w768-wsd-d1000m/step30517-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-ext-v1/w768/w768-wsd-d1000m/eval-step30517-validation.json",
+      "source_complete": "reports/gtdb-official-mup-ext-v1/w768/w768-wsd-d1000m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w768-d1000m.yml",
+      "slices": [
+        "col_a_1b"
+      ]
+    },
+    "w224-d1000m": {
+      "width": 224,
+      "parameters": 5223358,
+      "source_study": "gtdb-official-mup-grid-v1",
+      "source_cell": "w224-d1000m",
+      "schedule": "cosine",
+      "nominal_tokens": 1000000000,
+      "step": 30517,
+      "actual_targets": 999981056,
+      "priority": 3,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-grid-v1/w224/w224-d1000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-grid-v1/w224/w224-d1000m/step30517-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-grid-v1/w224/w224-d1000m/eval-step30517-validation.json",
+      "source_complete": "reports/gtdb-official-mup-grid-v1/w224/w224-d1000m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w224-d1000m.yml",
+      "slices": [
+        "col_a_1b"
+      ]
+    },
+    "w320-d1000m": {
+      "width": 320,
+      "parameters": 10411060,
+      "source_study": "gtdb-official-mup-grid-v1",
+      "source_cell": "w320-d1000m",
+      "schedule": "cosine",
+      "nominal_tokens": 1000000000,
+      "step": 30517,
+      "actual_targets": 999981056,
+      "priority": 4,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-grid-v1/w320/w320-d1000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-grid-v1/w320/w320-d1000m/step30517-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-grid-v1/w320/w320-d1000m/eval-step30517-validation.json",
+      "source_complete": "reports/gtdb-official-mup-grid-v1/w320/w320-d1000m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w320-d1000m.yml",
+      "slices": [
+        "col_a_1b"
+      ]
+    },
+    "w384-d1000m": {
+      "width": 384,
+      "parameters": 14852568,
+      "source_study": "gtdb-official-mup-grid-v1",
+      "source_cell": "w384-d1000m",
+      "schedule": "cosine",
+      "nominal_tokens": 1000000000,
+      "step": 30517,
+      "actual_targets": 999981056,
+      "priority": 5,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-grid-v1/w384/w384-d1000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-grid-v1/w384/w384-d1000m/step30517-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-grid-v1/w384/w384-d1000m/eval-step30517-validation.json",
+      "source_complete": "reports/gtdb-official-mup-grid-v1/w384/w384-d1000m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w384-d1000m.yml",
+      "slices": [
+        "col_a_1b"
+      ]
+    },
+    "w448-d1000m": {
+      "width": 448,
+      "parameters": 20080508,
+      "source_study": "gtdb-official-mup-grid-v1",
+      "source_cell": "w448-d1000m",
+      "schedule": "cosine",
+      "nominal_tokens": 1000000000,
+      "step": 30517,
+      "actual_targets": 999981056,
+      "priority": 6,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-grid-v1/w448/w448-d1000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-grid-v1/w448/w448-d1000m/step30517-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-grid-v1/w448/w448-d1000m/eval-step30517-validation.json",
+      "source_complete": "reports/gtdb-official-mup-grid-v1/w448/w448-d1000m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w448-d1000m.yml",
+      "slices": [
+        "col_a_1b"
+      ]
+    },
+    "w1024-d50m": {
+      "width": 1024,
+      "parameters": 102521408,
+      "source_study": "gtdb-official-mup-w1024-v1",
+      "source_cell": "w1024-wsd-d50m",
+      "schedule": "wsd",
+      "nominal_tokens": 50000000,
+      "step": 1525,
+      "actual_targets": 49971200,
+      "priority": 7,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d50m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d50m/step1525-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d50m/eval-step1525-validation.json",
+      "source_complete": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d50m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w1024-d50m.yml",
+      "slices": [
+        "row_w1024"
+      ]
+    },
+    "w1024-d100m": {
+      "width": 1024,
+      "parameters": 102521408,
+      "source_study": "gtdb-official-mup-w1024-v1",
+      "source_cell": "w1024-wsd-d100m",
+      "schedule": "wsd",
+      "nominal_tokens": 100000000,
+      "step": 3051,
+      "actual_targets": 99975168,
+      "priority": 8,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d100m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d100m/step3051-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d100m/eval-step3051-validation.json",
+      "source_complete": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d100m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w1024-d100m.yml",
+      "slices": [
+        "row_w1024"
+      ]
+    },
+    "w1024-d250m": {
+      "width": 1024,
+      "parameters": 102521408,
+      "source_study": "gtdb-official-mup-w1024-v1",
+      "source_cell": "w1024-wsd-d250m",
+      "schedule": "wsd",
+      "nominal_tokens": 250000000,
+      "step": 7629,
+      "actual_targets": 249987072,
+      "priority": 9,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d250m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d250m/step7629-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d250m/eval-step7629-validation.json",
+      "source_complete": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d250m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w1024-d250m.yml",
+      "slices": [
+        "row_w1024"
+      ]
+    },
+    "w1024-d500m": {
+      "width": 1024,
+      "parameters": 102521408,
+      "source_study": "gtdb-official-mup-w1024-v1",
+      "source_cell": "w1024-wsd-d500m",
+      "schedule": "wsd",
+      "nominal_tokens": 500000000,
+      "step": 15258,
+      "actual_targets": 499974144,
+      "priority": 10,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d500m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d500m/step15258-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d500m/eval-step15258-validation.json",
+      "source_complete": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d500m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w1024-d500m.yml",
+      "slices": [
+        "row_w1024"
+      ]
+    },
+    "w1024-d1000m": {
+      "width": 1024,
+      "parameters": 102521408,
+      "source_study": "gtdb-official-mup-w1024-v1",
+      "source_cell": "w1024-wsd-d1000m",
+      "schedule": "wsd",
+      "nominal_tokens": 1000000000,
+      "step": 30517,
+      "actual_targets": 999981056,
+      "priority": 11,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d1000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d1000m/step30517-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d1000m/eval-step30517-validation.json",
+      "source_complete": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d1000m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w1024-d1000m.yml",
+      "slices": [
+        "col_a_1b",
+        "row_w1024"
+      ]
+    },
+    "w1024-d2000m": {
+      "width": 1024,
+      "parameters": 102521408,
+      "source_study": "gtdb-official-mup-w1024-v1",
+      "source_cell": "w1024-wsd-d2000m",
+      "schedule": "wsd",
+      "nominal_tokens": 2000000000,
+      "step": 61035,
+      "actual_targets": 1999994880,
+      "priority": 12,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d2000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d2000m/step61035-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d2000m/eval-step61035-validation.json",
+      "source_complete": "reports/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d2000m/complete.json",
+      "config_path": "configs/bio-bench-suite-v1/w1024-d2000m.yml",
+      "slices": [
+        "row_w1024"
+      ]
+    }
+  }
+}

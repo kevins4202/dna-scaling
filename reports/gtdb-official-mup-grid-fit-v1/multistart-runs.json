@@ -1,0 +1,3590 @@
+{
+  "fit20": [
+    {
+      "start_idx": 0,
+      "success": true,
+      "fun": 8.532436498565216e-06,
+      "nit": 472,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.9224633643249078,
+        -2.3377242426018507,
+        -0.09724116326685929,
+        2.062871002796,
+        0.012574481029208493
+      ]
+    },
+    {
+      "start_idx": 1,
+      "success": true,
+      "fun": 8.555137699118821e-06,
+      "nit": 549,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.7628606325833448,
+        -1.6413958645753373,
+        -0.17577799697354332,
+        2.506956152757263,
+        0.013671351388424948
+      ]
+    },
+    {
+      "start_idx": 2,
+      "success": false,
+      "fun": 8.568380566523373e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5473268111679546,
+        -2.2312514681562448,
+        -0.31894201435598835,
+        2.129880706619537,
+        0.015979319633345705
+      ]
+    },
+    {
+      "start_idx": 3,
+      "success": false,
+      "fun": 9.434010235297744e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9570331591617334,
+        -2.125222345289317,
+        -0.2130931627720432,
+        0.01756128983538188,
+        0.014301318420642183
+      ]
+    },
+    {
+      "start_idx": 4,
+      "success": true,
+      "fun": 8.562785376903144e-06,
+      "nit": 73,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.5859829012854813,
+        -2.2348258869167346,
+        -0.28931760395140327,
+        2.1291867726234095,
+        0.015470942389846604
+      ]
+    },
+    {
+      "start_idx": 5,
+      "success": false,
+      "fun": 9.425663154602026e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2167788759124532,
+        -1.7967251570807263,
+        -0.163325039126842,
+        0.012461632810775898,
+        0.013547318764478913
+      ]
+    },
+    {
+      "start_idx": 6,
+      "success": false,
+      "fun": 9.447439958959783e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8943359506640165,
+        -2.0572957472157323,
+        -0.2550014366257103,
+        0.01630510048147427,
+        0.01496431603571152
+      ]
+    },
+    {
+      "start_idx": 7,
+      "success": false,
+      "fun": 9.438216447682462e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8809092967025886,
+        -2.23686477546021,
+        -0.2352729789473228,
+        0.01963636973729837,
+        0.014648461464663422
+      ]
+    },
+    {
+      "start_idx": 8,
+      "success": true,
+      "fun": 8.569856248436067e-06,
+      "nit": 26,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.689159451159319,
+        -1.3928241838457174,
+        -0.21908512567001082,
+        2.6641634464680264,
+        0.014321569255493662
+      ]
+    },
+    {
+      "start_idx": 9,
+      "success": false,
+      "fun": 8.59322453560883e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.41513233488253615,
+        -2.2336713979033678,
+        -0.4377019134687511,
+        2.1296714155476324,
+        0.018212641261159675
+      ]
+    },
+    {
+      "start_idx": 10,
+      "success": true,
+      "fun": 6.323293029689054e-05,
+      "nit": 38,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.051916773142956514,
+        -1.2431623130176093,
+        1.1685178790209123,
+        0.0001,
+        1.246145901149544
+      ]
+    },
+    {
+      "start_idx": 11,
+      "success": true,
+      "fun": 0.00015168462137458554,
+      "nit": 31,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21936222885817472,
+        -4.434440630167919,
+        4.5042602042465845,
+        2.3981463882135876,
+        4.670850398042384
+      ]
+    },
+    {
+      "start_idx": 12,
+      "success": true,
+      "fun": 8.659776899118622e-06,
+      "nit": 24,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.5528722194203689,
+        0.5536635513535666,
+        -0.3143783691136326,
+        3.8719595921270096,
+        0.015857351645186715
+      ]
+    },
+    {
+      "start_idx": 13,
+      "success": false,
+      "fun": 8.666223259037056e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.546301355106843,
+        0.7241526928835215,
+        -0.3195754950799513,
+        3.9771286682880835,
+        0.01594320930291792
+      ]
+    },
+    {
+      "start_idx": 14,
+      "success": true,
+      "fun": 0.00015168993032606157,
+      "nit": 28,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21938849707695285,
+        -1.7731658508853048,
+        -0.817437424453579,
+        4.365692297665119,
+        4.944120894811013
+      ]
+    },
+    {
+      "start_idx": 15,
+      "success": false,
+      "fun": 8.71421915470577e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.4944455955243502,
+        2.391004838873826,
+        -0.36274634956573465,
+        4.994551143273247,
+        0.01670679457192378
+      ]
+    },
+    {
+      "start_idx": 16,
+      "success": true,
+      "fun": 9.70251446709034e-06,
+      "nit": 19,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.23328572769874362,
+        -2.4304435298862046,
+        -0.8350637278077031,
+        0.024217331008479556,
+        0.028723529734193048
+      ]
+    },
+    {
+      "start_idx": 17,
+      "success": false,
+      "fun": 9.430915205788322e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8836720174810503,
+        -2.356093617019827,
+        -0.21881140570163354,
+        0.02229497452186947,
+        0.014385599578340609
+      ]
+    },
+    {
+      "start_idx": 18,
+      "success": false,
+      "fun": 9.427519043058604e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8543999389884057,
+        -2.4920725749305,
+        -0.21898193914147943,
+        0.02608175175386399,
+        0.014390378754285935
+      ]
+    },
+    {
+      "start_idx": 19,
+      "success": false,
+      "fun": 9.413758723909718e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8740651407270125,
+        -2.6900196902298603,
+        -0.1905796234209933,
+        0.03233669228782008,
+        0.013958034832175274
+      ]
+    },
+    {
+      "start_idx": 20,
+      "success": false,
+      "fun": 9.30560403872681e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.3214824755153667,
+        -3.590882992500223,
+        0.017097281560547684,
+        0.09249671781895379,
+        0.011169718595735675
+      ]
+    },
+    {
+      "start_idx": 21,
+      "success": true,
+      "fun": 8.89509462765576e-05,
+      "nit": 27,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.10248171528963779,
+        -1.894927380529575,
+        -0.9802508145024307,
+        0.050327400082269685,
+        0.7687787082352727
+      ]
+    },
+    {
+      "start_idx": 22,
+      "success": false,
+      "fun": 8.576833339298298e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.46961535409403,
+        -3.3845079345260087,
+        0.07155010031731891,
+        1.3639883901755567,
+        0.010516800188361115
+      ]
+    },
+    {
+      "start_idx": 23,
+      "success": false,
+      "fun": 9.478530878870977e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.1950896471051717,
+        -1.2496722807287286,
+        -0.325113649631124,
+        0.0071197812724414335,
+        0.01614954070951311
+      ]
+    },
+    {
+      "start_idx": 24,
+      "success": false,
+      "fun": 8.554426764602074e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6793333577004554,
+        -1.9788879227910687,
+        -0.22533175076230633,
+        2.2937030611118217,
+        0.014425866862355976
+      ]
+    },
+    {
+      "start_idx": 25,
+      "success": false,
+      "fun": 8.56242638067839e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5892123394272766,
+        -2.2250102056263095,
+        -0.28694293250783154,
+        2.1367290043139784,
+        0.015427083065318972
+      ]
+    },
+    {
+      "start_idx": 26,
+      "success": false,
+      "fun": 8.568548475875714e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5601295777231298,
+        -2.4816870144765444,
+        -0.3089685289524322,
+        1.9715863826979816,
+        0.015809451554579336
+      ]
+    },
+    {
+      "start_idx": 27,
+      "success": true,
+      "fun": 9.979230885069856e-06,
+      "nit": 116,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.12127811779471648,
+        2.329420884017635,
+        -1.6669317875144833,
+        4.950230089086312,
+        0.08977834701194069
+      ]
+    },
+    {
+      "start_idx": 28,
+      "success": true,
+      "fun": 8.81983437777627e-06,
+      "nit": 25,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.08911959496127919,
+        0.07538038325144444,
+        -0.9331498829294198,
+        3.5777371729813554,
+        0.032073542461914954
+      ]
+    },
+    {
+      "start_idx": 29,
+      "success": false,
+      "fun": 8.643225994578027e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5216656564134756,
+        -0.020229211323416842,
+        -0.3395689784360964,
+        3.5172932100480363,
+        0.016308421791843414
+      ]
+    },
+    {
+      "start_idx": 30,
+      "success": true,
+      "fun": 5.4684214839503325e-05,
+      "nit": 39,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.2135215623868484,
+        -13.694132722833437,
+        -0.08088451065971189,
+        5.0,
+        0.928519681753179
+      ]
+    },
+    {
+      "start_idx": 31,
+      "success": true,
+      "fun": 0.00015168955967651793,
+      "nit": 28,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.2193895112197905,
+        -0.9775931680875564,
+        3.470142936724491,
+        4.868088738198356,
+        4.8698031469248155
+      ]
+    },
+    {
+      "start_idx": 32,
+      "success": false,
+      "fun": 9.365811669702293e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.886655767038385,
+        -3.3529639263620283,
+        -0.1453436274415115,
+        0.06850894089156041,
+        0.013294743225445117
+      ]
+    },
+    {
+      "start_idx": 33,
+      "success": false,
+      "fun": 9.17468784504418e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6032384683991946,
+        -4.350620900989055,
+        -0.28269862192190115,
+        0.33521788317964496,
+        0.015395408949791802
+      ]
+    },
+    {
+      "start_idx": 34,
+      "success": false,
+      "fun": 8.57045918957606e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5349532320736626,
+        -2.272587491479277,
+        -0.32885490069313633,
+        2.107956448954898,
+        0.01615511425803468
+      ]
+    },
+    {
+      "start_idx": 35,
+      "success": false,
+      "fun": 8.563557277403488e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5807170140294154,
+        -2.2837867973106207,
+        -0.29323316524346105,
+        2.09666501605965,
+        0.015541499509774808
+      ]
+    },
+    {
+      "start_idx": 36,
+      "success": true,
+      "fun": 8.610368876316678e-06,
+      "nit": 306,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.35236599777396227,
+        -2.024465363780498,
+        -0.5058768053228,
+        2.2654566476220652,
+        0.01963291378164087
+      ]
+    },
+    {
+      "start_idx": 37,
+      "success": false,
+      "fun": 9.453081248912643e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7274920856329241,
+        -2.432215722602905,
+        -0.30004920511288063,
+        0.02431477377760815,
+        0.015705664636066655
+      ]
+    },
+    {
+      "start_idx": 38,
+      "success": false,
+      "fun": 8.580672068183727e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.47542686763594083,
+        -2.2614763148395176,
+        -0.37986524331285143,
+        2.114357821401581,
+        0.017079451570606488
+      ]
+    },
+    {
+      "start_idx": 39,
+      "success": true,
+      "fun": 5.3134063056556473e-05,
+      "nit": 61,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21248036668933037,
+        -7.0544658583731294,
+        -0.22200130026606532,
+        0.0008174001688525957,
+        0.8886747697356592
+      ]
+    },
+    {
+      "start_idx": 40,
+      "success": false,
+      "fun": 8.561348532899173e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5968459412344198,
+        -2.264334396995684,
+        -0.28135423957702094,
+        2.1095651777505187,
+        0.015337630654465166
+      ]
+    },
+    {
+      "start_idx": 41,
+      "success": false,
+      "fun": 8.571184984427099e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5292254583340397,
+        -2.1978210307767267,
+        -0.33350606524420795,
+        2.1527065642212557,
+        0.016238657445928156
+      ]
+    },
+    {
+      "start_idx": 42,
+      "success": false,
+      "fun": 8.574684598870719e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5500757287813964,
+        -2.6482203586326163,
+        -0.31689071583173006,
+        1.8591528176430214,
+        0.015951848496855207
+      ]
+    },
+    {
+      "start_idx": 43,
+      "success": false,
+      "fun": 8.576013279238786e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5013930348337283,
+        -2.1870971995999775,
+        -0.35693149552561215,
+        2.1583421467867785,
+        0.016651671443588496
+      ]
+    },
+    {
+      "start_idx": 44,
+      "success": false,
+      "fun": 8.628213378452005e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6447302009981376,
+        -0.04537543412923639,
+        -0.24774943099391963,
+        3.5034584294206708,
+        0.014752407447823907
+      ]
+    },
+    {
+      "start_idx": 45,
+      "success": false,
+      "fun": 8.591892002794327e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5687226372981737,
+        -1.1555213451738184,
+        -0.3021642535249944,
+        2.8132273736900593,
+        0.01566807008169675
+      ]
+    },
+    {
+      "start_idx": 46,
+      "success": false,
+      "fun": 8.714911381892741e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.48744086700791234,
+        2.364097000698903,
+        -0.3689134132198013,
+        4.980281015888586,
+        0.016814845784882095
+      ]
+    },
+    {
+      "start_idx": 47,
+      "success": false,
+      "fun": 8.615570549880832e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.533439130804201,
+        -0.677753206986466,
+        -0.3299167342426673,
+        3.110378515751794,
+        0.01614572746649234
+      ]
+    },
+    {
+      "start_idx": 48,
+      "success": false,
+      "fun": 8.595675076509897e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7844960900417505,
+        -3.2632605944493625,
+        -0.16439959723653835,
+        1.4470823368055934,
+        0.013536797986664642
+      ]
+    },
+    {
+      "start_idx": 49,
+      "success": true,
+      "fun": 8.621778689604785e-06,
+      "nit": 458,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.31507824712617016,
+        -2.2289539396864617,
+        -0.5509505018504322,
+        2.134638542972117,
+        0.020654226522554817
+      ]
+    },
+    {
+      "start_idx": 50,
+      "success": true,
+      "fun": 9.088548735526075e-06,
+      "nit": 191,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.09280835894206366,
+        -4.0342339896425345,
+        -0.9281709589333444,
+        0.845406687394911,
+        0.03202185768207383
+      ]
+    },
+    {
+      "start_idx": 51,
+      "success": false,
+      "fun": 8.567874707940192e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5508390359567691,
+        -2.2721492622573045,
+        -0.31617766623499716,
+        2.1040244374996577,
+        0.015930954170216522
+      ]
+    },
+    {
+      "start_idx": 52,
+      "success": false,
+      "fun": 8.576469976298695e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.4987558811353948,
+        -2.1876385215934757,
+        -0.35916603399339536,
+        2.1564322123405204,
+        0.016703510377640104
+      ]
+    },
+    {
+      "start_idx": 53,
+      "success": false,
+      "fun": 8.582284006362233e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.4666763813986674,
+        -2.2139102140031524,
+        -0.3878303008763003,
+        2.1402144362858713,
+        0.017234100908705172
+      ]
+    },
+    {
+      "start_idx": 54,
+      "success": false,
+      "fun": 8.558965974913043e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6165095081059232,
+        -2.2837445845972155,
+        -0.26732132318667823,
+        2.099458987762579,
+        0.015100284400422095
+      ]
+    },
+    {
+      "start_idx": 55,
+      "success": false,
+      "fun": 8.537029633194076e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8535160825009035,
+        -2.2506109434864445,
+        -0.12890930215866353,
+        2.1174082859827106,
+        0.013010085239236795
+      ]
+    },
+    {
+      "start_idx": 56,
+      "success": false,
+      "fun": 8.638473796996775e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6308553300483252,
+        -3.43230082446214,
+        -0.2578509270231081,
+        1.3301421788676586,
+        0.014973482386925783
+      ]
+    },
+    {
+      "start_idx": 57,
+      "success": false,
+      "fun": 8.56213878630574e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5909686710334738,
+        -2.240270768455012,
+        -0.2856335649790517,
+        2.1252098350141972,
+        0.0154104644093558
+      ]
+    },
+    {
+      "start_idx": 58,
+      "success": false,
+      "fun": 8.610643316240906e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5981741810830656,
+        -3.2126604236393397,
+        -0.28074584965658794,
+        1.4802297313004547,
+        0.015349759793163461
+      ]
+    },
+    {
+      "start_idx": 59,
+      "success": false,
+      "fun": 8.576149989460905e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5008097361681116,
+        -2.2981064137335303,
+        -0.3574428942696629,
+        2.0874944329932816,
+        0.016666303604827477
+      ]
+    },
+    {
+      "start_idx": 60,
+      "success": false,
+      "fun": 8.585860158610683e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.582643785664271,
+        -1.2728021062210397,
+        -0.2916642165084392,
+        2.73798015751244,
+        0.01549367611541233
+      ]
+    },
+    {
+      "start_idx": 61,
+      "success": false,
+      "fun": 8.570991809232183e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5592673730454266,
+        -1.8639874831289396,
+        -0.3095073750188664,
+        2.365416164023369,
+        0.015807848856052995
+      ]
+    },
+    {
+      "start_idx": 62,
+      "success": false,
+      "fun": 8.577623612125202e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.4917131989331608,
+        -2.256304010210996,
+        -0.3653349672354349,
+        2.11634245702119,
+        0.01681229323344742
+      ]
+    },
+    {
+      "start_idx": 63,
+      "success": false,
+      "fun": 8.568847155294868e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5441903850656299,
+        -2.2708004541442284,
+        -0.32146817137858047,
+        2.107522480497006,
+        0.016018502013619186
+      ]
+    },
+    {
+      "start_idx": 64,
+      "success": true,
+      "fun": 8.796133952308052e-06,
+      "nit": 30,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.19049756802995066,
+        2.3964557206794472,
+        -0.7330489537114678,
+        4.999999942311135,
+        0.025312534835671974
+      ]
+    },
+    {
+      "start_idx": 65,
+      "success": false,
+      "fun": 8.571032387897853e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6559150010598765,
+        -1.4560657676452233,
+        -0.24037963485635933,
+        2.6249091908088715,
+        0.01465493313119479
+      ]
+    },
+    {
+      "start_idx": 66,
+      "success": false,
+      "fun": 9.407101899659444e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.00838861321015,
+        -2.5159360294170225,
+        -0.1441220997302692,
+        0.026454651751538712,
+        0.013268407637634585
+      ]
+    },
+    {
+      "start_idx": 67,
+      "success": true,
+      "fun": 9.483273854457497e-06,
+      "nit": 21,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.7687902915300414,
+        -1.891811670593186,
+        -0.3602825805962333,
+        0.013759067826950234,
+        0.01678282623421327
+      ]
+    },
+    {
+      "start_idx": 68,
+      "success": true,
+      "fun": 1.0340848579949043e-05,
+      "nit": 22,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.5196952243164424,
+        -0.7538423280828458,
+        -1.3748403945330308,
+        0.004282226761006879,
+        0.05695721005143022
+      ]
+    },
+    {
+      "start_idx": 69,
+      "success": true,
+      "fun": 5.772886393664961e-05,
+      "nit": 41,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21307652797880122,
+        -4.5731976650034385,
+        0.5068277080718319,
+        2.105038835561876,
+        1.0728515151838731
+      ]
+    },
+    {
+      "start_idx": 70,
+      "success": false,
+      "fun": 9.42876811443657e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.4655214401066943,
+        -1.4721033817538525,
+        -0.16140107551550084,
+        0.008960022412682244,
+        0.013523969720205588
+      ]
+    },
+    {
+      "start_idx": 71,
+      "success": false,
+      "fun": 9.425278824539295e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8632920964397285,
+        -2.5069972713268425,
+        -0.21285788218128607,
+        0.02624142354192519,
+        0.014294942052470236
+      ]
+    },
+    {
+      "start_idx": 72,
+      "success": false,
+      "fun": 9.438518283866081e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9605268203278555,
+        -2.0472163490389472,
+        -0.2234028659918359,
+        0.016260399345810153,
+        0.014467253764011026
+      ]
+    },
+    {
+      "start_idx": 73,
+      "success": true,
+      "fun": 9.808682779002794e-06,
+      "nit": 129,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.11358597263870075,
+        2.2056849377503633,
+        -1.6244598445297482,
+        4.887143022733727,
+        0.08418480881630307
+      ]
+    },
+    {
+      "start_idx": 74,
+      "success": false,
+      "fun": 9.398531660634534e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9726636606643007,
+        -2.740638118297231,
+        -0.14062878871064616,
+        0.03367160296282821,
+        0.013222394078098176
+      ]
+    },
+    {
+      "start_idx": 75,
+      "success": false,
+      "fun": 8.563476342456147e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5816557600665412,
+        -2.20127328220367,
+        -0.29252178249506083,
+        2.150882730513784,
+        0.015525025407213055
+      ]
+    },
+    {
+      "start_idx": 76,
+      "success": true,
+      "fun": 3.32064739023616e-05,
+      "nit": 38,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.20516084727805284,
+        -2.3393580349246776,
+        -1.1210921347297684,
+        2.1375780434893428,
+        0.5686540040302485
+      ]
+    },
+    {
+      "start_idx": 77,
+      "success": false,
+      "fun": 8.574286901920274e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5105725434523801,
+        -2.237988008492787,
+        -0.34907461987830474,
+        2.1272628748941638,
+        0.016513304917296634
+      ]
+    },
+    {
+      "start_idx": 78,
+      "success": false,
+      "fun": 8.64121542216245e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.568094311941894,
+        0.08387105293869127,
+        -0.30258932392949467,
+        3.5825500146564706,
+        0.015661148567957747
+      ]
+    },
+    {
+      "start_idx": 79,
+      "success": true,
+      "fun": 9.727285580018872e-06,
+      "nit": 22,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.24262529741282501,
+        -2.228824793316075,
+        -0.863524705627216,
+        0.019550038852740446,
+        0.029704635569472015
+      ]
+    },
+    {
+      "start_idx": 80,
+      "success": false,
+      "fun": 9.419014509564353e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.6921218652156935,
+        -1.4210401255394203,
+        -0.12148304217903264,
+        0.008455088401702877,
+        0.012948432401953452
+      ]
+    },
+    {
+      "start_idx": 81,
+      "success": false,
+      "fun": 9.417049500030173e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.5504351170770594,
+        -1.5592457619359055,
+        -0.11783182541399077,
+        0.009775189235137751,
+        0.012915285945777443
+      ]
+    },
+    {
+      "start_idx": 82,
+      "success": true,
+      "fun": 8.651931368085419e-06,
+      "nit": 27,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.32933006883473287,
+        -0.7958131110327612,
+        -0.5331237736749209,
+        3.0387077196435697,
+        0.020211195953757394
+      ]
+    },
+    {
+      "start_idx": 83,
+      "success": false,
+      "fun": 9.44912498280023e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2961057211139724,
+        -1.40377136106922,
+        -0.23287634892181933,
+        0.008327275193752742,
+        0.014614104813369118
+      ]
+    },
+    {
+      "start_idx": 84,
+      "success": false,
+      "fun": 8.577315461047122e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.4950088679381911,
+        -2.236737670445272,
+        -0.36246439988428186,
+        2.1239269634433486,
+        0.01675838697777569
+      ]
+    },
+    {
+      "start_idx": 85,
+      "success": false,
+      "fun": 8.545010112682949e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7540444054211377,
+        -2.218628153776882,
+        -0.18075897637039895,
+        2.142282836247362,
+        0.013756758324929888
+      ]
+    },
+    {
+      "start_idx": 86,
+      "success": true,
+      "fun": 9.127227580444314e-05,
+      "nit": 29,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -1.4476772965744282,
+        0.00716432065711585,
+        8.426372896178671,
+        0.0004267679597252229,
+        3.1460917742993066
+      ]
+    },
+    {
+      "start_idx": 87,
+      "success": false,
+      "fun": 9.455590800728501e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.1354334564774777,
+        -1.5221014791578105,
+        -0.258693885093889,
+        0.009446713294591182,
+        0.015026623994743154
+      ]
+    },
+    {
+      "start_idx": 88,
+      "success": false,
+      "fun": 9.479254543580704e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -2.771807100595347,
+        -0.6522250294577564,
+        -0.3171189461382793,
+        0.003890428666572589,
+        0.01600728356801598
+      ]
+    },
+    {
+      "start_idx": 89,
+      "success": false,
+      "fun": 8.572718665450465e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5201748740387615,
+        -2.246310327920881,
+        -0.34102263240799974,
+        2.1235308721708095,
+        0.016365008244414492
+      ]
+    },
+    {
+      "start_idx": 90,
+      "success": true,
+      "fun": 9.47664191333307e-06,
+      "nit": 22,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -1.5761152852634281,
+        -0.9819431856840344,
+        -0.31428438139462567,
+        0.005420540715338079,
+        0.015959066721612757
+      ]
+    },
+    {
+      "start_idx": 91,
+      "success": false,
+      "fun": 9.446842987648547e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.101272497725396,
+        -1.6734224575719103,
+        -0.2338156283935825,
+        0.011051736578394115,
+        0.014626615896496071
+      ]
+    },
+    {
+      "start_idx": 92,
+      "success": false,
+      "fun": 9.478040055570714e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -2.0148357219312447,
+        -0.803632522000749,
+        -0.313966812849033,
+        0.004477374929271341,
+        0.015945978461180538
+      ]
+    },
+    {
+      "start_idx": 93,
+      "success": false,
+      "fun": 8.577964702550148e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.49084409132921947,
+        -2.1979147280358764,
+        -0.36605909692063804,
+        2.149301907149114,
+        0.016833513357746462
+      ]
+    },
+    {
+      "start_idx": 94,
+      "success": true,
+      "fun": 9.578949018576122e-06,
+      "nit": 20,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.8608903571503542,
+        -1.1071505226316194,
+        -0.5811838769429486,
+        0.006155220548480052,
+        0.021451657453468657
+      ]
+    },
+    {
+      "start_idx": 95,
+      "success": true,
+      "fun": 9.430777354834477e-06,
+      "nit": 24,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -1.1412566686337078,
+        -1.8302130281527196,
+        -0.18439517358537616,
+        0.012911412002439488,
+        0.013861773829550776
+      ]
+    },
+    {
+      "start_idx": 96,
+      "success": false,
+      "fun": 9.419062685888455e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9611942487184214,
+        -2.381681677403651,
+        -0.17835805983925465,
+        0.02306530109302379,
+        0.013771789684992949
+      ]
+    },
+    {
+      "start_idx": 97,
+      "success": false,
+      "fun": 9.414729275502998e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.3440634274166292,
+        -1.8057717953210461,
+        -0.12092113714366308,
+        0.01254433211679228,
+        0.01294390150223276
+      ]
+    },
+    {
+      "start_idx": 98,
+      "success": false,
+      "fun": 9.507813715519034e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2652283736506733,
+        -1.0134317361683054,
+        -0.4052112295843427,
+        0.005606303783818362,
+        0.017644725367499475
+      ]
+    },
+    {
+      "start_idx": 99,
+      "success": false,
+      "fun": 9.499835316520694e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -2.207241551367482,
+        -0.6603840512212245,
+        -0.3781725822356126,
+        0.0038982590194079664,
+        0.01710107046816345
+      ]
+    },
+    {
+      "start_idx": 100,
+      "success": true,
+      "fun": 8.805139665536008e-05,
+      "nit": 23,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.9558137752047696,
+        -0.1532492133081404,
+        6.501931464595081,
+        0.00037619993375376454,
+        2.6599246862938277
+      ]
+    },
+    {
+      "start_idx": 101,
+      "success": true,
+      "fun": 3.7196061161814567e-05,
+      "nit": 88,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.13337856823636718,
+        -2.3961896438690977,
+        -0.9044050343212303,
+        0.018497273710438446,
+        0.6228991488419862
+      ]
+    },
+    {
+      "start_idx": 102,
+      "success": false,
+      "fun": 8.576837192601037e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5042488534265616,
+        -2.0674411894449345,
+        -0.3544638334662889,
+        2.242783324688701,
+        0.01659849940257947
+      ]
+    },
+    {
+      "start_idx": 103,
+      "success": false,
+      "fun": 8.597866627018658e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5270726155008416,
+        -1.1511368338880967,
+        -0.335164865434156,
+        2.817483922893924,
+        0.016241137472088805
+      ]
+    },
+    {
+      "start_idx": 104,
+      "success": false,
+      "fun": 9.437583628846778e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.5129207937846691,
+        -1.332379870850339,
+        -0.18963011683384864,
+        0.007727389041670194,
+        0.013941082699491335
+      ]
+    },
+    {
+      "start_idx": 105,
+      "success": true,
+      "fun": 8.575629263092175e-06,
+      "nit": 37,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.5229057134047259,
+        -1.896307896272098,
+        -0.33867571085728143,
+        2.34546529908238,
+        0.016320925962496045
+      ]
+    },
+    {
+      "start_idx": 106,
+      "success": false,
+      "fun": 8.61220066776464e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.34467776809234163,
+        -2.226116758174834,
+        -0.5148781903848257,
+        2.1354785150136353,
+        0.019841856012240724
+      ]
+    },
+    {
+      "start_idx": 107,
+      "success": false,
+      "fun": 9.441923087969606e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.7593417188483609,
+        -1.1378015348721648,
+        -0.20002379850178253,
+        0.006345644210565886,
+        0.014096059859977948
+      ]
+    },
+    {
+      "start_idx": 108,
+      "success": false,
+      "fun": 8.558962887367816e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6298315518244821,
+        -2.46706608317309,
+        -0.25807557362235095,
+        1.9807172326150388,
+        0.014958296882174675
+      ]
+    },
+    {
+      "start_idx": 109,
+      "success": false,
+      "fun": 9.475441087248181e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7473398169355625,
+        -2.049143786541558,
+        -0.3433606984941469,
+        0.016223901080074855,
+        0.01647980616047209
+      ]
+    },
+    {
+      "start_idx": 110,
+      "success": false,
+      "fun": 8.548614783171208e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7101610683229221,
+        -2.2662437540695226,
+        -0.20633424647735688,
+        2.1092465763468264,
+        0.014139061825923479
+      ]
+    },
+    {
+      "start_idx": 111,
+      "success": false,
+      "fun": 8.578407419360857e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5309074683322222,
+        -1.722235528538819,
+        -0.3320716622440144,
+        2.456232658597533,
+        0.01619845358002534
+      ]
+    },
+    {
+      "start_idx": 112,
+      "success": true,
+      "fun": 6.755805618137163e-05,
+      "nit": 13,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.16192159935477524,
+        -2.4904030597491857,
+        0.7800841271780924,
+        0.12995621580621533,
+        1.1007261613438961
+      ]
+    },
+    {
+      "start_idx": 113,
+      "success": false,
+      "fun": 9.467288102405667e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8729489028976932,
+        -1.8362328483079002,
+        -0.30847793520224637,
+        0.012935323918477563,
+        0.01586103465347783
+      ]
+    },
+    {
+      "start_idx": 114,
+      "success": false,
+      "fun": 9.438146372109349e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2436148447062625,
+        -1.5878756358135535,
+        -0.19997702114090307,
+        0.010058027687655175,
+        0.014102433533520154
+      ]
+    },
+    {
+      "start_idx": 115,
+      "success": true,
+      "fun": 9.6880913830874e-06,
+      "nit": 16,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.7597280520294433,
+        -0.9467568458107799,
+        -0.7818049653695353,
+        0.005228015704498847,
+        0.02698670261568847
+      ]
+    },
+    {
+      "start_idx": 116,
+      "success": false,
+      "fun": 8.712354655094078e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5111744743808558,
+        2.376743150426696,
+        -0.34832564874576905,
+        4.9902224207299986,
+        0.016448955262855492
+      ]
+    },
+    {
+      "start_idx": 117,
+      "success": false,
+      "fun": 8.567166049783764e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5555668566843993,
+        -2.2028334966381626,
+        -0.31244299409366433,
+        2.1483067709685506,
+        0.015868028051892222
+      ]
+    },
+    {
+      "start_idx": 118,
+      "success": false,
+      "fun": 9.454336426007164e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2335999229509864,
+        -1.4165765254593967,
+        -0.2513880998791164,
+        0.00844657546481479,
+        0.014895619377240477
+      ]
+    },
+    {
+      "start_idx": 119,
+      "success": true,
+      "fun": 9.540601105601794e-06,
+      "nit": 25,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.7713790349525173,
+        -1.4163529827321688,
+        -0.4987856371192554,
+        0.008434079331320763,
+        0.01955873368540884
+      ]
+    },
+    {
+      "start_idx": 120,
+      "success": true,
+      "fun": 9.620117805029845e-06,
+      "nit": 18,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -1.518023578201578,
+        -0.5507358330606202,
+        -0.6594499366190583,
+        0.0035028539907956454,
+        0.023439598482014226
+      ]
+    },
+    {
+      "start_idx": 121,
+      "success": false,
+      "fun": 8.560179974969848e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6081767019641101,
+        -2.331076894477287,
+        -0.2731858183547703,
+        2.0657535008837256,
+        0.015208429193780688
+      ]
+    },
+    {
+      "start_idx": 122,
+      "success": true,
+      "fun": 9.828028770202707e-06,
+      "nit": 19,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.4280227572805935,
+        -1.253664179333014,
+        -0.9748898806838594,
+        0.007138447729384591,
+        0.033948463681233755
+      ]
+    },
+    {
+      "start_idx": 123,
+      "success": false,
+      "fun": 9.46314365692879e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.022110666906913,
+        -1.6054164047398818,
+        -0.28637577251183133,
+        0.010273134474853942,
+        0.015473235235462166
+      ]
+    },
+    {
+      "start_idx": 124,
+      "success": false,
+      "fun": 9.457060122203346e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.1174831999255361,
+        -1.5309530730570327,
+        -0.263746589755689,
+        0.00953438621810831,
+        0.01510502377693743
+      ]
+    },
+    {
+      "start_idx": 125,
+      "success": false,
+      "fun": 9.446769641908807e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.931886247664189,
+        -1.9838957891603135,
+        -0.24809249140784517,
+        0.015251612466339787,
+        0.014856407223603771
+      ]
+    },
+    {
+      "start_idx": 126,
+      "success": false,
+      "fun": 8.58532311716006e-06,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.4738287361445026,
+        -2.5580624645247907,
+        -0.38139815301984054,
+        1.9241155400886045,
+        0.017113762339110435
+      ]
+    },
+    {
+      "start_idx": 127,
+      "success": true,
+      "fun": 4.336467642010781e-05,
+      "nit": 37,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.046314477056218176,
+        -1.2764377483507234,
+        -0.6412155167709155,
+        0.0017642027677324235,
+        0.7272433148524979
+      ]
+    }
+  ],
+  "fit25": [
+    {
+      "start_idx": 0,
+      "success": true,
+      "fun": 1.0980671502687443e-05,
+      "nit": 26,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.6689194775731733,
+        -1.8502446546150617,
+        -0.44280508186522194,
+        0.012322275337077325,
+        0.018380187704039756
+      ]
+    },
+    {
+      "start_idx": 1,
+      "success": false,
+      "fun": 1.077864161729033e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.1167284219220428,
+        -2.799691266310809,
+        -0.08034620318584987,
+        0.033907310736747374,
+        0.012401962218484958
+      ]
+    },
+    {
+      "start_idx": 2,
+      "success": false,
+      "fun": 1.0256337526780766e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6609569776300503,
+        -3.530807576805265,
+        -0.2377685065398174,
+        1.297475075218678,
+        0.014647861203839409
+      ]
+    },
+    {
+      "start_idx": 3,
+      "success": false,
+      "fun": 1.0848223565242418e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9240538673579899,
+        -2.2771790772209783,
+        -0.20868032709301976,
+        0.019450506020322493,
+        0.014222900929816566
+      ]
+    },
+    {
+      "start_idx": 4,
+      "success": true,
+      "fun": 1.0731771725150981e-05,
+      "nit": 38,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.518530992788187,
+        -4.233200909252434,
+        -0.3524703471016716,
+        0.22753928629879241,
+        0.016628646169954676
+      ]
+    },
+    {
+      "start_idx": 5,
+      "success": true,
+      "fun": 8.381119567491133e-05,
+      "nit": 16,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.07029391811212833,
+        -1.1442241005697347,
+        -0.9072207250468513,
+        0.03451960516090032,
+        0.5754520033056629
+      ]
+    },
+    {
+      "start_idx": 6,
+      "success": false,
+      "fun": 1.0826498096666032e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0352186199531932,
+        -2.255306489158695,
+        -0.16134033459743477,
+        0.018801507860660475,
+        0.013520970071069727
+      ]
+    },
+    {
+      "start_idx": 7,
+      "success": false,
+      "fun": 1.085429627901302e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7851415976960839,
+        -2.6569362314752256,
+        -0.2419709115364806,
+        0.029003343857947166,
+        0.014755776918281895
+      ]
+    },
+    {
+      "start_idx": 8,
+      "success": true,
+      "fun": 1.0620795552087206e-05,
+      "nit": 38,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.283778304580737,
+        -1.6229163230356456,
+        -0.5917991207166268,
+        2.5582850355039906,
+        0.021591030664368148
+      ]
+    },
+    {
+      "start_idx": 9,
+      "success": false,
+      "fun": 1.02404221539116e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7193188957771259,
+        -3.470557739181003,
+        -0.20129507357213192,
+        1.3489140440739162,
+        0.014088662853069575
+      ]
+    },
+    {
+      "start_idx": 10,
+      "success": false,
+      "fun": 1.089288753306268e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.7536932500108318,
+        -0.9742619055568575,
+        -0.2736802599626661,
+        0.005021937742009225,
+        0.015273837599700574
+      ]
+    },
+    {
+      "start_idx": 11,
+      "success": false,
+      "fun": 1.075821184525905e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.704463754489077,
+        -3.8821191270292053,
+        -0.22712661832689637,
+        0.124180447738379,
+        0.014512662157617552
+      ]
+    },
+    {
+      "start_idx": 12,
+      "success": true,
+      "fun": 1.072882863563442e-05,
+      "nit": 21,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.5548263302241581,
+        0.5506145016328537,
+        -0.3128733375568444,
+        3.9130675038540836,
+        0.015841724266358773
+      ]
+    },
+    {
+      "start_idx": 13,
+      "success": true,
+      "fun": 1.0302491296016231e-05,
+      "nit": 460,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.5188870976047363,
+        -3.49231040414909,
+        -0.34266983728261113,
+        1.3303442282786022,
+        0.016422213300187397
+      ]
+    },
+    {
+      "start_idx": 14,
+      "success": true,
+      "fun": 0.000190994490224046,
+      "nit": 22,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21922509005308605,
+        -0.2916110497160722,
+        0.2043739704693042,
+        3.7053009673574815,
+        4.47394915840215
+      ]
+    },
+    {
+      "start_idx": 15,
+      "success": true,
+      "fun": 0.00019098070179074926,
+      "nit": 23,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21922339653760653,
+        -0.0867248316851042,
+        4.98732900184655,
+        3.820418366356333,
+        4.427147597357122
+      ]
+    },
+    {
+      "start_idx": 16,
+      "success": true,
+      "fun": 1.1299866696465663e-05,
+      "nit": 27,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.23285185995780974,
+        -2.4290269274234255,
+        -0.8372159507650938,
+        0.022461719563377263,
+        0.028773319821247364
+      ]
+    },
+    {
+      "start_idx": 17,
+      "success": false,
+      "fun": 1.0813729432695855e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9522585715455222,
+        -2.676380939214123,
+        -0.15503109475404034,
+        0.029658188477987013,
+        0.013425465431051928
+      ]
+    },
+    {
+      "start_idx": 18,
+      "success": true,
+      "fun": 6.618534320848373e-05,
+      "nit": 35,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.1375341776259761,
+        -2.386917788239773,
+        0.20143721976451848,
+        0.02061608363367455,
+        0.9557812034487851
+      ]
+    },
+    {
+      "start_idx": 19,
+      "success": false,
+      "fun": 1.0830467360520044e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8435817996571369,
+        -2.7721271538744627,
+        -0.20030190681569363,
+        0.03273854375732233,
+        0.01410034210212319
+      ]
+    },
+    {
+      "start_idx": 20,
+      "success": true,
+      "fun": 1.037683687757967e-05,
+      "nit": 256,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.37495290267657516,
+        -3.305990140483453,
+        -0.48087344759391215,
+        1.463463130124232,
+        0.019116898513219283
+      ]
+    },
+    {
+      "start_idx": 21,
+      "success": false,
+      "fun": 1.0821086732351685e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0130869291604738,
+        -2.3901972658888937,
+        -0.15512384424781012,
+        0.021645248078860424,
+        0.013435607153855816
+      ]
+    },
+    {
+      "start_idx": 22,
+      "success": true,
+      "fun": 4.004597367093017e-05,
+      "nit": 48,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.062955007429606,
+        -1.7983913745132156,
+        -1.2871171946845792,
+        0.007645268688908284,
+        0.5197895963097913
+      ]
+    },
+    {
+      "start_idx": 23,
+      "success": false,
+      "fun": 1.0877096853763905e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2455861869182925,
+        -1.4244892352430931,
+        -0.24481487032671476,
+        0.008076950722740632,
+        0.014813497026432539
+      ]
+    },
+    {
+      "start_idx": 24,
+      "success": true,
+      "fun": 1.0377327329352309e-05,
+      "nit": 52,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.8502772741426101,
+        -1.8627462262018892,
+        -0.13044414887551725,
+        2.4099885040922793,
+        0.013027047093024737
+      ]
+    },
+    {
+      "start_idx": 25,
+      "success": true,
+      "fun": 0.00019092034204810484,
+      "nit": 30,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21911825872400464,
+        -2.416739269985049,
+        -2.240206197628168,
+        2.34945139848756,
+        3.868123027944968
+      ]
+    },
+    {
+      "start_idx": 26,
+      "success": true,
+      "fun": 0.00019091258078129852,
+      "nit": 26,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.2191077737813663,
+        -2.507149484496599,
+        0.6964318406218509,
+        2.2880828984202783,
+        3.7754445815531934
+      ]
+    },
+    {
+      "start_idx": 27,
+      "success": true,
+      "fun": 8.682929602440775e-05,
+      "nit": 48,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21387021212668567,
+        -6.052034035522245,
+        1.9024792237469448,
+        5.0,
+        1.440794003458424
+      ]
+    },
+    {
+      "start_idx": 28,
+      "success": true,
+      "fun": 1.1003689940919684e-05,
+      "nit": 28,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.12707096265258036,
+        0.08258356578829523,
+        -0.8514566652330586,
+        3.6230709878177993,
+        0.029064964043525193
+      ]
+    },
+    {
+      "start_idx": 29,
+      "success": false,
+      "fun": 1.062543414749962e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7197808965779681,
+        -0.10845116355074774,
+        -0.20041543246764387,
+        3.5072535458814014,
+        0.014029880713450942
+      ]
+    },
+    {
+      "start_idx": 30,
+      "success": true,
+      "fun": 0.0001909922160918227,
+      "nit": 24,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.2192245677905053,
+        -0.21498151327761922,
+        0.8939421853459744,
+        3.748529739726517,
+        3.772279614776136
+      ]
+    },
+    {
+      "start_idx": 31,
+      "success": true,
+      "fun": 0.00019099500334812165,
+      "nit": 23,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21922591868783692,
+        -0.24190931084875586,
+        4.019208964573958,
+        3.735732424924468,
+        4.999789164107561
+      ]
+    },
+    {
+      "start_idx": 32,
+      "success": false,
+      "fun": 1.0204342364305115e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9114833666360819,
+        -3.5576240642567156,
+        -0.10256416951225436,
+        1.2763599161712322,
+        0.01266982982531853
+      ]
+    },
+    {
+      "start_idx": 33,
+      "success": false,
+      "fun": 1.0449869898489584e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6856719900535221,
+        -4.366483648425261,
+        -0.22422643376336873,
+        0.546477257350623,
+        0.014456340748484465
+      ]
+    },
+    {
+      "start_idx": 34,
+      "success": false,
+      "fun": 1.042076919872325e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0084208600913656,
+        -4.35504286305189,
+        -0.06488712230996867,
+        0.48537903158228035,
+        0.01217863340118237
+      ]
+    },
+    {
+      "start_idx": 35,
+      "success": false,
+      "fun": 1.0196858773730732e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9498370652005221,
+        -3.4865660266759066,
+        -0.08589901628242151,
+        1.338085504269681,
+        0.012444714944421328
+      ]
+    },
+    {
+      "start_idx": 36,
+      "success": false,
+      "fun": 1.0257727094522801e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6521359158726691,
+        -3.4553071765710044,
+        -0.24350839471710242,
+        1.3524635855228473,
+        0.014738758041873426
+      ]
+    },
+    {
+      "start_idx": 37,
+      "success": false,
+      "fun": 1.0253292467309727e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6677552056703538,
+        -3.491728356178431,
+        -0.23330692140259202,
+        1.3301848108611467,
+        0.014576643891531132
+      ]
+    },
+    {
+      "start_idx": 38,
+      "success": false,
+      "fun": 1.6732438397286194e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8169424278410412,
+        -19.757226042475295,
+        -0.14551084855426777,
+        4.685135533971306,
+        0.013407081132017596
+      ]
+    },
+    {
+      "start_idx": 39,
+      "success": false,
+      "fun": 1.0812049726835069e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7939477294433214,
+        -3.1889580800465254,
+        -0.2008168955959976,
+        0.052217867068977665,
+        0.014115072306096654
+      ]
+    },
+    {
+      "start_idx": 40,
+      "success": false,
+      "fun": 1.0301524649930923e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7800392227192589,
+        -2.504351740106202,
+        -0.166531515452734,
+        1.9959194499575739,
+        0.0135497188102479
+      ]
+    },
+    {
+      "start_idx": 41,
+      "success": false,
+      "fun": 1.025835103490399e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6494757884894488,
+        -3.481633610418259,
+        -0.24523634082935447,
+        1.3402174790677988,
+        0.014772943734189947
+      ]
+    },
+    {
+      "start_idx": 42,
+      "success": true,
+      "fun": 1.3448353214363119e-05,
+      "nit": 100,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.13060485443211856,
+        2.096483131522767,
+        -1.7163793613057106,
+        4.889062489533988,
+        0.09818485975008502
+      ]
+    },
+    {
+      "start_idx": 43,
+      "success": false,
+      "fun": 1.0303990965628477e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.5955193189765939,
+        -3.4335965574181624,
+        -0.28301580887684413,
+        1.3288129650110625,
+        0.015378911624241036
+      ]
+    },
+    {
+      "start_idx": 44,
+      "success": false,
+      "fun": 1.0553701143784335e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8170300736761659,
+        -0.5893101750352713,
+        -0.14692388986626898,
+        3.2048416103777613,
+        0.013244653440213609
+      ]
+    },
+    {
+      "start_idx": 45,
+      "success": false,
+      "fun": 1.0577303252375709e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7098102239339594,
+        -0.5602174761955651,
+        -0.2063870341831633,
+        3.2291723817665074,
+        0.01412532803698827
+      ]
+    },
+    {
+      "start_idx": 46,
+      "success": true,
+      "fun": 0.00019098154802940428,
+      "nit": 20,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.2192100776285171,
+        -0.8049882115718087,
+        -0.8558162625834599,
+        3.3821423052320925,
+        4.991240725056494
+      ]
+    },
+    {
+      "start_idx": 47,
+      "success": true,
+      "fun": 9.581124090045172e-05,
+      "nit": 36,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21555404985991491,
+        -1.7589289321486856,
+        2.9531643315943867,
+        5.0,
+        1.731443585083831
+      ]
+    },
+    {
+      "start_idx": 48,
+      "success": false,
+      "fun": 1.0231701375793855e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7589253880124742,
+        -3.5132383569258208,
+        -0.17857080718901835,
+        1.3160301332074005,
+        0.013739107687120115
+      ]
+    },
+    {
+      "start_idx": 49,
+      "success": false,
+      "fun": 1.0223283887869435e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7953657966849452,
+        -3.4598771895493976,
+        -0.15873089376445906,
+        1.3548885302170073,
+        0.013453466911193635
+      ]
+    },
+    {
+      "start_idx": 50,
+      "success": false,
+      "fun": 1.0247895612864242e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6884430642108708,
+        -3.4834369845894004,
+        -0.2201687478716077,
+        1.3371445972013414,
+        0.014368888989490469
+      ]
+    },
+    {
+      "start_idx": 51,
+      "success": false,
+      "fun": 1.0253904905142587e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7413445763959907,
+        -3.8311098313038268,
+        -0.18887493086338372,
+        1.08322366976353,
+        0.013894022643998654
+      ]
+    },
+    {
+      "start_idx": 52,
+      "success": false,
+      "fun": 1.0245989685494602e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7191280487373407,
+        -3.2448289088861064,
+        -0.20135592645786204,
+        1.4970561909941411,
+        0.014074788675198666
+      ]
+    },
+    {
+      "start_idx": 53,
+      "success": false,
+      "fun": 1.0824097967526593e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8883822867906856,
+        -2.7162281812267466,
+        -0.18188942919289233,
+        0.030812955194687484,
+        0.013825144345301122
+      ]
+    },
+    {
+      "start_idx": 54,
+      "success": true,
+      "fun": 1.0275628478789326e-05,
+      "nit": 561,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.632081998264416,
+        -3.7404911870782387,
+        -0.2572020152345989,
+        1.1640919724044005,
+        0.014967442612656846
+      ]
+    },
+    {
+      "start_idx": 55,
+      "success": false,
+      "fun": 1.0267930114929397e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6166462036108302,
+        -3.462715795199203,
+        -0.26768177511465585,
+        1.3547754187471555,
+        0.015135922752841261
+      ]
+    },
+    {
+      "start_idx": 56,
+      "success": false,
+      "fun": 1.022327503767493e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8196577943228167,
+        -3.2681323847447383,
+        -0.14603545064881532,
+        1.4875722207755577,
+        0.013265713941883299
+      ]
+    },
+    {
+      "start_idx": 57,
+      "success": false,
+      "fun": 1.0215975797210784e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8332893157852475,
+        -3.4680447225429223,
+        -0.13930943569712465,
+        1.347829749871536,
+        0.013172492077365197
+      ]
+    },
+    {
+      "start_idx": 58,
+      "success": false,
+      "fun": 1.0252718946747536e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.669911561975379,
+        -3.4225223829152487,
+        -0.23183190418110156,
+        1.3791503260543603,
+        0.014559829334173751
+      ]
+    },
+    {
+      "start_idx": 59,
+      "success": false,
+      "fun": 1.673030563902329e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.826602696854345,
+        -7.791355604743212,
+        -0.14061074816219032,
+        4.998971928324289,
+        0.013338859300482711
+      ]
+    },
+    {
+      "start_idx": 60,
+      "success": false,
+      "fun": 1.046088492531726e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7804431831506582,
+        -1.3557927582348812,
+        -0.16615829552049657,
+        2.7249796588405846,
+        0.01353120419706033
+      ]
+    },
+    {
+      "start_idx": 61,
+      "success": false,
+      "fun": 1.0468311825291554e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7317906118597907,
+        -1.3731402850121477,
+        -0.19342596634114564,
+        2.720855800687577,
+        0.013933086717559327
+      ]
+    },
+    {
+      "start_idx": 62,
+      "success": false,
+      "fun": 1.0211798697944402e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8575400184158413,
+        -3.4881635259442185,
+        -0.12745368369837407,
+        1.3327137731413556,
+        0.013005085629995496
+      ]
+    },
+    {
+      "start_idx": 63,
+      "success": false,
+      "fun": 1.0242405489205521e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7148395976142808,
+        -3.35617438670834,
+        -0.20390745620785722,
+        1.426715440062261,
+        0.014125388319698992
+      ]
+    },
+    {
+      "start_idx": 64,
+      "success": false,
+      "fun": 1.0773115291654323e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.829031884038872,
+        2.1272456005865807,
+        -0.14074849178264953,
+        4.880749510245616,
+        0.013155395146766585
+      ]
+    },
+    {
+      "start_idx": 65,
+      "success": false,
+      "fun": 1.0664424528905837e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7368061185569073,
+        0.31695423135470957,
+        -0.1904434027479368,
+        3.7717208425955357,
+        0.01387500980636291
+      ]
+    },
+    {
+      "start_idx": 66,
+      "success": false,
+      "fun": 1.0808361165154028e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2137367042398974,
+        -2.1189280225019638,
+        -0.1123808679476793,
+        0.016394306042728277,
+        0.012837856333464744
+      ]
+    },
+    {
+      "start_idx": 67,
+      "success": true,
+      "fun": 1.093286254243227e-05,
+      "nit": 31,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.7668675539143326,
+        -1.8864845397577,
+        -0.36326937295862616,
+        0.012800506626287407,
+        0.016839731123211243
+      ]
+    },
+    {
+      "start_idx": 68,
+      "success": true,
+      "fun": 1.2221067512746665e-05,
+      "nit": 22,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.51831627769417,
+        -0.7718497785753494,
+        -1.3486502990715532,
+        0.004049055696294837,
+        0.05481727248922987
+      ]
+    },
+    {
+      "start_idx": 69,
+      "success": false,
+      "fun": 1.0252816804095033e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7032610525510148,
+        -3.1742304752977164,
+        -0.2108522007046828,
+        1.5515784063298335,
+        0.014217494641206417
+      ]
+    },
+    {
+      "start_idx": 70,
+      "success": false,
+      "fun": 1.0812548750817678e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.7317736242618293,
+        -1.4587471395396705,
+        -0.10386974329712195,
+        0.008258434178218145,
+        0.012717843186867354
+      ]
+    },
+    {
+      "start_idx": 71,
+      "success": false,
+      "fun": 1.0805857627579877e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0902854460097067,
+        -2.419735734157693,
+        -0.1211636470289606,
+        0.02234967585594609,
+        0.012955251926495352
+      ]
+    },
+    {
+      "start_idx": 72,
+      "success": false,
+      "fun": 1.0829352600860626e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0340802810232446,
+        -2.2233398823475574,
+        -0.1657596404883372,
+        0.018128983844652703,
+        0.01360054186786096
+      ]
+    },
+    {
+      "start_idx": 73,
+      "success": true,
+      "fun": 0.00019097852250927834,
+      "nit": 18,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21920782312097206,
+        -0.9049411349621229,
+        2.7904405566387838,
+        3.3211934467142292,
+        4.999982417042677
+      ]
+    },
+    {
+      "start_idx": 74,
+      "success": false,
+      "fun": 1.0779631856586467e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2082172719707294,
+        -2.5842100113285174,
+        -0.0653754927309285,
+        0.026611707312599722,
+        0.012211389330828253
+      ]
+    },
+    {
+      "start_idx": 75,
+      "success": false,
+      "fun": 1.0681116911511591e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0339541215048762,
+        -3.9313728037585336,
+        -0.06585414693576992,
+        0.13243030278005638,
+        0.012204735512452963
+      ]
+    },
+    {
+      "start_idx": 76,
+      "success": true,
+      "fun": 0.00019077767668471365,
+      "nit": 36,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.21812783792060939,
+        -4.6485692480329845,
+        -19.711317294797524,
+        0.6914816940657735,
+        0.00010401568707080227
+      ]
+    },
+    {
+      "start_idx": 77,
+      "success": false,
+      "fun": 1.021783121545967e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8241452984948439,
+        -3.491279198337738,
+        -0.143878588172115,
+        1.3349270392829833,
+        0.013241862846557463
+      ]
+    },
+    {
+      "start_idx": 78,
+      "success": false,
+      "fun": 1.0247951659876993e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6878684831379244,
+        -3.478837548719235,
+        -0.22049817896244783,
+        1.3400435944723248,
+        0.014379568951072149
+      ]
+    },
+    {
+      "start_idx": 79,
+      "success": true,
+      "fun": 1.1335483875062337e-05,
+      "nit": 19,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.24244634197015683,
+        -2.228429247885115,
+        -0.8650584709681243,
+        0.018172099834545357,
+        0.029733969108836043
+      ]
+    },
+    {
+      "start_idx": 80,
+      "success": false,
+      "fun": 1.0818113496544849e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.4347813792103197,
+        -1.6761820191466306,
+        -0.1214503410855452,
+        0.010354909856702711,
+        0.012954451657610196
+      ]
+    },
+    {
+      "start_idx": 81,
+      "success": false,
+      "fun": 1.081857833824437e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.5192684368364635,
+        -1.580616549019733,
+        -0.12084942752938278,
+        0.009348133204316612,
+        0.012952473355512696
+      ]
+    },
+    {
+      "start_idx": 82,
+      "success": false,
+      "fun": 1.0494803273718519e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9827658930406635,
+        -0.8744728434739797,
+        -0.07183509328226072,
+        3.03012361243857,
+        0.012227462576661303
+      ]
+    },
+    {
+      "start_idx": 83,
+      "success": false,
+      "fun": 1.0885396602951889e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.917019463274766,
+        -0.9371744943153396,
+        -0.2582836825440789,
+        0.004846550201601134,
+        0.015020617866499544
+      ]
+    },
+    {
+      "start_idx": 84,
+      "success": false,
+      "fun": 1.0738963356597822e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7580901000053084,
+        1.2896238302028376,
+        -0.17830534840510434,
+        4.375769612509616,
+        0.013695785557769314
+      ]
+    },
+    {
+      "start_idx": 85,
+      "success": false,
+      "fun": 1.044409188299311e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8515580971062103,
+        -4.359102821145051,
+        -0.13284220500161306,
+        0.49549364909919125,
+        0.01312779998542551
+      ]
+    },
+    {
+      "start_idx": 86,
+      "success": true,
+      "fun": 0.00019070967275942034,
+      "nit": 31,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -1.3694033991236205,
+        -0.005367000581614991,
+        7.997550566164964,
+        0.0013342414862950677,
+        4.999993265723817
+      ]
+    },
+    {
+      "start_idx": 87,
+      "success": false,
+      "fun": 1.0847657079744015e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.8400112145357417,
+        -1.1483801627630958,
+        -0.18027550061064335,
+        0.0060207172131252935,
+        0.013808357331758761
+      ]
+    },
+    {
+      "start_idx": 88,
+      "success": false,
+      "fun": 1.083445321225032e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.565611150710676,
+        -1.4079384755167912,
+        -0.15392482184411244,
+        0.00783970318800185,
+        0.013418097196937219
+      ]
+    },
+    {
+      "start_idx": 89,
+      "success": false,
+      "fun": 1.0780910430563718e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8124089383911297,
+        2.2445287230987487,
+        -0.1492028509992121,
+        4.951224466625432,
+        0.013272677469694374
+      ]
+    },
+    {
+      "start_idx": 90,
+      "success": true,
+      "fun": 1.091397307713957e-05,
+      "nit": 28,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -1.5753779849841936,
+        -0.9824517749461101,
+        -0.31474547331324076,
+        0.0050830852182859165,
+        0.015970311318261064
+      ]
+    },
+    {
+      "start_idx": 91,
+      "success": false,
+      "fun": 1.0846363521724464e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.002821151103425,
+        -2.085932671054215,
+        -0.1983327428857323,
+        0.01581141646240657,
+        0.014082910450365735
+      ]
+    },
+    {
+      "start_idx": 92,
+      "success": false,
+      "fun": 1.0844367059758073e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.6328116466508604,
+        -1.28803698502152,
+        -0.17459326687976334,
+        0.006913404912016646,
+        0.013726154520195653
+      ]
+    },
+    {
+      "start_idx": 93,
+      "success": false,
+      "fun": 1.026693439783931e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6231864280196434,
+        -3.5137475193320817,
+        -0.2631408703904937,
+        1.3193445678436788,
+        0.015061528527192404
+      ]
+    },
+    {
+      "start_idx": 94,
+      "success": false,
+      "fun": 1.0704304922748644e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -2.5178598234878535,
+        -2.6485452513714742,
+        0.1476911093311511,
+        0.028674491124677584,
+        0.009736149166819495
+      ]
+    },
+    {
+      "start_idx": 95,
+      "success": true,
+      "fun": 1.0824365478957897e-05,
+      "nit": 26,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -1.2211458760253708,
+        -1.89970872428264,
+        -0.14335726066425059,
+        0.012997589491699848,
+        0.01326706067165106
+      ]
+    },
+    {
+      "start_idx": 96,
+      "success": false,
+      "fun": 1.0330758759885301e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.4571384973916592,
+        -3.4476114037647143,
+        -0.3973099900268297,
+        1.354454118683285,
+        0.01743712771625695
+      ]
+    },
+    {
+      "start_idx": 97,
+      "success": false,
+      "fun": 1.0821877630945843e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.7170179716708642,
+        -1.39152991550377,
+        -0.12489625784247865,
+        0.007714694936390839,
+        0.013006938748804875
+      ]
+    },
+    {
+      "start_idx": 98,
+      "success": false,
+      "fun": 1.0892899804877818e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.10662240824804,
+        -1.4910228077781023,
+        -0.2805104876482761,
+        0.008528185300337845,
+        0.015380733169944144
+      ]
+    },
+    {
+      "start_idx": 99,
+      "success": false,
+      "fun": 1.0844300256787302e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.6432888317392846,
+        -1.2810784777864528,
+        -0.174428111598653,
+        0.006924902440721207,
+        0.013720761027841805
+      ]
+    },
+    {
+      "start_idx": 100,
+      "success": false,
+      "fun": 1.0874147511110512e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2252644202382206,
+        -1.4600758365535689,
+        -0.24170455662181706,
+        0.008282748286636001,
+        0.01476131297599501
+      ]
+    },
+    {
+      "start_idx": 101,
+      "success": false,
+      "fun": 1.082760186038872e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.9563437709796497,
+        -2.455178712661567,
+        -0.1732302594003912,
+        0.023202240954986728,
+        0.013704397651908782
+      ]
+    },
+    {
+      "start_idx": 102,
+      "success": false,
+      "fun": 1.0245182943501674e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7067843779989136,
+        -3.3352777371926203,
+        -0.20871673658095144,
+        1.4445197012360114,
+        0.014201653948304803
+      ]
+    },
+    {
+      "start_idx": 103,
+      "success": false,
+      "fun": 1.0483013635207514e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7104822114974451,
+        -1.3001134024231777,
+        -0.20607875910315301,
+        2.7669167531398275,
+        0.014117767918867387
+      ]
+    },
+    {
+      "start_idx": 104,
+      "success": false,
+      "fun": 1.0829688028019914e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.305445730353863,
+        -1.7186533548077993,
+        -0.15009241427588843,
+        0.010800447088935298,
+        0.013369625994639244
+      ]
+    },
+    {
+      "start_idx": 105,
+      "success": true,
+      "fun": 1.043239526075973e-05,
+      "nit": 41,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.6524504907164812,
+        -1.7574347460544597,
+        -0.24272988977718898,
+        2.4755368866358056,
+        0.014700076866124706
+      ]
+    },
+    {
+      "start_idx": 106,
+      "success": false,
+      "fun": 1.026478699606952e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6274061248146116,
+        -3.4741276479117777,
+        -0.2602281854213363,
+        1.3406427024932566,
+        0.015011395565975515
+      ]
+    },
+    {
+      "start_idx": 107,
+      "success": false,
+      "fun": 1.0847906705378269e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.690335873858551,
+        -1.2271292230418631,
+        -0.18224635360026206,
+        0.006539683055808752,
+        0.013829423967347525
+      ]
+    },
+    {
+      "start_idx": 108,
+      "success": false,
+      "fun": 1.0668958251097341e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8958543881520227,
+        -4.0785033062093206,
+        -0.12013799225530863,
+        0.172726352625303,
+        0.012934561044289403
+      ]
+    },
+    {
+      "start_idx": 109,
+      "success": false,
+      "fun": 1.0311748989681837e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.4971603113361929,
+        -3.4257655522678014,
+        -0.3610823446518789,
+        1.3761973594096586,
+        0.016764350611814048
+      ]
+    },
+    {
+      "start_idx": 110,
+      "success": false,
+      "fun": 1.0179017951967216e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0928757220014145,
+        -3.4222419925242002,
+        -0.03131640579923909,
+        1.3767409530734738,
+        0.011742085020923188
+      ]
+    },
+    {
+      "start_idx": 111,
+      "success": false,
+      "fun": 1.0245991186991327e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6960299954311279,
+        -3.434340097122554,
+        -0.21539831244691646,
+        1.3727161467026023,
+        0.014298848050685185
+      ]
+    },
+    {
+      "start_idx": 112,
+      "success": false,
+      "fun": 1.0727866207366134e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6660639437758917,
+        -4.07105331946144,
+        -0.24649204020525517,
+        0.17305181418562351,
+        0.014820649549537407
+      ]
+    },
+    {
+      "start_idx": 113,
+      "success": false,
+      "fun": 1.0785328362743167e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0286450103592129,
+        -2.9003800407722355,
+        -0.10700451268571645,
+        0.03768834331597461,
+        0.012755301232093006
+      ]
+    },
+    {
+      "start_idx": 114,
+      "success": false,
+      "fun": 1.0820214646891415e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.5215913840394375,
+        -1.5642251896624508,
+        -0.1240675228351413,
+        0.009236529921233617,
+        0.013001783778390185
+      ]
+    },
+    {
+      "start_idx": 115,
+      "success": true,
+      "fun": 1.125955468513636e-05,
+      "nit": 12,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.7602770203483666,
+        -0.9468847968488154,
+        -0.7820910055033571,
+        0.0048799333904420905,
+        0.026980681324748196
+      ]
+    },
+    {
+      "start_idx": 116,
+      "success": false,
+      "fun": 1.0242958983031704e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.7094843007830962,
+        -3.508667219267777,
+        -0.2072103557774745,
+        1.316752272401756,
+        0.014185362317588775
+      ]
+    },
+    {
+      "start_idx": 117,
+      "success": true,
+      "fun": 1.048924615767084e-05,
+      "nit": 442,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.3660249506483548,
+        -4.198956826183353,
+        -0.49248621727027847,
+        0.7748883950733897,
+        0.01938240043350732
+      ]
+    },
+    {
+      "start_idx": 118,
+      "success": false,
+      "fun": 1.0816010395986126e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.568193666695261,
+        -1.5601436778668103,
+        -0.11388654924307318,
+        0.009197842573166632,
+        0.01285394773962783
+      ]
+    },
+    {
+      "start_idx": 119,
+      "success": true,
+      "fun": 1.1024674949479636e-05,
+      "nit": 26,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.769357294072995,
+        -1.410439976604123,
+        -0.5033396736632689,
+        0.00784188308900001,
+        0.019657204346237668
+      ]
+    },
+    {
+      "start_idx": 120,
+      "success": true,
+      "fun": 1.896901020374003e-05,
+      "nit": 19,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -1.5158700667220912,
+        -0.597228193103531,
+        -0.6018475013314882,
+        0.00752029212690506,
+        0.022129839968077745
+      ]
+    },
+    {
+      "start_idx": 121,
+      "success": false,
+      "fun": 1.644372335703335e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.0740539710986952,
+        -5.242107526674519,
+        -0.03617997439870955,
+        2.650097414058421,
+        0.011913817395899837
+      ]
+    },
+    {
+      "start_idx": 122,
+      "success": true,
+      "fun": 1.1482776800054558e-05,
+      "nit": 21,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        -0.42969577932634717,
+        -1.2538893439825969,
+        -0.9731445828429908,
+        0.006644303259098941,
+        0.03383919562433921
+      ]
+    },
+    {
+      "start_idx": 123,
+      "success": false,
+      "fun": 1.0888864541594423e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.2863207343371712,
+        -1.3058673017891194,
+        -0.2691658296497387,
+        0.007058030406579933,
+        0.015210304593680975
+      ]
+    },
+    {
+      "start_idx": 124,
+      "success": true,
+      "fun": 9.508740234641261e-05,
+      "nit": 152,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "theta": [
+        0.2147845990071422,
+        -8.60149317922635,
+        2.974854043548198,
+        0.06264896919753397,
+        1.7280344297145824
+      ]
+    },
+    {
+      "start_idx": 125,
+      "success": false,
+      "fun": 1.0879425743238415e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.8983747407326582,
+        -1.9912137176923166,
+        -0.2646589833936738,
+        0.014249566936924854,
+        0.01512430124900541
+      ]
+    },
+    {
+      "start_idx": 126,
+      "success": false,
+      "fun": 1.0251278316038653e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -0.6752638414603481,
+        -3.4495773534869705,
+        -0.22843078872452074,
+        1.3623210147601146,
+        0.01450216326303015
+      ]
+    },
+    {
+      "start_idx": 127,
+      "success": false,
+      "fun": 1.0851730033470472e-05,
+      "nit": 600,
+      "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "theta": [
+        -1.163768217421896,
+        -1.7162928401702788,
+        -0.19960630732753792,
+        0.010756099965687693,
+        0.014103064543410967
+      ]
+    }
+  ]
+}

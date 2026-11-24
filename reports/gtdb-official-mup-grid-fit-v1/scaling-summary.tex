@@ -1,0 +1,236 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{enumitem}
+
+\definecolor{navy}{RGB}{32,64,112}
+\definecolor{slate}{RGB}{70,80,95}
+\definecolor{boxbg}{RGB}{245,248,252}
+\definecolor{warnbg}{RGB}{253,247,238}
+\definecolor{warnborder}{RGB}{196,120,30}
+
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{slate}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=2pt}
+
+\newcommand{\callout}[2]{%
+  \vspace{3pt}
+  \noindent\fcolorbox{navy}{boxbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{navy}#1}\\[2pt]#2%
+    }%
+  }\vspace{4pt}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries $\mu$P Transfer, 5$\times$5 Loss-Scaling Grid, and Chinchilla Robustness Analysis}\\[4pt]
+  {\normalsize\color{slate} Controlled 12-Layer StripedHyena~2 Models on GTDB v220 (\texttt{gtdb-official-mup-grid-v1})}\\[3pt]
+  {\small\color{slate} CIS 6200 Project Summary \quad|\quad November 22, 2026}
+\end{center}
+\vspace{-4pt}
+
+\callout{Executive Verdict}{%
+\begin{itemize}
+  \item \textbf{Does $\mu$P hold?} \textbf{Empirically yes for LR transfer and training stability; partially for strict coordinate checks.} Base peak LR $3\times 10^{-3}$ transferred from 5.2M to 26.1M with zero regret at 100M tokens and trained all 25 grid runs cleanly up to 1B tokens. However, 33-step no-warmup coordinate checks passed at $3\times 10^{-4}$ ($1.48\times$) but failed at $10^{-3}$ ($8.46\times$) and $3\times 10^{-3}$ ($6.20\times$) due to finite-width Hyena activations.
+  \item \textbf{Does the Chinchilla law hold?} \textbf{Qualitatively yes (onset of scaling), quantitatively NO on this 5M--26M $\times$ 50M--1B grid.} While the 5-parameter surface interpolates the 5 preregistered holdout cells to $1.065$~milli-nats RMSE ($R^2=0.9925$), its parameters $(E, A, B, \alpha, \beta)$ are \textbf{not identifiable} (Jacobian condition number $1.78\times 10^8$; $E\to 0$, $\beta\to 0.0086$) and fail extrapolation to larger scales.
+  \item \textbf{Is this double descent?} \textbf{No.} Validation loss decreases strictly monotonically across all 124 checkpoints of every 1B-token run (no interpolation peak). Instead, the grid captures a \textbf{pre-asymptotic plateau-to-breakout transition}: all widths sit near the $\sim 1.25$--$1.26$~nat local-composition plateau at 50M--250M tokens, and widths $\ge 10$M accelerate downward between 500M and 1B tokens while 5.2M begins to saturate.
+\end{itemize}
+}
+
+\section{Experimental Design and Verification}
+We trained a controlled $5\times 5$ factorial grid of 12-layer StripedHyena~2 DNA language models (repeating one 12-layer motif: 3 short-, 3 medium-, 5 long-Hyena layers, and 1 causal self-attention layer, head dimension 32) using Savanna/DeepSpeed and pinned official Microsoft $\mu$P (\texttt{MuSharedReadout}, \texttt{MuAdam} over \texttt{FusedAdam}, \texttt{set\_base\_shapes}).
+
+\begin{itemize}
+  \item \textbf{Widths (5 sizes, $5.0\times$ span):} \texttt{w224} (5,223,358), \texttt{w320} (10,411,060), \texttt{w384} (14,852,568), \texttt{w448} (20,080,508), and \texttt{w512} (26,094,880 trainable parameters).
+  \item \textbf{Independent token horizons (5 budgets, $20\times$ span):} 50M, 100M, 250M, 500M, and 1B target bases (exact processed targets: 49.97M, 99.98M, 249.99M, 499.97M, 999.98M at 32,768 targets/update). Each cell trained from its width's shared fresh zero state (seed 6200) with its own 1\% linear warmup and cosine decay to 10\% of peak LR ($3\times 10^{-3}$) ending at its own budget.
+  \item \textbf{Data and validation:} Literal nested prefixes of the screened GTDB v220 training stream (25,359 train / 1,409 val / 1,409 test assemblies). Every endpoint was evaluated on the same frozen 512-genome (484 Bacteria, 28 Archaea; 4,096 windows of 4,095 targets) full-512-vocabulary ordinary cross-entropy panel.
+  \item \textbf{Integrity and disclosures:} All 25 cells (14 new on \texttt{presto}, 9 new on \texttt{vivace}, and 2 verified 100M endpoints reused from the LR transfer study: \texttt{w224-d100m}, \texttt{w512-d100m}) passed separate-process strict native checkpoint reload with max per-window NLL difference $<10^{-6}$ (exact 0.0 on verified cells). Single seed (6200), shared per-width initializations, and nested training prefixes induce cross-cell dependence; test genomes remain untouched.
+\end{itemize}
+
+\section{Does \texorpdfstring{$\mu$P}{muP} Hold?}
+Table~\ref{tab:mup} summarizes the two empirical tests of our official $\mu$P integration. In the 4-rate $\times$ 2-width transfer study at 100M tokens (\texttt{gtdb-official-mup-lr-transfer-v2}), the LR ordering was strictly identical across a $5\times$ parameter jump, and the optimal base peak LR ($3\times 10^{-3}$) transferred with 0.0000~nat regret. However, in 33-step constant-LR coordinate diagnostics without warmup (\texttt{gtdb-official-mup-v1} and \texttt{lr3e4-v1}), width-224/384/512 activation max/min ratios stayed within the $4\times$ diagnostic heuristic only at $3\times 10^{-4}$ ($1.48\times$) and exceeded it at $10^{-3}$ ($8.46\times$) and $3\times 10^{-3}$ ($6.20\times$).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Official $\mu$P empirical LR transfer at 100M tokens (left) and 33-step constant-LR coordinate checks (right).}
+\label{tab:mup}
+\begin{tabular}{rrrr@{\hspace{2.2em}}rrr}
+\toprule
+\multicolumn{4}{c}{\textbf{100M-Token LR Transfer (Val NLL, nats)}} & \multicolumn{3}{c}{\textbf{33-Step No-Warmup Coord Check}} \\
+\cmidrule(r{2.2em}){1-4}\cmidrule{5-7}
+Base Peak LR & \texttt{w224} (5.2M) & \texttt{w512} (26.1M) & Winner & First 3 Max Ratio & All 33 Max Ratio & Heuristic ($<4\times$) \\
+\midrule
+$1\times 10^{-4}$ & 1.266460 & 1.263416 & --- & --- & --- & --- \\
+$3\times 10^{-4}$ & 1.259541 & 1.256288 & --- & 1.48$\times$ & 1.48$\times$ & PASS \\
+$1\times 10^{-3}$ & 1.257234 & 1.253586 & --- & 1.51$\times$ & 8.46$\times$ & FAIL \\
+$3\times 10^{-3}$ & \textbf{1.256045} & \textbf{1.253348} & \textbf{Both} & 5.29$\times$ & 6.20$\times$ & FAIL \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Takeaway:} $\mu$P succeeded practically as a recipe—transferring the best tested LR from 5M to 26M and enabling stable training across all 25 grid runs—but strict finite-width activation invariance does not hold in StripedHyena~2 at high constant LR without warmup, and LR optimality has not yet been re-checked at 1B tokens or above 26M parameters.
+
+\section{\texorpdfstring{5$\times$5}{5x5} Grid Results and Why This Is Not Double Descent}
+Table~\ref{tab:grid} reports all 25 verified validation NLLs alongside empirical improvement slopes $-\Delta L / \Delta \ln D$ (milli-nats per $e$-fold of tokens). Two striking patterns emerge:
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Width-dependent acceleration at 1B (concavity, not double descent):} For \texttt{w224} (5.2M), the improvement rate slows gradually from $10.36$ to $9.26$~m-nats/$e$-fold, indicating early capacity saturation. In contrast, every larger model (\texttt{w320}--\texttt{w512}) \emph{accelerates} monotonically from 250M$\to$500M$\to$1B, reaching $17.27$~m-nats/$e$-fold for \texttt{w512}.
+  \item \textbf{14.5$\times$ growth in size separation:} At 50M tokens, \texttt{w512} beats \texttt{w224} by only $0.63$~m-nats (with $\sim 1$~m-nat noise across intermediate widths). By 1B tokens, width ordering is strictly monotonic and the \texttt{w512}--\texttt{w224} gap widens to $9.11$~m-nats.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Verified 5$\times$5 validation NLLs (nats/base; * = preregistered holdout; $\dagger$ = reused 100M endpoint) and slopes $-\Delta L/\Delta\ln D$.}
+\label{tab:grid}
+\begin{tabular}{lrrrrr@{\hspace{1.0em}}rrrr}
+\toprule
+ & \multicolumn{5}{c}{\textbf{Final Validation NLL (nats/base)}} & \multicolumn{4}{c}{\textbf{Rate $-\Delta L/\Delta\ln D$ (m-nats/$e$-fold)}} \\
+\cmidrule(r{1.4em}){2-6}\cmidrule{7-10}
+Width ($N$) & 50M & 100M & 250M & 500M & 1B & 50$\to$100 & 100$\to$250 & 250$\to$500 & 500$\to$1B \\
+\midrule
+\texttt{w224} (5.22M)  & 1.263232* & 1.256045$\dagger$ & 1.246677  & 1.240186  & 1.233767  & 10.36 & 10.22 & 9.36  & 9.26  \\
+\texttt{w320} (10.41M) & 1.261250  & 1.254146          & 1.245980* & 1.238356  & 1.229743  & 10.24 & 8.91  & 11.00 & 12.42 \\
+\texttt{w384} (14.85M) & 1.262044  & 1.254238          & 1.245091  & 1.237506  & 1.228140* & 11.26 & 9.98  & 10.94 & 13.51 \\
+\texttt{w448} (20.08M) & 1.261304  & 1.253644*         & 1.245057  & 1.236952  & 1.225949  & 11.04 & 9.37  & 11.69 & 15.87 \\
+\texttt{w512} (26.09M) & 1.262604  & 1.253348$\dagger$ & 1.244562  & 1.236630* & 1.224660  & 13.35 & 9.59  & 11.44 & \textbf{17.27} \\
+\midrule
+\texttt{w512}$-$\texttt{w224} (m-nats) & $-0.63$ & $-2.70$ & $-2.11$ & $-3.56$ & \textbf{$-9.11$} & \multicolumn{4}{l}{\textit{Monotonic breakout with width at 1B}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Why this is \emph{not} double descent:} Classical double descent exhibits a non-monotone \emph{increase} in validation loss (an interpolation peak) followed by a second drop. As Figure~\ref{fig:curves} confirms across all 124 quick-validation checkpoints of each 1B run, validation loss declines smoothly and monotonically (max single-step fluctuation $\le +1.1$~m-nats). Instead, this matches a \textbf{broken / pre-asymptotic scaling regime}: short k-mer and GC statistics rapidly bring all models down from $\ln 4 \approx 1.386$~nats to the $\sim 1.25$--$1.26$~nat plateau, after which models with sufficient capacity ($N\ge 10$M) and exposure ($D\gtrsim 350$--$500$M) begin learning longer-range prokaryotic structure (e.g., reading-frame/codon regularities) and pull away from 5M.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{learning-curves-1b.png}
+  \caption{Quick-validation trajectories (64 genomes, 124 checkpoints each) for the five 1B-token runs. (A)~Strictly monotone decrease with no double-descent bump. (B)~Advantage relative to \texttt{w224} widens smoothly and monotonically with width past $\sim 350$--$500$M tokens.}
+  \label{fig:curves}
+\end{figure}
+
+\section{Chinchilla Scaling-Law Fit and Robustness Battery}
+Following the preregistered protocol (\texttt{docs/GTDB\_GRID\_REDESIGN.md}), we fit Chinchilla Approach~3,
+\begin{equation}
+  L(N, D) = E + A\left(\frac{N}{10^6}\right)^{-\alpha} + B\left(\frac{D}{10^6}\right)^{-\beta}, \qquad E, A, B, \alpha, \beta > 0,
+\end{equation}
+using multi-start L-BFGS-B + Powell polishing with Huber loss ($\delta = 10^{-3}$) on $\ln \hat{L} - \ln L$, evaluating on the 5 preregistered holdout cells first before any 25-cell refit.
+
+\subsection{Preregistered 20/5 Prediction Performance vs. Alternative Models}
+On the 20 training cells, the unconstrained fit yields $E=0.00942, \alpha=2.045, \beta=0.00863$ with Train20 RMSE $= 1.488$~m-nats ($R^2=0.9842$) and \textbf{Holdout5 RMSE $= 1.065$~m-nats} ($R^2=0.9925$; errors: \texttt{w224-d50m} $+1.27$, \texttt{w320-d250m} $-1.17$, \texttt{w384-d1000m} $+1.58$, \texttt{w448-d100m} $+0.39$, \texttt{w512-d500m} $+0.15$~m-nats). Descriptive 25-cell refitting gives $E=0.00116, \alpha=1.315, \beta=0.00859$ (RMSE $= 1.373$~m-nats).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Model comparison (RMSE in milli-nats) on the preregistered 20/5 split and full 25-cell grid.}
+\label{tab:models}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Params & Train20 RMSE & Holdout5 RMSE & All25 RMSE \\
+\midrule
+Data-only power law ($E + B D^{-\beta}$) & 3 & 1.996 & 1.354 & 1.838 \\
+Chinchilla additive (unconstrained, Huber $10^{-3}$) & 5 & 1.488 & 1.065 & 1.373 \\
+Chinchilla anchored at Evo2-7B val NLL ($E=0.8434$) & 4 & --- & 1.157 & 1.433 \\
+Nonparametric additive ANOVA $f(N) + g(D)$ & 9 & 1.104 & \textbf{0.954} & \textbf{1.041} \\
+Chinchilla + bilinear interaction $c\ln N \cdot \ln D$ & 6 & \textbf{1.033} & 0.996 & 1.065 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:surface}C reveals why additive Chinchilla underfits: residuals form a systematic checkerboard (\texttt{w512-d50m}: $-1.18$~m-nats; \texttt{w512-d1000m}: $+4.80$~m-nats). Adding a single $N\times D$ interaction parameter drops 25-cell RMSE from $1.373$ to $1.065$~m-nats (matching 9-parameter nonparametric ANOVA) and lowers Holdout5 RMSE to $0.996$~m-nats.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{chinchilla-surface-and-residuals.png}
+  \caption{(A)~Observed endpoints vs.\ 20-cell Chinchilla fit (diamonds = 5 holdouts). (B)~Observed vs.\ additive curves across $N$, showing the 14.5$\times$ growth in size gap from 50M to 1B. (C)~Residual heatmap ($\hat{L}-L$, milli-nats), revealing strong $N\times D$ non-additivity.}
+  \label{fig:surface}
+\end{figure}
+
+\subsection{Why the Fitted Coefficients Are Not Robust}
+Table~\ref{tab:robust} and Figure~\ref{fig:robust} summarize six independent robustness tests. All point to the same conclusion: \textbf{the parameters $(E, \alpha, \beta)$ are unidentifiable on this grid.}
+\begin{itemize}
+  \item \textbf{Boundary degeneracy ($E \to 0, \beta \to 0^+$):} Because $B D^{-\beta}$ is strictly convex in $\ln D$ while observed loss is concave from 250M to 1B, both Huber and OLS objectives decrease strictly monotonically all the way down to $E=10^{-4}$ ($\beta=0.0086$). Across $E \in [10^{-4}, 0.8434]$, 25-cell RMSE changes by less than $0.06$~m-nats ($1.373 \to 1.433$) while $\beta$ triples ($0.0086 \to 0.0265$). The unconstrained Jacobian condition number is $1.78 \times 10^8$.
+  \item \textbf{Objective instability in $\alpha$:} Because Huber ($\delta=10^{-3}$) downweights the large 1B residuals, it yields steep $\alpha=1.315$ (25-cell) or $2.045$ (20-cell), whereas OLS weights 1B quadratically and halves $\alpha$ to $0.580$--$0.601$.
+  \item \textbf{Sensitivity to the 1B breakout:} Dropping the 1B column collapses in-sample RMSE to $0.537$~m-nats ($E=0.887, \beta=0.029$) but produces a $3.647$~m-nat extrapolation error on 1B. Dropping the 2 reused 100M cells barely affects prediction error ($0.786$~m-nats out), confirming reuse is not driving the pathology.
+  \item \textbf{Domain contrast \& genome bootstrap:} Bacteria (484 genomes) drives the $E\to 0$ degeneracy, whereas Archaea (28 genomes) displays a convex curve ($E=0.940, \beta=0.122$, RMSE $= 0.618$~m-nats). Across 200 cold-started stratified genome bootstrap draws, unconstrained 95\% CIs are huge ($E\in[0.010, 0.566]$, $\alpha\in[1.14, 2.18]$); even with $E$ fixed at $0.8434$, $\alpha$ spans $[1.27, 1.58]$ (evaluation-genome uncertainty only; single training seed).
+  \item \textbf{Extrapolation failure:} Both unconstrained and $E=0.8434$-anchored fits predict $\sim 1.16$~nats for a 7B model at 1T tokens, far above \texttt{evo2\_7b\_base}'s observed $0.8434$~nats on this exact GTDB validation panel.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Summary of robustness and sensitivity perturbations (all cold-started and Powell-polished).}
+\label{tab:robust}
+\begin{tabular}{lrrrrr}
+\toprule
+Condition / Perturbation & $E$ & $\alpha$ & $\beta$ & In RMSE (m-nats) & Out RMSE (m-nats) \\
+\midrule
+Primary 25-cell (Huber $\ln L$, $\delta=10^{-3}$) & 0.0012 & 1.315 & 0.0086 & 1.373 & 1.065 (ho5) \\
+Huber $\ln L$, $\delta=10^{-4}$ & 0.0100 & 0.011 & 0.0098 & 1.476 & 1.173 (ho5) \\
+OLS on $\ln L$ & 0.0107 & 0.580 & 0.0089 & 1.296 & 1.179 (ho5) \\
+OLS on raw $L$ & 0.0089 & 0.601 & 0.0089 & 1.295 & 1.165 (ho5) \\
+Anchored at $E = 0.8434$ (Evo2-7B upper bound) & 0.8434* & 1.427 & 0.0265 & 1.433 & 1.157 (ho5) \\
+Drop budget 50M & 0.0099 & 0.763 & 0.0088 & 1.374 & 1.141 \\
+Drop budget 1B (50M--500M only) & 0.8865 & 1.235 & 0.0286 & \textbf{0.537} & \textbf{3.647} \\
+Drop 2 reused 100M cells & 0.0070 & 1.627 & 0.0087 & 1.418 & 0.786 \\
+LOOCV jackknife (25 folds, min--max) & 0.005--0.294 & 0.892--2.085 & 0.0085--0.0114 & --- & 1.584 \\
+Bacteria only (484 genomes) & 0.0088 & 1.393 & 0.0087 & 1.455 & --- \\
+Archaea only (28 genomes) & 0.9403 & 0.007 & 0.1217 & 0.618 & --- \\
+Bootstrap 95\% CI (unconstrained, $n=200$) & [0.010, 0.566] & [1.142, 2.175] & [0.0086, 0.0157] & --- & --- \\
+Bootstrap 95\% CI ($E=0.8434$, $n=200$) & 0.8434* & [1.272, 1.584] & [0.0259, 0.0272] & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{chinchilla-robustness-diagnostics.png}
+  \caption{(A)~Empirical $-\Delta L/\Delta\ln D$ slopes show why $E\to 0$: widths \texttt{w320}--\texttt{w512} accelerate at 1B while only \texttt{w224} slows. (B)~Flat profile over $E\in[10^{-4}, 0.8434]$. (C)~Strong $(E,\alpha,\beta)$ ridge coupling. (D)~Cold-started stratified genome bootstrap with $E=0.8434$ fixed.}
+  \label{fig:robust}
+\end{figure}
+
+\section{Downstream Regulatory Context and Next Steps}
+Separately, three verified grid/transfer checkpoints (\texttt{w224-d100m}, \texttt{w512-d100m}, \texttt{w512-d500m}) were evaluated zero-shot (adapted native no-BOS mean log probability) on five overlap-screened prokaryotic promoter and promoter--RBS expression assays (\texttt{reports/regulatory-bench-500m-v1/RESULTS.md}):
+
+\begin{table}[H]
+\centering
+\small
+\caption{Zero-shot Spearman $\rho$ on the common overlap-screened regulatory benchmarks (3 checkpoints).}
+\label{tab:reg}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset (common clean) & $n$ & \texttt{5M/100M} ($\rho$) & \texttt{26M/100M} ($\rho$) & \texttt{26M/500M} ($\rho$) \\
+\midrule
+Kosuri protein (promoter+RBS) & 11,696 & $+0.4232$ & $+0.3821$ & $\mathbf{+0.4666}$ \\
+LaFleur 3A (promoter)         & 5,391  & $-0.4292$ & $-0.4670$ & $-0.3769$ \\
+Urtecho 3C (promoter)         & 10,898 & $-0.2928$ & $-0.2485$ & $-0.2498$ \\
+Hossain 3D (promoter)         & 4,350  & $-0.0781$ & $-0.0361$ & $-0.1130$ \\
+Yu S3 (promoter)              & 1,493  & $+0.0982$ & $+0.3819$ & $-0.2386$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recommended next steps:}
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Test whether the 1B breakout translates downstream:} Score \texttt{w512-d1000m} (and \texttt{w224-d1000m}) on the frozen regulatory benchmark suite using the currently idle \texttt{presto} GPUs 4--7 to see whether the sharp 500M$\to$1B NLL drop improves promoter/RBS correlation.
+  \item \textbf{Enter the asymptotic regime if Chinchilla exponents are needed:} Extend selected anchors (e.g., \texttt{w224}, \texttt{w384}, \texttt{w512}) to \textbf{2B--4B tokens} (and/or add one wider model such as \texttt{w768}) to observe where the accelerating 10M--26M curves turn convex and saturate.
+  \item \textbf{Check LR transfer at 1B:} Run a small 2-rate check (e.g., $10^{-3}$ vs.\ $3\times 10^{-3}$) at 1B for \texttt{w512} to verify whether optimal base LR drifts with horizon.
+\end{enumerate}
+
+\end{document}

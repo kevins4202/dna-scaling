@@ -1,0 +1,17 @@
+{
+  "benchmark": "b4a_gtdb_test_nll",
+  "manifest_sha256": "f0f80a5c2f021eab6577e8346ad828b76e732c08e54ccf1bc1446fe5d12deeb2",
+  "elapsed_seconds": 443.9014985561371,
+  "windows": 4096,
+  "genomes": 512,
+  "tokens": 16773120,
+  "ordinary_nll": 1.1852392839574275,
+  "weighted_nll": 1.1852392839574275,
+  "genome_macro_nll": 1.1852392839574277,
+  "perplexity": 3.2714695379941188,
+  "accuracy": 0.4538298778044872,
+  "domain_nll": {
+    "Bacteria": 1.1826973712465492,
+    "Archaea": 1.2291780608168967
+  }
+}
