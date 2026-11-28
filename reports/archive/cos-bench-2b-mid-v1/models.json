@@ -1,0 +1,84 @@
+{
+  "study": "cos-bench-2b-mid-v1",
+  "description": "Frozen single-GPU evaluation of ALL 4 suites (#1 Regulatory + #2/#3/#4A/#4B) on the 3 mid-width 2B pure-cosine models (w320-d2000m, w384-d2000m, w448-d2000m), completing all 7 widths at both 1B and 2B.",
+  "models": {
+    "w320-d2000m": {
+      "model_id": "w320-d2000m",
+      "priority": 1,
+      "layers": 12,
+      "width": 320,
+      "parameters": 10411060,
+      "parameterization": "official_mup",
+      "schedule": "cosine",
+      "base_peak_lr": 0.003,
+      "nominal_tokens": 2000000000,
+      "step": 61035,
+      "actual_targets": 1999994880,
+      "source_study": "gtdb-official-mup-2b-mid-v1",
+      "source_cell": "w320-d2000m",
+      "run_regulatory": true,
+      "slices": [
+        "col_2b_cos"
+      ],
+      "master_port": 32761,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-2b-mid-v1/w320/w320-d2000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-2b-mid-v1/w320/w320-d2000m/step61035-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-2b-mid-v1/w320/w320-d2000m/eval-step61035-validation.json",
+      "source_complete": "reports/gtdb-official-mup-2b-mid-v1/w320/w320-d2000m/complete.json",
+      "config_path": "configs/cos-bench-2b-mid-v1/w320-d2000m.yml"
+    },
+    "w384-d2000m": {
+      "model_id": "w384-d2000m",
+      "priority": 2,
+      "layers": 12,
+      "width": 384,
+      "parameters": 14852568,
+      "parameterization": "official_mup",
+      "schedule": "cosine",
+      "base_peak_lr": 0.003,
+      "nominal_tokens": 2000000000,
+      "step": 61035,
+      "actual_targets": 1999994880,
+      "source_study": "gtdb-official-mup-2b-mid-v1",
+      "source_cell": "w384-d2000m",
+      "run_regulatory": true,
+      "slices": [
+        "col_2b_cos"
+      ],
+      "master_port": 32762,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-2b-mid-v1/w384/w384-d2000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-2b-mid-v1/w384/w384-d2000m/step61035-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-2b-mid-v1/w384/w384-d2000m/eval-step61035-validation.json",
+      "source_complete": "reports/gtdb-official-mup-2b-mid-v1/w384/w384-d2000m/complete.json",
+      "config_path": "configs/cos-bench-2b-mid-v1/w384-d2000m.yml"
+    },
+    "w448-d2000m": {
+      "model_id": "w448-d2000m",
+      "priority": 3,
+      "layers": 12,
+      "width": 448,
+      "parameters": 20080508,
+      "parameterization": "official_mup",
+      "schedule": "cosine",
+      "base_peak_lr": 0.003,
+      "nominal_tokens": 2000000000,
+      "step": 61035,
+      "actual_targets": 1999994880,
+      "source_study": "gtdb-official-mup-2b-mid-v1",
+      "source_cell": "w448-d2000m",
+      "run_regulatory": true,
+      "slices": [
+        "col_2b_cos"
+      ],
+      "master_port": 32763,
+      "family_shapes": "reports/gtdb-official-mup-grid-v1/family-shapes.json",
+      "checkpoint_dir": "checkpoints/gtdb-official-mup-2b-mid-v1/w448/w448-d2000m",
+      "checkpoint_receipt": "reports/gtdb-official-mup-2b-mid-v1/w448/w448-d2000m/step61035-checkpoint.json",
+      "validation_endpoint": "reports/gtdb-official-mup-2b-mid-v1/w448/w448-d2000m/eval-step61035-validation.json",
+      "source_complete": "reports/gtdb-official-mup-2b-mid-v1/w448/w448-d2000m/complete.json",
+      "config_path": "configs/cos-bench-2b-mid-v1/w448-d2000m.yml"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model_id": "w1024-d100m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "91cc59fbb140c3fcf0759b8a036762ced5cb40de69b8043d8d730f265a82b151",
+  "parameter_digest": "55f29186e6605e1fda4b7a30cc95c7f3e8a5f8808fd980250b8ccbe636ac604f",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-w1024-v1/w1024/w1024-wsd-d100m/global_step3051/mp_rank_00_model_states.pt": "279249c92b9ee4504e3b9d0e5fbf56654cdb3059ea06840000d0dc8656e514dc"
+  }
+}

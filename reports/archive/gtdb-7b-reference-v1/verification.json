@@ -1,0 +1,84 @@
+{
+  "strict_reload": {
+    "causal_reference": {
+      "medium_filter": "same 128-tap weights, direct causal FP64 grouped convolution + FP64 D skip; cast to incoming dtype at operator boundary",
+      "long_filters": "reference FFT64 unchanged",
+      "reason": "FFT medium-filter path failed suffix invariance; direct convolution passed at unchanged 1e-6 limit",
+      "tf32": false
+    },
+    "load_evidence": {
+      "strict": true,
+      "all_loaded_values_verified": true,
+      "redundant_tied_output_equal": true,
+      "unused_fp8_metadata": [
+        "blocks.0.projections._extra_state",
+        "blocks.1.projections._extra_state",
+        "blocks.10.mixer.dense._extra_state",
+        "blocks.11.projections._extra_state",
+        "blocks.12.projections._extra_state",
+        "blocks.13.projections._extra_state",
+        "blocks.14.projections._extra_state",
+        "blocks.15.projections._extra_state",
+        "blocks.16.projections._extra_state",
+        "blocks.17.mixer.dense._extra_state",
+        "blocks.18.projections._extra_state",
+        "blocks.19.projections._extra_state",
+        "blocks.2.projections._extra_state",
+        "blocks.20.projections._extra_state",
+        "blocks.21.projections._extra_state",
+        "blocks.22.projections._extra_state",
+        "blocks.23.projections._extra_state",
+        "blocks.24.mixer.dense._extra_state",
+        "blocks.25.projections._extra_state",
+        "blocks.26.projections._extra_state",
+        "blocks.27.projections._extra_state",
+        "blocks.28.projections._extra_state",
+        "blocks.29.projections._extra_state",
+        "blocks.3.mixer.dense._extra_state",
+        "blocks.30.projections._extra_state",
+        "blocks.31.mixer.dense._extra_state",
+        "blocks.4.projections._extra_state",
+        "blocks.5.projections._extra_state",
+        "blocks.6.projections._extra_state",
+        "blocks.7.projections._extra_state",
+        "blocks.8.projections._extra_state",
+        "blocks.9.projections._extra_state"
+      ],
+      "keys": 344,
+      "official_attention_column_split_permutations_verified": [
+        "blocks.3.inner_mha_cls.Wqkv.weight",
+        "blocks.10.inner_mha_cls.Wqkv.weight",
+        "blocks.17.inner_mha_cls.Wqkv.weight",
+        "blocks.24.inner_mha_cls.Wqkv.weight",
+        "blocks.31.inner_mha_cls.Wqkv.weight"
+      ]
+    },
+    "parameters": 6481059584,
+    "dtype_counts": {
+      "torch.bfloat16": 321,
+      "torch.float32": 18
+    },
+    "torch": "2.6.0+cu124",
+    "gpu": "NVIDIA RTX A6000",
+    "physical_gpu": 7,
+    "shard": 0,
+    "protocol_sha256": "96605aca0401b3a4f523e08325b71df0f68cff459f633211bbc33e766f93305d"
+  },
+  "protocol_sha256": "96605aca0401b3a4f523e08325b71df0f68cff459f633211bbc33e766f93305d",
+  "result_sha256": "bbf06773a3ec2efd4c6cad32cb5e6fd81f63e98ff418f297c0af4bfaa39261ad",
+  "replay": [
+    {
+      "id": "GCA_947166295.1:CAMVDR010000004.1:4016",
+      "mean_nll_difference": 0.0
+    },
+    {
+      "id": "GCA_000449425.2:AVHW01000034.1:5868",
+      "mean_nll_difference": 0.0
+    },
+    {
+      "id": "GCA_030621085.1:JAUXIJ010000045.1:4927",
+      "mean_nll_difference": 0.0
+    }
+  ],
+  "optimizer_updates": 0
+}

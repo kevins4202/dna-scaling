@@ -1,6 +1,0 @@
-{
-  "pid": 3177158,
-  "started_utc": "2026-11-19T20:37:06.088868+00:00",
-  "script": "scripts/gtdb_mup_transfer/queue.sh",
-  "reason": "Warmup-faithful coordinate gate correction, original thresholds retained"
-}

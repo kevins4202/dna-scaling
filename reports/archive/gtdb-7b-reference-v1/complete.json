@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "model": "evo2_7b_base",
+  "windows": 4096,
+  "genomes": 512,
+  "tokens": 16773120,
+  "genome_macro_nll": 0.8433610447228853,
+  "ordinary_nll": 0.8433610447228849,
+  "perplexity": 2.3241654880157823,
+  "accuracy": 0.6316662016369048,
+  "protocol_sha256": "96605aca0401b3a4f523e08325b71df0f68cff459f633211bbc33e766f93305d",
+  "result_sha256": "bbf06773a3ec2efd4c6cad32cb5e6fd81f63e98ff418f297c0af4bfaa39261ad",
+  "verification_sha256": "257a0d77ef82a2a53b2e21621044ab954653718afb1229839aab0841168b812f",
+  "report_sha256": "3c2d96f555060f292903a9d9c0ffec7f36ccff299b9e3c5511a2eaa38240d7d5",
+  "strict_reload": true,
+  "no_training": true,
+  "pretraining_overlap": "unknown"
+}

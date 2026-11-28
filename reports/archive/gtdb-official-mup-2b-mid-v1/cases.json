@@ -1,0 +1,44 @@
+{
+  "w448-d2000m": {
+    "width": 448,
+    "parameters": 20080508,
+    "schedule": "cosine",
+    "nominal_targets": 2000000000,
+    "start_step": 0,
+    "steps": 61035,
+    "actual_targets": 1999994880,
+    "warmup_steps": 610,
+    "base_peak_lr": 0.003,
+    "seed": 6200,
+    "host": "vivace",
+    "priority": 1
+  },
+  "w384-d2000m": {
+    "width": 384,
+    "parameters": 14852568,
+    "schedule": "cosine",
+    "nominal_targets": 2000000000,
+    "start_step": 0,
+    "steps": 61035,
+    "actual_targets": 1999994880,
+    "warmup_steps": 610,
+    "base_peak_lr": 0.003,
+    "seed": 6200,
+    "host": "vivace",
+    "priority": 2
+  },
+  "w320-d2000m": {
+    "width": 320,
+    "parameters": 10411060,
+    "schedule": "cosine",
+    "nominal_targets": 2000000000,
+    "start_step": 0,
+    "steps": 61035,
+    "actual_targets": 1999994880,
+    "warmup_steps": 610,
+    "base_peak_lr": 0.003,
+    "seed": 6200,
+    "host": "vivace",
+    "priority": 3
+  }
+}

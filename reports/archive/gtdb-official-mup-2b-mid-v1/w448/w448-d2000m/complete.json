@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "schedule": "cosine",
+  "start_step": 0,
+  "steps": 61035,
+  "processed_tokens": 1999994880,
+  "final_validation_nll": 1.2130778147689663,
+  "verification_sha256": "d7970fcd161067493cb5e9c460f3b98e05863e9bb491b703eec05e21b4c1e4f2",
+  "protocol_sha256": "45222d543d03f3657a9b4966121f3923f643929997b3653a9fe4cf3d608aeba7"
+}

@@ -1,0 +1,14 @@
+{
+  "model_id": "w448-d2000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "e71d1844344e836ec8f4219121543fa2efec4541ab8b09ef259662c5a38fa21e",
+  "data_manifest_sha256": "21caca9097fad47ffb9c937272aabd93bdb0cca60c546ee7f4337ae1bfbd2295",
+  "parameter_digest": "01bb8108cd99228a700b62c651b5bd61842913ae6441f0a4729440d8805d3980",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-2b-mid-v1/w448/w448-d2000m/global_step61035/mp_rank_00_model_states.pt": "bc785fe5e8be7dce8b899819507bccdb20648307a8331bd6130ce4cd2a0b8a8a"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "model_id": "w224-d1000m",
+  "width": 224,
+  "parameters": 5223358,
+  "schedule": "cosine",
+  "training_targets": 999981056,
+  "checkpoint_step": 30517,
+  "queries": 31111,
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "native_checkpoint_files_unchanged": true,
+  "query_scores_sha256": "5fde4308b0f514025c31bf493de8587c18ba6e37d927258313dd778d1f778ab9",
+  "manifest_sha256": "91cc59fbb140c3fcf0759b8a036762ced5cb40de69b8043d8d730f265a82b151",
+  "elapsed_seconds": 844.5308184623718,
+  "eos_token_id": null
+}

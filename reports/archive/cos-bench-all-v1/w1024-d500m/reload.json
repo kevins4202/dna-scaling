@@ -1,0 +1,14 @@
+{
+  "model_id": "w1024-d500m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "d59d07c2eb458fc75648971ac81a82661d53ddf710187e08f547d468626fb8af",
+  "data_manifest_sha256": "21caca9097fad47ffb9c937272aabd93bdb0cca60c546ee7f4337ae1bfbd2295",
+  "parameter_digest": "81d9f9c3358bc8696d6b5771c798796a93b8c11e3df5b334ad14af071a6d46b6",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-cos-v1/w1024/w1024-d500m/global_step15258/mp_rank_00_model_states.pt": "b6c0a2078c5319948aa9d4ac9e1a6cda2aac7bfc8d9a3aeb1637e74dab38edfc"
+  }
+}

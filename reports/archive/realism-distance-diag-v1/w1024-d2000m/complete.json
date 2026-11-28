@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "model_id": "w1024-d2000m",
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "manifest_sha256": "9f7514719d3dbb5da81bd683800b7f15eb934598e65671e74441975f391095fa",
+  "elapsed_seconds": 12673.19540476799,
+  "w1_structure_gap": 0.10744909809585619,
+  "w6_structure_gap": 0.17869401789565237,
+  "diag_gen2048_gap": 0.16703002370331163,
+  "diag_nat2048_gap": 0.06732583850908604,
+  "diag_nat32_gap": 0.2209919838647602
+}

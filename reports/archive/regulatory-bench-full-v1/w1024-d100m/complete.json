@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "model_id": "w1024-d100m",
+  "width": 1024,
+  "parameters": 102521408,
+  "schedule": "wsd",
+  "training_targets": 99975168,
+  "checkpoint_step": 3051,
+  "queries": 31111,
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "native_checkpoint_files_unchanged": true,
+  "query_scores_sha256": "d7a761e95840f57f4a467acaed6d999e016f621ba39530835026f57e37db21b5",
+  "manifest_sha256": "91cc59fbb140c3fcf0759b8a036762ced5cb40de69b8043d8d730f265a82b151",
+  "elapsed_seconds": 2408.3394424915314,
+  "eos_token_id": null
+}

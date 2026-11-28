@@ -1,0 +1,14 @@
+{
+  "model_id": "w512-d1000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "0f2e8854371f39c3341818a447b3c73f58c5d34f7d54dc194c22b6e288fe3391",
+  "data_manifest_sha256": "21caca9097fad47ffb9c937272aabd93bdb0cca60c546ee7f4337ae1bfbd2295",
+  "parameter_digest": "e466e7e56e74a4f5fc3bd3a0b892789334871b1503712442a331fb45fb2855ab",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-grid-v1/w512/w512-d1000m/global_step30517/mp_rank_00_model_states.pt": "bfef004601f709c1162a99890096c6ebedd082cdddaeb0ab09621ac43d045b71"
+  }
+}

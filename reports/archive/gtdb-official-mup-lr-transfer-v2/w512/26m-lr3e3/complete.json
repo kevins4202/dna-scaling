@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "steps": 3051,
+  "processed_tokens": 99975168,
+  "final_validation_nll": 1.2533482220542618,
+  "verification_sha256": "b268601c79423cb63bbc615966ce7dc38d051d507ef611276a0e489e076069c9",
+  "protocol_sha256": "84ca056ad51d3dabef53d3b11081ef0d0f4f32692073bc13bf21b16e916637ad"
+}

@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "model_id": "w320-d1000m",
+  "width": 320,
+  "parameters": 10411060,
+  "schedule": "cosine",
+  "training_targets": 999981056,
+  "checkpoint_step": 30517,
+  "queries": 31111,
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "native_checkpoint_files_unchanged": true,
+  "query_scores_sha256": "cf39b5b9d88b38c27f1fd36b52c845950d0ae9078f65ac4e2b7ad65c3e288ac7",
+  "manifest_sha256": "91cc59fbb140c3fcf0759b8a036762ced5cb40de69b8043d8d730f265a82b151",
+  "elapsed_seconds": 890.5727226734161,
+  "eos_token_id": null
+}

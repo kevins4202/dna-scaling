@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "model_id": "w512-d2000m",
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "manifest_sha256": "9f7514719d3dbb5da81bd683800b7f15eb934598e65671e74441975f391095fa",
+  "elapsed_seconds": 5066.783618927002,
+  "w1_structure_gap": 0.09750218756316581,
+  "w6_structure_gap": 0.12748303730165594,
+  "diag_gen2048_gap": 0.12483840329909203,
+  "diag_nat2048_gap": 0.09320255524182915,
+  "diag_nat32_gap": 0.22802134280654673
+}

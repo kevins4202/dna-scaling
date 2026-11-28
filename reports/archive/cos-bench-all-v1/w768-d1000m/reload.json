@@ -1,0 +1,14 @@
+{
+  "model_id": "w768-d1000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "d59d07c2eb458fc75648971ac81a82661d53ddf710187e08f547d468626fb8af",
+  "data_manifest_sha256": "21caca9097fad47ffb9c937272aabd93bdb0cca60c546ee7f4337ae1bfbd2295",
+  "parameter_digest": "ccd2c4b25f0686a48945f52a13d3cea122e449810135a06c31b0d9cabc3767cd",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-cos-v1/w768/w768-d1000m/global_step30517/mp_rank_00_model_states.pt": "c55f13c06708c05ed8c0f01766af2678cead1435ea0e387b18a06ebd34e467b8"
+  }
+}

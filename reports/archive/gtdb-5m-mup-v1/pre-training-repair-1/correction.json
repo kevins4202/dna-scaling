@@ -1,8 +1,0 @@
-{
-  "parent_protocol_sha256": "0a14c7f2089d1db53746fd06baab56193e756c425c44dcc064cada994308b3a2",
-  "reason": "First coordinate update failed: Embedding.forward applied no-op inplace multiplication to custom autograd view.",
-  "fix": "Skip only unit input embedding multiplier; preserve muP input variance and native tied-readout scaling.",
-  "science_training_started": false,
-  "scientific_settings_changed": false,
-  "execution_change": "Move single queue from occupiedVivace to availablePresto; existingPresto W&B credentials retained."
-}

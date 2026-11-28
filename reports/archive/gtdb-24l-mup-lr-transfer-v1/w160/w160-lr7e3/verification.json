@@ -1,0 +1,8 @@
+{
+  "strict_reload": true,
+  "native_optimizer_layout": true,
+  "parameter_and_master_unchanged": true,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "protocol_sha256": "93c0df2bc9791024b200655cc05bc6b3b0ba3efd71091cfef60c147672451adb"
+}

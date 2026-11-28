@@ -1,0 +1,8 @@
+{
+  "requested_weight_decay": 0.1,
+  "actual_group_weight_decays": [
+    0.0,
+    0.1
+  ],
+  "protocol_sha256": "ebb86bd7f4a514c2193a6bb1dec217bbe1296ef14f5272ebf8e6a7a732cfe6cc"
+}

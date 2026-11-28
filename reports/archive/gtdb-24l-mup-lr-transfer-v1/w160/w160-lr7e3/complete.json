@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "layers": 24,
+  "width": 160,
+  "base_peak_lr": 0.007,
+  "schedule": "cosine",
+  "steps": 3051,
+  "processed_tokens": 99975168,
+  "final_validation_nll": 1.2554117119065162,
+  "verification_sha256": "ace397a61a8241e95090afee560503d4797c48bb8a90d3abd06c62675bc42415",
+  "protocol_sha256": "93c0df2bc9791024b200655cc05bc6b3b0ba3efd71091cfef60c147672451adb"
+}

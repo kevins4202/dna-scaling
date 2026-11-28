@@ -1,28 +1,21 @@
-# Experiment backends
+# Scripts Index
 
-Start data preparation, filtering and sequence generation from the [data-pipeline guide](../docs/DATA_PIPELINES.md):
+Only scripts directly used to train kept models, run the five white-box biological benchmark suites, or generate analysis/figures are kept here.
 
-```bash
-python -m pipelines.data list
-python -m pipelines.data show gtdb-100m
-```
+## Training Runners
+* `gtdb_mup_grid/`, `gtdb_mup_ext/`, `gtdb_mup_cos/`, `gtdb_mup_2b_mid/`: 42-cell pure-cosine 12L official-$\mu$P grid (`5.2M–102.5M × 50M–2B`).
+* `gtdb_mup_lr_transfer/`: 12L official-$\mu$P width LR-transfer verification.
+* `gtdb_24l_mup_lr/`, `gtdb_24l_mup_transfer/`, `gtdb_24l_mup_2b/`, `gtdb_24l_mup_500m_lr/`: 24L official-$\mu$P LR sweeps (`100M` and `500M`) and 7-width `2B` series.
+* `gtdb_100m/`, `gtdb_250m/`, `gtdb_7b/`: Pre-$\mu$P 24L SP reference runs and Evo2-7B GTDB validation reference.
 
-The code in this directory is versioned by experiment. Existing paths and contents are retained because running jobs and frozen protocols bind them. The command interface keeps those entry points usable without importing multiple experiment modules into one Python process.
+## White-Box Benchmark Evaluators
+* `regulatory_bench_full/`: Benchmark #1 (prokaryotic regulatory activity).
+* `bio_bench_suite/`: Benchmarks #2 (coding mutations), #3 (3-bp codon periodicity), #4A (GTDB Test NLL), and #4B (`1 kb` free generation).
+* `depth_24l_bench/`, `cos_bench_all/`, `cos_bench_2b_mid/`: Combined `#1–#4` runners for 24L SP and pure-cosine 12L checkpoints.
+* `realism_distance_diag/`: Benchmark #5 (`3 kb` distance-from-prompt deterioration + 5-condition exposure-bias vs. context-memory diagnosis + repeat-perturbation control).
+* `bench_24l_mup_2b/`: Unified `#1–#5` runner and idle-GPU dispatcher for `gtdb-24l-mup-2b-v1`.
 
-| Folder or entry point | Role |
-|---|---|
-| `gtdb_study/` | GTDB species/genome splits, original 100M-target corpus, fixed panels and first 5M LR study |
-| `gtdb_lr_wd/` | Controlled 5M learning-rate/weight-decay follow-up |
-| `gtdb_100m/` | Nested 2B-target corpus and 100M model preparation/training workers |
-| `sample_opengenome.py`, `clean_eval_overlap.py`, `audit_dataset.py` | Earlier multi-category sampling/filtering; see the guide for the complete source map |
-| `distance/`, `generate_distance2048.py` | Matched continuation panels, small-model generation and analysis |
-| `baseline/` | Released Evo2 checkpoint compatibility, full-prefix generation and evaluation |
-| `reproduce_cnn/`, `reassess_cnn/`, `cnn/` | Original CNN reproduction, transfer evaluation and frozen-CNN interface |
-| `matched_loss/`, `matched_loss_v2/`, `audit_loss/` | Loss-panel construction and loss/numerical diagnostics |
-| `training_checks/`, `checkpoint_audit/`, `loss_budget/` | Tiny fitting, native-layout checkpoint diagnosis and budget studies |
-| `lr_sweep/`, `lr_sweep_5m/`, `lr_sweep_100m_launch/` | Historical mixed-data LR studies. The old mixed-data 100M preparation remains stopped. |
-| `wandb_sync/` | Historical metric import and cloud readback |
-| `audit/`, `setup/` | Source/environment provenance and pinned vendor restoration |
-| `build_models.py`, `run_model.sh`, `queue_*`, readiness/verification helpers | Original controlled model-family execution |
-
-Earlier CNN data construction and one-time setup/recovery recipes live in `archive/`. Raw DNA, generated outputs, logs and checkpoints are not source code. Do not move a registered backend or rerun it against a completed experiment directory when changing conditions; add a new version instead.
+## Shared Helpers & Analysis
+* `gpu7_env.sh`: GPU environment setup sourced by worker scripts.
+* `loss_budget/`, `lr_sweep/`, `gtdb_study/`, `baseline/`, `gtdb_mup/`: Minimal shared evaluation, checkpoint-replay, and compatibility helpers imported by the runners above.
+* `analysis/`: Scaling-law fits and report-generation scripts.

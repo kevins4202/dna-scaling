@@ -41,7 +41,7 @@ def main():
  trial=OUT/tag;trial.mkdir(parents=True,exist_ok=True)
  folder=CKPT/tag;folder.mkdir(parents=True,exist_ok=True);c.save=str(folder);c.log_dir=str(LOG/tag);c.load=None
  initialize_megatron(global_config=c);torch.set_num_threads(4)
- template=read(OUT/'native-template-shapes.json')
+ template=read(OUT/'family-shapes.json')
  manifest=[]
  setup=adapter.install(template,lambda x:manifest.extend(x))
  with open(os.devnull,'w') as sink,contextlib.redirect_stdout(sink):engine,optimizer,_=setup(global_config=c,use_cache=False,iteration=0)
@@ -82,10 +82,10 @@ def main():
    write(trial/'initial.json',{'seed':c.seed,'parameter_count':actual_count,'parameter_buffer_sha256':ref.helpers.parameter_digest(engine.module),'fp32_masters_sha256':ref.master_digest(engine),'protocol_sha256':ph})
  # Drop legacy unsupported values; set the science peak independently of the zero-state group lrs.
  adapter.apply_lr(engine.optimizer.param_groups,adapter.scheduled_base_lr(resume,peak))
- group_manifest=[{'group':i,'width_mult':g['width_mult'],'lr_multiplier':g['mup_lr_multiplier'],'weight_decay':g['weight_decay'],'parameter_elements':sum(p.numel() for p in g['params'])} for i,g in enumerate(engine.optimizer.param_groups)]
- write(trial/'optimizer-groups.json',{'groups':group_manifest,'base_weight_decay':.1,'optimizer':'DeepSpeed FusedAdam adam_w_mode=True; groups equal upstream MuAdamW defaults','protocol_sha256':ph})
+ group_manifest=[{'group':i,'lr_multiplier':g['mup_lr_multiplier'],'weight_decay':g['weight_decay'],'parameter_elements':sum(p.numel() for p in g['params'])} for i,g in enumerate(engine.optimizer.param_groups)]
+ write(trial/'optimizer-groups.json',{'groups':group_manifest,'base_weight_decay':.1,'optimizer':'DeepSpeed FusedAdam adam_w_mode=True; official mup.MuAdam with FusedAdam backend','protocol_sha256':ph})
  runid=hashlib.sha256(('gtdb-5m-mup-v1/'+tag+'/'+ph).encode()).hexdigest()[:16]
- run=wandb.init(entity='ksong_',project='dna-scaling',id=runid,name='gtdb-mup-'+tag,group='gtdb-5m-mup-v1',job_type='coordinate-check' if mode=='coord' else 'checkpoint-verification' if 'verify' in mode else 'smoke' if mode=='smoke' else 'train',resume='allow',config={'training_config':yaml.safe_load((ROOT/'configs/gtdb-5m-mup-v1'/f'{name}.yml').read_text()),'parameterization':'width-muP, study-local hybrid adaptation','protocol_sha256':ph,'layers':12,'width':c.hidden_size,'base_width':224,'parameters':actual_count,'base_peak_lr':peak,'base_weight_decay':.1,'betas':[.9,.95],'eps':1e-8,'seed':c.seed,'context_bases':4096,'global_batch_targets':32768,'steps':end,'science_horizon_steps':3051,'warmup_steps':0 if mode=='coord' else 31,'coordinate_learning_rate_mode':'constant_peak_no_warmup' if mode=='coord' else None,'native_group_scaling':group_manifest,'data':'unchanged frozen GTDB100M prefix and genome-heldout validation','physical_gpu':os.environ['CUDA_VISIBLE_DEVICES']},settings=wandb.Settings(disable_code=True,disable_git=True,console='off',init_timeout=120,x_stats_gpu_device_ids=[int(os.environ['CUDA_VISIBLE_DEVICES'])]))
+ run=wandb.init(entity='ksong_',project='dna-scaling',id=runid,name='gtdb-mup-'+tag,group='gtdb-5m-mup-v1',job_type='coordinate-check' if mode=='coord' else 'checkpoint-verification' if 'verify' in mode else 'smoke' if mode=='smoke' else 'train',resume='allow',config={'training_config':yaml.safe_load((ROOT/'configs/gtdb-5m-mup-v1'/f'{name}.yml').read_text()),'parameterization':'official mup APIs with native Hyena integration','protocol_sha256':ph,'layers':12,'width':c.hidden_size,'base_width':224,'parameters':actual_count,'base_peak_lr':peak,'base_weight_decay':.1,'betas':[.9,.95],'eps':1e-8,'seed':c.seed,'context_bases':4096,'global_batch_targets':32768,'steps':end,'science_horizon_steps':3051,'warmup_steps':0 if mode=='coord' else 31,'coordinate_learning_rate_mode':'constant_peak_no_warmup' if mode=='coord' else None,'native_group_scaling':group_manifest,'data':'unchanged frozen GTDB100M prefix and genome-heldout validation','physical_gpu':os.environ['CUDA_VISIBLE_DEVICES']},settings=wandb.Settings(disable_code=True,disable_git=True,console='off',init_timeout=120,x_stats_gpu_device_ids=[int(os.environ['CUDA_VISIBLE_DEVICES'])]))
  write(trial/'wandb.json',{'id':run.id,'url':run.url,'protocol_sha256':ph})
  run.define_metric('tokens_seen');run.define_metric('optimizer_step')
  for pat in ['train/*','eval/*','perf/*','mup/*']:run.define_metric(pat,step_metric='tokens_seen')

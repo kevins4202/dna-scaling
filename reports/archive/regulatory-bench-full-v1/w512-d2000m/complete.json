@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "model_id": "w512-d2000m",
+  "width": 512,
+  "parameters": 26094880,
+  "schedule": "cosine",
+  "training_targets": 1999994880,
+  "checkpoint_step": 61035,
+  "queries": 31111,
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "native_checkpoint_files_unchanged": true,
+  "query_scores_sha256": "773c2a0a791a996816434aa89fed0b2f4c6ad51675c57dde1ab58598e2c22722",
+  "manifest_sha256": "91cc59fbb140c3fcf0759b8a036762ced5cb40de69b8043d8d730f265a82b151",
+  "elapsed_seconds": 1403.7632205486298,
+  "eos_token_id": null
+}

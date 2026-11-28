@@ -1,0 +1,13 @@
+{
+  "model_id": "w384-d1000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "91cc59fbb140c3fcf0759b8a036762ced5cb40de69b8043d8d730f265a82b151",
+  "parameter_digest": "d058f74c340153efe054443e4339e89a0753bca651995c0563466d573795604b",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-grid-v1/w384/w384-d1000m/global_step30517/mp_rank_00_model_states.pt": "91e3de22b677a66dfa7b79c6a86c8cac22f5ce124907c6a852757461ed631b65"
+  }
+}

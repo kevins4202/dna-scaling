@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "model_id": "w1024-d500m",
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "manifest_sha256": "9f7514719d3dbb5da81bd683800b7f15eb934598e65671e74441975f391095fa",
+  "elapsed_seconds": 11327.024714708328,
+  "w1_structure_gap": 0.08275158758512567,
+  "w6_structure_gap": 0.11744082882459689,
+  "diag_gen2048_gap": 0.13849217109895615,
+  "diag_nat2048_gap": 0.1552478117987247,
+  "diag_nat32_gap": 0.20014687804774411
+}

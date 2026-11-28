@@ -1,0 +1,13 @@
+{
+  "model_id": "w512-d2000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "91cc59fbb140c3fcf0759b8a036762ced5cb40de69b8043d8d730f265a82b151",
+  "parameter_digest": "e249a1c342d5800918cafad2c91580636cdf43f1a9908a16b3dc39c1be7e69ec",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-ext-v1/w512/w512-d2000m/global_step61035/mp_rank_00_model_states.pt": "95be3081d291b2a21847c9b482ec32bc558dcb94137a1939c6132df96e2dd4ec"
+  }
+}

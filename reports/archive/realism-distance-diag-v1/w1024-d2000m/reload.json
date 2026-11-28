@@ -1,0 +1,10 @@
+{
+  "model_id": "w1024-d2000m",
+  "strict_module_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameter_digest": "20d5ec099bdef5ee131e01c94a5c4c66df627a9bd551dc263e2910864b809463",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-cos-v1/w1024/w1024-d2000m/global_step61035/mp_rank_00_model_states.pt": "7d0ec46cb5fbda94fda385b181a4ecaacea0f639aff8155395a9572e96772cbe"
+  },
+  "manifest_sha256": "9f7514719d3dbb5da81bd683800b7f15eb934598e65671e74441975f391095fa"
+}

@@ -1,0 +1,13 @@
+{
+  "model_id": "w448-d1000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "91cc59fbb140c3fcf0759b8a036762ced5cb40de69b8043d8d730f265a82b151",
+  "parameter_digest": "82f46f68833f0c90ef198008613c67c3694f827cd50bd1957324b06c26b27c41",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-grid-v1/w448/w448-d1000m/global_step30517/mp_rank_00_model_states.pt": "d66868086d918dd86b184e1007c1a749945fb3ece2dbdc03bd90765924bcbc77"
+  }
+}

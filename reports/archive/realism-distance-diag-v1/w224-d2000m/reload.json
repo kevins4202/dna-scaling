@@ -1,0 +1,10 @@
+{
+  "model_id": "w224-d2000m",
+  "strict_module_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameter_digest": "b096cc2ffc22a611c2278e9cee001a37c920292a9ac4d2fab5a1bf2320e87c15",
+  "model_state_hashes": {
+    "checkpoints/gtdb-official-mup-ext-v1/w224/w224-d2000m/global_step61035/mp_rank_00_model_states.pt": "640fc325bed63390362c17850abba7a8ef8513496bc3a54ac657417fce327fb5"
+  },
+  "manifest_sha256": "9f7514719d3dbb5da81bd683800b7f15eb934598e65671e74441975f391095fa"
+}

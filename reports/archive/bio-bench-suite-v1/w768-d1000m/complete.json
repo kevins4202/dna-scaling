@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "model_id": "w768-d1000m",
+  "width": 768,
+  "parameters": 58016688,
+  "schedule": "wsd",
+  "training_targets": 999981056,
+  "checkpoint_step": 30517,
+  "slices": [
+    "col_a_1b"
+  ],
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "native_checkpoint_files_unchanged": true,
+  "manifest_sha256": "0f2e8854371f39c3341818a447b3c73f58c5d34f7d54dc194c22b6e288fe3391",
+  "data_manifest_sha256": "21caca9097fad47ffb9c937272aabd93bdb0cca60c546ee7f4337ae1bfbd2295",
+  "elapsed_seconds": 1587.0104508399963,
+  "summary": {
+    "b2/auroc_syn3_vs_mis3": 0.4813728332519531,
+    "b2/auroc_syn3_vs_mis12": 0.4862060546875,
+    "b2/auroc_syn3_vs_nonsense": 0.9746513366699219,
+    "b2/auroc_inframe3_vs_fs1_post_orf": 0.9742431640625,
+    "b3/wobble_excess_nll": -0.09691764945701742,
+    "b3/p3_excess_autocorr": 0.048146227874916035,
+    "b3/p3_fft_snr_mean": 15.515894338493055,
+    "b4a/gtdb_test_ordinary_nll": 1.2217838062152484,
+    "b4a/gtdb_test_genome_macro_nll": 1.2217838062152486,
+    "b4b/gen_valid_acgt": 1.0,
+    "b4b/gen_gc_corr": 0.9579041419595214,
+    "b4b/gen_longest_orf_bp": 782.4375,
+    "b4b/gen_frame_stop_asym": 0.04440396163964119,
+    "b4b/gen_kmer3_jsd": 0.0007122504695723945,
+    "b4b/gen_kmer6_jsd": 0.025065421972182,
+    "b4b/gen_zlib_ratio": 0.34649658203125
+  }
+}

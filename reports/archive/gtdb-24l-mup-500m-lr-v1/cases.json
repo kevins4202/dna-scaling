@@ -1,0 +1,53 @@
+{
+  "w256-lr15e4": {
+    "layers": 24,
+    "width": 256,
+    "schedule": "cosine",
+    "nominal_targets": 500000000,
+    "start_step": 0,
+    "steps": 15258,
+    "actual_targets": 499974144,
+    "warmup_steps": 153,
+    "base_peak_lr": 0.0015,
+    "seed": 6200,
+    "host": "allegro",
+    "priority": 1,
+    "master_port": 32971,
+    "source_family_shapes": "reports/gtdb-24l-mup-2b-v1/w256/family-shapes.json",
+    "source_canonical_zero": "reports/gtdb-24l-mup-2b-v1/w256/canonical-zero.json"
+  },
+  "w256-lr25e4": {
+    "layers": 24,
+    "width": 256,
+    "schedule": "cosine",
+    "nominal_targets": 500000000,
+    "start_step": 0,
+    "steps": 15258,
+    "actual_targets": 499974144,
+    "warmup_steps": 153,
+    "base_peak_lr": 0.0025,
+    "seed": 6200,
+    "host": "allegro",
+    "priority": 2,
+    "master_port": 32972,
+    "source_family_shapes": "reports/gtdb-24l-mup-2b-v1/w256/family-shapes.json",
+    "source_canonical_zero": "reports/gtdb-24l-mup-2b-v1/w256/canonical-zero.json"
+  },
+  "w256-lr1e3": {
+    "layers": 24,
+    "width": 256,
+    "schedule": "cosine",
+    "nominal_targets": 500000000,
+    "start_step": 0,
+    "steps": 15258,
+    "actual_targets": 499974144,
+    "warmup_steps": 153,
+    "base_peak_lr": 0.001,
+    "seed": 6200,
+    "host": "allegro",
+    "priority": 3,
+    "master_port": 32973,
+    "source_family_shapes": "reports/gtdb-24l-mup-2b-v1/w256/family-shapes.json",
+    "source_canonical_zero": "reports/gtdb-24l-mup-2b-v1/w256/canonical-zero.json"
+  }
+}
