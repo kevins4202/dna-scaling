@@ -1,0 +1,13 @@
+{
+  "model_id": "w256-d2000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "3f451cff1cdf53182b4025e7c4dce8d03a9163ea84b25cf12289648a3e8c2827",
+  "parameter_digest": "b94a9882031faf3613003d28c176dc1869d3a8a1987c718d3c76b1050a042d81",
+  "model_state_hashes": {
+    "checkpoints/gtdb-24l-mup-2b-v1/w256/w256-d2000m/global_step61035/mp_rank_00_model_states.pt": "91169eaec590d778b19333f0bba0d8b5046bea99ccd3322dd0a127e012822b0b"
+  }
+}

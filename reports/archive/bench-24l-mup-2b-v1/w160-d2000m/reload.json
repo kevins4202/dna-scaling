@@ -1,0 +1,13 @@
+{
+  "model_id": "w160-d2000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "3f451cff1cdf53182b4025e7c4dce8d03a9163ea84b25cf12289648a3e8c2827",
+  "parameter_digest": "85b4341d4e122610c5ac1626c2f92a8045354d96f34514e3843e2488b4c02fa7",
+  "model_state_hashes": {
+    "checkpoints/gtdb-24l-mup-2b-v1/w160/w160-d2000m/global_step61035/mp_rank_00_model_states.pt": "7420c0dd963211997b692db2912f2a1005ace2266d0de4a46d4e9570c594661a"
+  }
+}

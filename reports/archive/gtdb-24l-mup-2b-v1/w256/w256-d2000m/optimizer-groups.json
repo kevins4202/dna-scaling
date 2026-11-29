@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {
+      "group": 0,
+      "lr_multiplier": 0.6249999999999999,
+      "weight_decay": 0.16000000000000003,
+      "parameter_elements": 12582912
+    },
+    {
+      "group": 1,
+      "lr_multiplier": 1.0,
+      "weight_decay": 0.1,
+      "parameter_elements": 367392
+    },
+    {
+      "group": 2,
+      "lr_multiplier": 1.0,
+      "weight_decay": 0.0,
+      "parameter_elements": 430336
+    }
+  ],
+  "base_weight_decay": 0.1,
+  "optimizer": "DeepSpeed FusedAdam adam_w_mode=True; official mup.MuAdam with FusedAdam backend",
+  "protocol_sha256": "016097e57c70ed7d4375ac227fe441e080f5b085309ef744f31809a97537ac44"
+}

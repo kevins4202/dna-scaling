@@ -1,0 +1,6 @@
+{
+  "strict_reload": true,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "cases_sha256": "dae7305baade3c61f9ddb4b04d22dc76c9b421f5633e7936f53168eb5ebb3b16"
+}

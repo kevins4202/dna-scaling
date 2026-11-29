@@ -1,0 +1,13 @@
+{
+  "model_id": "w320-d2000m",
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "3f451cff1cdf53182b4025e7c4dce8d03a9163ea84b25cf12289648a3e8c2827",
+  "parameter_digest": "c7f2fe1967662e3a06b0a5d9cc7f937faf2d924aa621c9aeb1241dfe9b25e85a",
+  "model_state_hashes": {
+    "checkpoints/gtdb-24l-mup-2b-v1/w320/w320-d2000m/global_step61035/mp_rank_00_model_states.pt": "c34e9566acad525541fd23b79af44028a8cea9af45339ffbb89a331f8894eddd"
+  }
+}
