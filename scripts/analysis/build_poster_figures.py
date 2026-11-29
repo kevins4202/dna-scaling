@@ -467,7 +467,7 @@ def build_col3():
                 f"-{mk}", color=col, lw=2.0, ms=8.5 if mk == "*" else 5.5, label=lbl)
     ax.plot(xs, [data[0][0]["distance_bins"][b]["natural_means"]["gc_abs_err"] for b in bins],
             ":", color="black", lw=1.5, label="Natural DNA")
-    ax.set_ylim(0.030, 0.065)
+    ax.set_ylim(0.030, 0.079)
     ax.set_xticks(xs); ax.set_xticklabels(xlabels)
     ax.set_xlabel("Generated Distance from Prompt (kb)")
     ax.set_ylabel("Mean |GC − Prompt GC|")
@@ -482,7 +482,7 @@ def build_col3():
     for d, lbl, col, mk in data:
         ax.plot(xs, [d["distance_bins"][b]["kmer3_jsd_bits"] * 1e3 for b in bins],
                 f"-{mk}", color=col, lw=2.0, ms=8.5 if mk == "*" else 5.5, label=lbl)
-    ax.set_ylim(0.0, 4.2)
+    ax.set_ylim(0.0, 6.4)
     ax.set_xticks(xs); ax.set_xticklabels(xlabels)
     ax.set_xlabel("Generated Distance from Prompt (kb)")
     ax.set_ylabel("3-mer JSD (millibits)")
@@ -515,7 +515,7 @@ def build_col3():
 
     for fname, metric_fn, ylabel, title, ylim in [
         ("04_diagnosis_gc_drift.png", lambda c: c["means"]["gc_abs_err"], "Mean |GC − Prompt GC| at [2048:2560]", "Context Length vs. Exposure Bias (GC Drift)", (0.0, 0.102)),
-        ("05_diagnosis_kmer3_jsd.png", lambda c: c["kmer3_jsd_bits"] * 1e3, "3-mer JSD at [2048:2560] (millibits)", "Context Length vs. Exposure Bias (3-mer JSD)", (0.0, 3.65)),
+        ("05_diagnosis_kmer3_jsd.png", lambda c: c["kmer3_jsd_bits"] * 1e3, "3-mer JSD at [2048:2560] (millibits)", "Context Length vs. Exposure Bias (3-mer JSD)", (0.0, 4.7)),
     ]:
         fig, ax = plt.subplots(figsize=(6.2, 4.2))
         for offset, (d, lbl, col, _) in zip(offsets, data):
