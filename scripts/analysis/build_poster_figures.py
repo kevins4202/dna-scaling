@@ -149,33 +149,15 @@ def load_24l_500m_lr():
 
 
 def load_24l_sp():
-    sp = []
     p100 = ARCH / "gtdb-100m-v1/100m-lr1e-3/eval-step61035-validation.json"
     d100 = json.loads(p100.read_text())
-    sp.append({
+    return [{
         "label": "24L SP 97M @ 2B",
         "params": 97_352_024,
         "tokens": int(d100["processed_tokens"]),
         "flops": 6.0 * 97_352_024 * int(d100["processed_tokens"]),
         "val_nll": float(d100["evaluation"]["ordinary_nll"]),
-    })
-    best_250 = None
-    for sub in ["250m-lr3e-4", "250m-lr1e-3"]:
-        p = ARCH / "gtdb-250m-v1" / sub / "eval-step38147-validation.json"
-        if p.exists():
-            d = json.loads(p.read_text())
-            v = float(d["evaluation"]["ordinary_nll"])
-            if best_250 is None or v < best_250[0]:
-                best_250 = (v, int(d["processed_tokens"]))
-    if best_250:
-        sp.append({
-            "label": "24L SP 250M @ 1.25B",
-            "params": 249_600_000,
-            "tokens": best_250[1],
-            "flops": 6.0 * 249_600_000 * best_250[1],
-            "val_nll": best_250[0],
-        })
-    return sp
+    }]
 
 
 def load_all_27_benchmarks():
@@ -227,10 +209,9 @@ def load_all_27_benchmarks():
         models.append(read_model(ARCH / "bench-24l-mup-2b-v1" / mid, mid, "24L-muP", w, params, 2000, reg_b24[mid]["kosuri_protein"]["spearman_rho"]))
     for mid, w, params, bm in [
         ("sp24l-100m-d2000m", 704, 97_352_024, 2000),
-        ("sp24l-250m-d1250m", 1024, 249_600_000, 1250),
     ]:
         models.append(read_model(ARCH / "depth-24l-bench-v1" / mid, mid, "24L-SP", w, params, bm, reg_d24[mid]["kosuri_protein"]["spearman_rho"]))
-    assert len(models) == 27, len(models)
+    assert len(models) == 26, len(models)
     return models
 
 
@@ -256,7 +237,7 @@ def build_col1(grid, mup24, sp24, lr500):
     ax.set_xticks([50, 100, 250, 500, 1000, 2000])
     ax.set_xticklabels(["50M", "100M", "250M", "500M", "1B", "2B"])
     ax.set_xlabel("Training Tokens")
-    ax.set_ylabel("GTDB Validation NLL (nats)")
+    ax.set_ylabel("GTDB Validation Loss (NLL)")
     ax.set_title("Validation Loss vs. Token Budget")
     ax.legend(ncol=2, loc="lower left")
     fig.tight_layout()
@@ -290,7 +271,7 @@ def build_col1(grid, mup24, sp24, lr500):
                    color="#d62728", edgecolor="black", lw=0.6, zorder=6, label=s["label"])
     ax.set_xscale("log")
     ax.set_xlabel("Training Compute (6ND FLOPs)")
-    ax.set_ylabel("GTDB Validation NLL (nats)")
+    ax.set_ylabel("GTDB Validation Loss (NLL)")
     ax.set_title("Compute-Optimal Frontier & Depth Scaling")
     ax.legend(loc="lower left")
     fig.tight_layout()
@@ -330,8 +311,8 @@ def build_col1(grid, mup24, sp24, lr500):
     ax.scatter(L, pred_ch, s=46, marker="s", color="#7f7f7f", alpha=0.85, edgecolor="white", lw=0.4, label="Additive Chinchilla (5p)")
     ax.scatter(L, pred_br, s=50, marker="o", color="#1f77b4", edgecolor="white", lw=0.4, zorder=5, label="Bottleneck Broken Law (5p)")
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
-    ax.set_xlabel("Observed GTDB Validation NLL (nats)")
-    ax.set_ylabel("Predicted GTDB Validation NLL (nats)")
+    ax.set_xlabel("Observed GTDB Validation Loss (NLL)")
+    ax.set_ylabel("Predicted GTDB Validation Loss (NLL)")
     ax.set_title("Scaling-Law Fit Quality (42 Pure-Cosine Cells)")
     ax.legend(loc="upper left")
     fig.tight_layout()
@@ -352,27 +333,11 @@ def build_col1(grid, mup24, sp24, lr500):
     ax.set_xticks([5, 10, 20, 50, 100])
     ax.set_xticklabels(["5M", "10M", "20M", "50M", "100M"])
     ax.set_xlabel("Model Parameters")
-    ax.set_ylabel("GTDB Validation NLL at 2B Tokens (nats)")
+    ax.set_ylabel("GTDB Validation Loss at 2B Tokens (NLL)")
     ax.set_title("Parameter Scaling at Fixed 2B Tokens (12L vs. 24L)")
     ax.legend(loc="lower left")
     fig.tight_layout()
     fig.savefig(COL1 / "04_fixed_2b_12l_vs_24l.png", bbox_inches="tight")
-    plt.close(fig)
-
-    # 05: 24L 500M LR Diagnostic (w256)
-    fig, ax = plt.subplots(figsize=(5.2, 3.8))
-    lrs = [x[0] * 1e3 for x in lr500]
-    vals = [x[1] for x in lr500]
-    ax.plot(lrs, vals, "-^", color="#ff7f0e", lw=2.0, ms=7.5, markeredgecolor="black", markeredgewidth=0.5, label="24L μP 13.4M @ 500M")
-    ax.axhline(grid[(384, 500)]["val_nll"], linestyle="--", color="#1f77b4", lw=1.4, label="12L μP 14.8M @ 500M")
-    ax.set_xticks(lrs)
-    ax.set_xticklabels([f"{x:.1f}e-3" for x in lrs])
-    ax.set_xlabel("Base Peak Learning Rate")
-    ax.set_ylabel("GTDB Validation NLL at 500M Tokens")
-    ax.set_title("24L μP Learning-Rate Check at 500M Tokens")
-    ax.legend(loc="upper right")
-    fig.tight_layout()
-    fig.savefig(COL1 / "05_24l_500m_lr_check.png", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -426,7 +391,7 @@ def build_col2(models):
                        color="#d62728", edgecolor="black", lw=0.6, zorder=6, label=lbl)
         ax.invert_xaxis()
         ax.set_ylim(*ylim)
-        ax.set_xlabel("GTDB Test NLL (nats, better →)")
+        ax.set_xlabel("GTDB Test Loss (NLL, better →)")
         ax.set_ylabel(ylabel)
         ax.set_title(title)
 
@@ -466,9 +431,9 @@ def build_col2(models):
         coef = np.polyfit(xs, ys, 1)
         ax.plot(xgrid, np.polyval(coef, xgrid), "--", color=col, lw=1.3, alpha=0.8)
     ax.invert_xaxis()
-    ax.set_xlabel("GTDB Test NLL (nats, better →)")
-    ax.set_ylabel("Annotated ORF Codon-Position NLL (nats)")
-    ax.set_title("Codon Position NLL Scaling (Pos 1, 2, 3)")
+    ax.set_xlabel("GTDB Test Loss (NLL, better →)")
+    ax.set_ylabel("Annotated ORF Codon-Position Loss (NLL)")
+    ax.set_title("Codon Position Loss Scaling (Pos 1, 2, 3)")
     ax.legend(loc="upper right")
     fig.tight_layout()
     fig.savefig(COL2 / "05_codon_pos_nll_decomposition.png", bbox_inches="tight")
@@ -566,20 +531,6 @@ def build_col3():
         fig.savefig(COL3 / fname, bbox_inches="tight")
         plt.close(fig)
 
-    # 06: Repeat-Perturbation Control Validation
-    ctrl = data[2][0]["calibration_and_control"]["control_validation"]
-    fig, ax = plt.subplots(figsize=(4.8, 3.6))
-    bars = ax.bar(
-        ["Natural DNA", "Repeat-Perturbed\n(Identical GC)"],
-        [ctrl["natural_self_gap"], ctrl["perturbed_gap"]],
-        color=["#2ca02c", "#d62728"], width=0.5, edgecolor="black", lw=0.6,
-    )
-    ax.set_ylim(0.0, 1.65)
-    ax.set_ylabel("9-Feature Structure Gap Score")
-    ax.set_title("Metric Control Validation (|ΔGC| = 0.0000)")
-    fig.tight_layout()
-    fig.savefig(COL3 / "06_repeat_control_validation.png", bbox_inches="tight")
-    plt.close(fig)
     return has_w704
 
 
