@@ -12,7 +12,7 @@
 **Abstract (4-Beat Arc):**
 1. **Question:** Does minimizing next-token DNA cross-entropy uniformly buy biological realism across variant scoring, gene regulation, and multi-kilobase generation?
 2. **Controlled Empirical Suite:** 42 pure-cosine `12L` StripedHyena-2 models (`5.2M–102.5M` × `50M–2B` tokens) plus matched `24L` depth ladders (`5.4M–97.4M` `@ 2B`) evaluated on five white-box biological suites.
-3. **Three Core Biological Findings:** (a) Loss follows a 5-parameter Bottleneck Broken Scaling Law (`RMSE = 1.11` milli-loss, `R² = 0.996`) with a `~0.010` NLL depth advantage; (b) downstream biology splits into **four distinct scaling regimes** with explicit width-vs.-depth decoupling (`12L 102.5M` beats `24L SP 97.4M` on `Kosuri` despite worse loss); (c) multi-kilobase generation degrades mainly from **exposure bias** (`2.0–3.5×` worse than natural prefixes), which widening `12L` fails to solve.
+3. **Three Core Biological Findings:** (a) Loss follows a 5-parameter Broken Neural Scaling Law (Caballero et al., 2023; `RMSE = 1.11` milli-loss, `R² = 0.996`) with a `~0.010` NLL depth advantage; (b) downstream biology splits into **four distinct scaling regimes** with explicit width-vs.-depth decoupling (`12L 102.5M` beats `24L SP 97.4M` on `Kosuri` despite worse loss); (c) multi-kilobase generation degrades mainly from **exposure bias** (`2.0–3.5×` worse than natural prefixes), which widening `12L` fails to solve.
 4. **Parameterization Finding (Paper Addition):** Naive width-only $\mu$P breaks at `24L` in hybrid Hyena architectures by overheating channelwise conv/modal filters (`4.4:1` Filter:Matrix LR ratio) and double-shrinking residual init; **CompleteP ($\alpha = 1$) + Bucket-1 Hyena-filter scaling** eliminates this failure with zero extra hyperparameters.
 
 ---
@@ -50,12 +50,12 @@
 
 ---
 
-### Section 4. Result 1 — Loss Scaling Frontier & Bottleneck Broken Scaling Law
-* **Figures (Ready):**
-  * [01_val_loss_vs_tokens.png](figures/col1_loss_scaling/01_val_loss_vs_tokens.png) — 42-cell pure-cosine curves (`1.263 → 1.199`, `8.6×` width-gap expansion from `50M → 2B`).
-  * [03_chinchilla_vs_broken_law.png](figures/col1_loss_scaling/03_chinchilla_vs_broken_law.png) — Additive Chinchilla (`RMSE = 3.78`, `R² = 0.951`, $\beta$ pinned at `0.02`) vs. 5-parameter Bottleneck Broken Law (`RMSE = 1.11`, `R² = 0.996`, extrap error halved `7.93 → 3.93`, $\alpha = 0.450, \beta = 0.567 \Rightarrow N_{\text{opt}} \propto C^{0.56}, D_{\text{opt}} \propto C^{0.44}$).
-  * [02_compute_frontier_and_depth.png](figures/col1_loss_scaling/02_compute_frontier_and_depth.png) — Compute-optimal frontier & `0.0095` NLL depth advantage of `24L SP 97.4M` (`1.1897`) over `12L 102.5M` (`1.1992`).
-* **Table:** Full 42-cell validation NLL matrix + Chinchilla vs. Bottleneck Broken Law parameter fits & 95% bootstrap CIs (from [summary.json](../reports/archive/scaling-law-refit-v1/summary.json)).
+### Section 4. Result 1 — Loss Scaling Frontier & Broken Neural Scaling Law (Caballero et al., 2023)
+* **Figures:**
+  * [01_val_loss_vs_tokens.png](figures/col1_loss_scaling/01_val_loss_vs_tokens.png) — 42-cell pure-cosine `12L` curves (`1.263 → 1.199`, `8.6×` width-gap expansion from `50M → 2B`).
+  * [03_chinchilla_vs_broken_law.png](figures/col1_loss_scaling/03_chinchilla_vs_broken_law.png) — Additive Chinchilla (`RMSE = 3.78`, `R² = 0.951`, $\beta$ pinned at `0.02`) vs. 5-parameter Broken Power Law (Caballero et al., 2023; `RMSE = 1.11`, `R² = 0.996`, held-out 17-cell extrap error halved `7.93 → 3.93`, $\alpha = 0.450, \beta = 0.567 \Rightarrow N_{\text{opt}} \propto C^{0.56}, D_{\text{opt}} \propto C^{0.44}$).
+  * [02_compute_optimal_frontier.png](figures/col1_loss_scaling/02_compute_optimal_frontier.png) — `12L` compute-optimal frontier (plus paper-only `24L` depth comparison figure once CompleteP + SP runs finish).
+* **Table:** Full 42-cell validation NLL matrix + Additive Chinchilla vs. Broken Power Law parameter fits, held-out `57.8M / 102.5M / 2B` extrapolation table, and `Evo2-7B` (`6.48B`) sanity check (from [summary.json](../reports/archive/scaling-law-refit-v1/summary.json)).
 
 ---
 
@@ -87,7 +87,7 @@
 > **Status:** Experiments actively running on `vivace` (target completion: ~4–5 days, well ahead of the 2-week paper deadline).
 
 * **Part A — Diagnosing the Vanilla $\mu$P Failure at `24L` (Already Verified):**
-  * Figure: [04_fixed_2b_12l_vs_24l.png](figures/col1_loss_scaling/04_fixed_2b_12l_vs_24l.png) (`24L` vanilla $\mu$P scales 40% slower in $N$, trailing `24L SP` by `25.6` milli-loss at `97.4M`).
+  * Paper-only figure comparing matched `5M → 100M @ 2B` slopes (`24L` vanilla $\mu$P scales 40% slower in $N$ than `12L`, trailing `24L SP` by `25.6` milli-loss at `97.4M`).
   * Root cause: (1) Microsoft `MuAdam` classifies `274` channelwise Hyena conv/modal filter tensors as `ninf = 1` (Bucket 2, unscaled `base_lr = 5e-3`), creating a **`4.4 : 1` Filter-to-Matrix LR ratio** at `24L w704` (confirmed by `24L SP`'s `lr = 3e-3` cliff of `+29.2` milli-loss and `24L` $\mu$P's `Gen 2048` JSD blowup); (2) Savanna's native `1/L` `wang_init` shrinks `24L` residual projections without depth-aware residual/LR scaling; (3) unscaled `adam_eps` fails to track `1/(m_d m_L)` hidden gradients.
 * **Part B — CompleteP ($\alpha = 1$) + Bucket-1 Hyena-Filter Adaptation (Zero Extra Hyperparameters):**
   * Anchor single base model `12L w224` ($L_0 = 12, d_0 = 224$, $m_L = L/12, m_d = d/224, \alpha = 1.0$).

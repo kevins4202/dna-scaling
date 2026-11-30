@@ -219,39 +219,38 @@ def logistic4(x, a, b, c, d):
     return a + (b - a) / (1.0 + np.exp(-c * (x - d)))
 
 
-def build_col1(grid, mup24, sp24, lr500):
+def build_col1(grid):
     COL1.mkdir(parents=True, exist_ok=True)
+    for old in list(COL1.glob("*.png")):
+        old.unlink()
     widths = sorted(WIDTH_PARAMS_12L.keys())
     colors = plt.cm.viridis(np.linspace(0.08, 0.92, len(widths)))
 
-    # 01: Val Loss vs Token Budget
+    # 01: Val Loss vs Token Budget (42 pure-cosine 12L runs)
     fig, ax = plt.subplots(figsize=(5.8, 4.2))
     for w, col in zip(widths, colors):
         pts = sorted((r["tokens"] / 1e6, r["val_nll"]) for (ww, _), r in grid.items() if ww == w)
         xs, ys = zip(*pts)
         ax.plot(xs, ys, "-o", color=col, lw=1.9, ms=4.8, label=f"12L {WIDTH_LABELS_12L[w]}")
-    for s, mk in zip(sp24, ["*", "D"]):
-        ax.scatter([s["tokens"] / 1e6], [s["val_nll"]], marker=mk, s=110 if mk == "*" else 60,
-                   color="#d62728", edgecolor="black", lw=0.6, zorder=6, label=s["label"])
     ax.set_xscale("log")
     ax.set_xticks([50, 100, 250, 500, 1000, 2000])
     ax.set_xticklabels(["50M", "100M", "250M", "500M", "1B", "2B"])
     ax.set_xlabel("Training Tokens")
     ax.set_ylabel("GTDB Validation Loss (NLL)")
-    ax.set_title("Validation Loss vs. Token Budget")
+    ax.set_title("Validation Loss vs. Token Budget (42 12L Runs)")
     ax.legend(ncol=2, loc="lower left")
     fig.tight_layout()
     fig.savefig(COL1 / "01_val_loss_vs_tokens.png", bbox_inches="tight")
     plt.close(fig)
 
-    # 02: Compute-Optimal Frontier & Depth Scaling
+    # 02: Compute-Optimal Pareto Frontier (42 pure-cosine 12L runs)
     fig, ax = plt.subplots(figsize=(5.8, 4.2))
     all_c, all_l = [], []
     for w, col in zip(widths, colors):
         pts = sorted((r["flops"], r["val_nll"]) for (ww, _), r in grid.items() if ww == w)
         xs, ys = zip(*pts)
         all_c.extend(xs); all_l.extend(ys)
-        ax.plot(xs, ys, "-o", color=col, lw=1.4, ms=3.8, alpha=0.75)
+        ax.plot(xs, ys, "-o", color=col, lw=1.7, ms=4.4, alpha=0.88, label=f"12L {WIDTH_LABELS_12L[w]}")
     pts_sorted = sorted(zip(np.log10(all_c), all_l))
     hull = []
     for p in pts_sorted:
@@ -262,23 +261,17 @@ def build_col1(grid, mup24, sp24, lr500):
             else:
                 break
         hull.append(p)
-    ax.plot([10 ** p[0] for p in hull], [p[1] for p in hull], "--", color="black", lw=1.6, label="12L μP Pareto frontier")
-    ax.plot([r["flops"] for r in mup24], [r["val_nll"] for r in mup24],
-            "-^", color="#ff7f0e", lw=2.0, ms=6.0, markeredgecolor="black", markeredgewidth=0.5,
-            zorder=5, label="24L μP (5M–97M @ 2B)")
-    for s, mk in zip(sp24, ["*", "D"]):
-        ax.scatter([s["flops"]], [s["val_nll"]], marker=mk, s=110 if mk == "*" else 60,
-                   color="#d62728", edgecolor="black", lw=0.6, zorder=6, label=s["label"])
+    ax.plot([10 ** p[0] for p in hull], [p[1] for p in hull], "--", color="black", lw=1.8, label="Pareto frontier")
     ax.set_xscale("log")
     ax.set_xlabel("Training Compute (6ND FLOPs)")
     ax.set_ylabel("GTDB Validation Loss (NLL)")
-    ax.set_title("Compute-Optimal Frontier & Depth Scaling")
-    ax.legend(loc="lower left")
+    ax.set_title("Compute-Optimal Frontier (42 12L Runs)")
+    ax.legend(ncol=2, loc="lower left", fontsize=8.0)
     fig.tight_layout()
-    fig.savefig(COL1 / "02_compute_frontier_and_depth.png", bbox_inches="tight")
+    fig.savefig(COL1 / "02_compute_optimal_frontier.png", bbox_inches="tight")
     plt.close(fig)
 
-    # 03: Additive Chinchilla vs 5-Param Bottleneck Broken Scaling Law (Observed vs Predicted on all 42 cells)
+    # 03: Additive Chinchilla (5p) vs Broken Power Law (5p, Caballero et al. 2023)
     rows_list = [grid[k] for k in sorted(grid)]
     N = np.array([r["params"] for r in rows_list], dtype=float)
     D = np.array([r["tokens"] for r in rows_list], dtype=float)
@@ -309,59 +302,37 @@ def build_col1(grid, mup24, sp24, lr500):
     lo, hi = 1.195, 1.267
     ax.plot([lo, hi], [lo, hi], "--", color="black", lw=1.3, label="Perfect fit")
     ax.scatter(L, pred_ch, s=46, marker="s", color="#7f7f7f", alpha=0.85, edgecolor="white", lw=0.4, label="Additive Chinchilla (5p)")
-    ax.scatter(L, pred_br, s=50, marker="o", color="#1f77b4", edgecolor="white", lw=0.4, zorder=5, label="Bottleneck Broken Law (5p)")
+    ax.scatter(L, pred_br, s=50, marker="o", color="#1f77b4", edgecolor="white", lw=0.4, zorder=5, label="Broken Power Law (5p)")
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_xlabel("Observed GTDB Validation Loss (NLL)")
     ax.set_ylabel("Predicted GTDB Validation Loss (NLL)")
-    ax.set_title("Scaling-Law Fit Quality (42 Pure-Cosine Cells)")
+    ax.set_title("Scaling-Law Fit Quality (42 12L Cells)")
     ax.legend(loc="upper left")
     fig.tight_layout()
     fig.savefig(COL1 / "03_chinchilla_vs_broken_law.png", bbox_inches="tight")
     plt.close(fig)
 
-    # 04: Fixed-2B Parameter Scaling (12L muP vs 24L muP vs 24L SP)
-    fig, ax = plt.subplots(figsize=(5.5, 4.2))
-    n12 = [WIDTH_PARAMS_12L[w] / 1e6 for w in widths]
-    l12 = [grid[(w, 2000)]["val_nll"] for w in widths]
-    n24 = [r["params"] / 1e6 for r in mup24]
-    l24 = [r["val_nll"] for r in mup24]
-    ax.plot(n12, l12, "-o", color="#1f77b4", lw=2.0, ms=6.0, label="12L μP @ 2B")
-    ax.plot(n24, l24, "-^", color="#ff7f0e", lw=2.0, ms=6.2, markeredgecolor="black", markeredgewidth=0.5, label="24L μP @ 2B")
-    ax.scatter([sp24[0]["params"] / 1e6], [sp24[0]["val_nll"]], marker="*", s=135,
-               color="#d62728", edgecolor="black", lw=0.6, zorder=6, label="24L SP 97M @ 2B")
-    ax.set_xscale("log")
-    ax.set_xticks([5, 10, 20, 50, 100])
-    ax.set_xticklabels(["5M", "10M", "20M", "50M", "100M"])
-    ax.set_xlabel("Model Parameters")
-    ax.set_ylabel("GTDB Validation Loss at 2B Tokens (NLL)")
-    ax.set_title("Parameter Scaling at Fixed 2B Tokens (12L vs. 24L)")
-    ax.legend(loc="lower left")
-    fig.tight_layout()
-    fig.savefig(COL1 / "04_fixed_2b_12l_vs_24l.png", bbox_inches="tight")
-    plt.close(fig)
-
 
 def build_col2(models):
     COL2.mkdir(parents=True, exist_ok=True)
+    for old in list(COL2.glob("*.png")):
+        old.unlink()
     m12 = [m for m in models if m["group"] == "12L"]
-    m24_mup = [m for m in models if m["group"] == "24L-muP"]
-    m24_sp = [m for m in models if m["group"] == "24L-SP"]
+    assert len(m12) == 18, len(m12)
 
     widths = sorted(WIDTH_PARAMS_12L.keys())
     cmap = {w: col for w, col in zip(widths, plt.cm.viridis(np.linspace(0.08, 0.92, len(widths))))}
-    x_all = np.array([m["test_nll"] for m in models])
     x12 = np.array([m["test_nll"] for m in m12])
-    xgrid = np.linspace(min(x_all) - 0.004, max(x_all) + 0.004, 200)
+    xgrid = np.linspace(min(x12) - 0.004, max(x12) + 0.004, 200)
 
     specs = [
         ("01_regime1_early_saturation.png", "syn_stop", "Synonymous vs. Stop AUROC", "Regime 1: Early-Saturated Syntax", (0.94, 1.002), None),
-        ("02_regime2_universal_collapse.png", "syn_mis12", "Synonymous vs. Missense (pos 1–2) AUROC", "Regime 2: Universal Loss Collapse", (0.425, 0.555), "linear"),
-        ("03_regime3_sigmoid_kosuri.png", "kosuri", "Kosuri Expression (Spearman ρ)", "Regime 3: Sigmoid Emergence & Decoupling", (0.18, 0.72), "sigmoid"),
-        ("04_regime4_inverse_scaling.png", "fs_3bp", "In-Frame 3-bp vs. 1-bp Frameshift AUROC", "Regime 4: Apparent Inverse Scaling", (0.89, 1.005), "sigmoid"),
+        ("02_regime2_universal_collapse.png", "syn_mis12", "Synonymous vs. Missense (pos 1–2) AUROC", "Regime 2: Monotonic Loss Collapse", (0.425, 0.545), "linear"),
+        ("03_regime3_sigmoid_kosuri.png", "kosuri", "Kosuri Expression (Spearman ρ)", "Regime 3: Sharp Sigmoid Emergence", (0.18, 0.72), "sigmoid"),
+        ("04_regime4_inverse_scaling.png", "fs_3bp", "In-Frame 3-bp vs. 1-bp Frameshift AUROC", "Regime 4: Apparent Inverse Scaling", (0.91, 1.005), "sigmoid"),
     ]
 
     def draw_panel(ax, key, ylabel, title, ylim, fit_kind):
-        y_all = np.array([m[key] for m in models])
         y12 = np.array([m[key] for m in m12])
         if fit_kind == "linear":
             coef = np.polyfit(x12, y12, 1)
@@ -371,8 +342,8 @@ def build_col2(models):
             for k0 in [-150.0, -80.0, 80.0, 150.0]:
                 for x0 in [1.21, 1.22, 1.23]:
                     try:
-                        popt, _ = curve_fit(logistic4, x_all, y_all, p0=[float(y_all.min()), float(y_all.max()), k0, x0], maxfev=15000)
-                        sse = float(np.sum((y_all - logistic4(x_all, *popt)) ** 2))
+                        popt, _ = curve_fit(logistic4, x12, y12, p0=[float(y12.min()), float(y12.max()), k0, x0], maxfev=20000)
+                        sse = float(np.sum((y12 - logistic4(x12, *popt)) ** 2))
                         if best is None or sse < best[0]:
                             best = (sse, popt)
                     except Exception:
@@ -382,13 +353,7 @@ def build_col2(models):
         for w in widths:
             sub = [m for m in m12 if m["width"] == w]
             ax.scatter([m["test_nll"] for m in sub], [m[key] for m in sub],
-                       color=cmap[w], s=48, edgecolor="white", lw=0.5, zorder=4, label=f"12L {WIDTH_LABELS_12L[w]}")
-        ax.scatter([m["test_nll"] for m in m24_mup], [m[key] for m in m24_mup],
-                   marker="^", s=58, color="#ff7f0e", edgecolor="black", lw=0.55, zorder=5, label="24L μP (5M–97M)")
-        for m, mk in zip(m24_sp, ["*", "D"]):
-            lbl = "24L SP 97M @ 2B" if "100m" in m["id"] else "24L SP 250M @ 1.25B"
-            ax.scatter([m["test_nll"]], [m[key]], marker=mk, s=115 if mk == "*" else 62,
-                       color="#d62728", edgecolor="black", lw=0.6, zorder=6, label=lbl)
+                       color=cmap[w], s=56, edgecolor="white", lw=0.55, zorder=4, label=f"12L {WIDTH_LABELS_12L[w]}")
         ax.invert_xaxis()
         ax.set_ylim(*ylim)
         ax.set_xlabel("GTDB Test Loss (NLL, better →)")
@@ -400,8 +365,8 @@ def build_col2(models):
     for ax, (_, key, ylabel, title, ylim, fk) in zip(axes.flat, specs):
         draw_panel(ax, key, ylabel, title, ylim, fk)
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.035), fontsize=8.5)
-    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.legend(handles, labels, loc="upper center", ncol=7, bbox_to_anchor=(0.5, 1.03), fontsize=8.6)
+    fig.tight_layout(rect=[0, 0, 1, 0.955])
     fig.savefig(COL2 / "00_four_regimes_grid_2x2.png", bbox_inches="tight")
     plt.close(fig)
 
@@ -409,27 +374,25 @@ def build_col2(models):
     for fname, key, ylabel, title, ylim, fk in specs:
         fig, ax = plt.subplots(figsize=(5.8, 4.3))
         draw_panel(ax, key, ylabel, title, ylim, fk)
-        loc = "lower left" if key == "fs_3bp" else ("lower right" if key == "kosuri" else "upper left")
-        if key == "syn_stop":
-            loc = "lower left"
-        ax.legend(ncol=2, loc=loc, fontsize=7.6)
+        loc = "lower left" if key in ("fs_3bp", "syn_stop") else ("lower right" if key == "kosuri" else "upper left")
+        ax.legend(ncol=2, loc=loc, fontsize=8.0)
         fig.tight_layout()
         fig.savefig(COL2 / fname, bbox_inches="tight")
         plt.close(fig)
 
-    # 05: Codon position NLL decomposition (pos1, pos2, pos3 wobble) across all 27 models
+    # 05: Codon position NLL decomposition (pos1, pos2, pos3 wobble) across all 18 12L models
     fig, ax = plt.subplots(figsize=(5.8, 4.2))
-    order = np.argsort(x_all)[::-1]
-    xs = x_all[order]
+    order = np.argsort(x12)[::-1]
+    xs = x12[order]
     for key, col, lbl, mk in [
         ("pos2_nll", "#d62728", "Codon Pos 2 (amino-acid critical)", "o"),
         ("pos1_nll", "#1f77b4", "Codon Pos 1", "s"),
         ("pos3_nll", "#2ca02c", "Codon Pos 3 (wobble)", "^"),
     ]:
-        ys = np.array([models[i][key] for i in order])
-        ax.scatter(xs, ys, s=36, color=col, marker=mk, alpha=0.88, edgecolor="white", lw=0.4, label=lbl)
+        ys = np.array([m12[i][key] for i in order])
+        ax.scatter(xs, ys, s=42, color=col, marker=mk, alpha=0.9, edgecolor="white", lw=0.45, label=lbl)
         coef = np.polyfit(xs, ys, 1)
-        ax.plot(xgrid, np.polyval(coef, xgrid), "--", color=col, lw=1.3, alpha=0.8)
+        ax.plot(xgrid, np.polyval(coef, xgrid), "--", color=col, lw=1.4, alpha=0.85)
     ax.invert_xaxis()
     ax.set_xlabel("GTDB Test Loss (NLL, better →)")
     ax.set_ylabel("Annotated ORF Codon-Position Loss (NLL)")
@@ -442,18 +405,14 @@ def build_col2(models):
 
 def build_col3():
     COL3.mkdir(parents=True, exist_ok=True)
+    for old in list(COL3.glob("*.png")):
+        old.unlink()
     rdd = ARCH / "realism-distance-diag-v1"
-    b24 = ARCH / "bench-24l-mup-2b-v1"
-    has_w704 = (b24 / "w704-d2000m/distance-diagnosis.json").exists()
-    mup24_mid = "w704-d2000m" if has_w704 else "w544-d2000m"
-    mup24_lbl = "24L μP 97.4M @ 2B" if has_w704 else "24L μP 58.5M @ 2B"
 
     series = [
         (rdd / "w224-d2000m/analysis.json", "12L 5.2M @ 2B", "#440154", "o"),
         (rdd / "w512-d2000m/analysis.json", "12L 26.1M @ 2B", "#21918c", "s"),
         (rdd / "w1024-d2000m/analysis.json", "12L 102.5M @ 2B", "#3b528b", "^"),
-        (b24 / mup24_mid / "distance-diagnosis.json", mup24_lbl, "#ff7f0e", "v"),
-        (rdd / "sp24l-100m-d2000m/analysis.json", "24L SP 97.4M @ 2B", "#d62728", "*"),
     ]
     data = [(json.loads(p.read_text()), lbl, col, mk) for p, lbl, col, mk in series]
     bins = ["W1_0_512", "W2_512_1024", "W3_1024_1536", "W4_1536_2048", "W5_2048_2560", "W6_2560_3072"]
@@ -464,15 +423,15 @@ def build_col3():
     fig, ax = plt.subplots(figsize=(5.8, 4.1))
     for d, lbl, col, mk in data:
         ax.plot(xs, [d["distance_bins"][b]["means"]["gc_abs_err"] for b in bins],
-                f"-{mk}", color=col, lw=2.0, ms=8.5 if mk == "*" else 5.5, label=lbl)
+                f"-{mk}", color=col, lw=2.2, ms=6.2, label=lbl)
     ax.plot(xs, [data[0][0]["distance_bins"][b]["natural_means"]["gc_abs_err"] for b in bins],
-            ":", color="black", lw=1.5, label="Natural DNA")
-    ax.set_ylim(0.030, 0.079)
+            ":", color="black", lw=1.6, label="Natural DNA")
+    ax.set_ylim(0.030, 0.066)
     ax.set_xticks(xs); ax.set_xticklabels(xlabels)
     ax.set_xlabel("Generated Distance from Prompt (kb)")
     ax.set_ylabel("Mean |GC − Prompt GC|")
     ax.set_title("GC Composition Drift vs. Distance")
-    ax.legend(ncol=2, loc="upper left", fontsize=8.0)
+    ax.legend(ncol=2, loc="upper left", fontsize=8.4)
     fig.tight_layout()
     fig.savefig(COL3 / "01_gc_drift_vs_distance.png", bbox_inches="tight")
     plt.close(fig)
@@ -481,13 +440,13 @@ def build_col3():
     fig, ax = plt.subplots(figsize=(5.8, 4.1))
     for d, lbl, col, mk in data:
         ax.plot(xs, [d["distance_bins"][b]["kmer3_jsd_bits"] * 1e3 for b in bins],
-                f"-{mk}", color=col, lw=2.0, ms=8.5 if mk == "*" else 5.5, label=lbl)
-    ax.set_ylim(0.0, 6.4)
+                f"-{mk}", color=col, lw=2.2, ms=6.2, label=lbl)
+    ax.set_ylim(0.0, 3.2)
     ax.set_xticks(xs); ax.set_xticklabels(xlabels)
     ax.set_xlabel("Generated Distance from Prompt (kb)")
     ax.set_ylabel("3-mer JSD (millibits)")
     ax.set_title("3-mer Distribution Drift vs. Distance")
-    ax.legend(loc="upper left", fontsize=8.3)
+    ax.legend(loc="upper left", fontsize=8.6)
     fig.tight_layout()
     fig.savefig(COL3 / "02_kmer3_jsd_vs_distance.png", bbox_inches="tight")
     plt.close(fig)
@@ -496,12 +455,13 @@ def build_col3():
     fig, ax = plt.subplots(figsize=(5.8, 4.1))
     for d, lbl, col, mk in data:
         ax.plot(xs, [d["distance_bins"][b]["structure_gap_score"] for b in bins],
-                f"-{mk}", color=col, lw=2.0, ms=8.5 if mk == "*" else 5.5, label=lbl)
+                f"-{mk}", color=col, lw=2.2, ms=6.2, label=lbl)
+    ax.set_ylim(0.06, 0.21)
     ax.set_xticks(xs); ax.set_xticklabels(xlabels)
     ax.set_xlabel("Generated Distance from Prompt (kb)")
     ax.set_ylabel("9-Feature Structure Gap Score")
     ax.set_title("Composite Structural Drift vs. Distance")
-    ax.legend(loc="upper left", fontsize=8.3)
+    ax.legend(loc="upper left", fontsize=8.6)
     fig.tight_layout()
     fig.savefig(COL3 / "03_structure_gap_vs_distance.png", bbox_inches="tight")
     plt.close(fig)
@@ -510,42 +470,36 @@ def build_col3():
     conds = ["nat_prefix_2048", "nat_prefix_512", "nat_prefix_128", "nat_prefix_32", "gen_prefix_2048"]
     clabels = ["Nat 2048", "Nat 512", "Nat 128", "Nat 32", "Gen 2048"]
     x = np.arange(len(conds))
-    wbar = 0.155
-    offsets = np.linspace(-2 * wbar, 2 * wbar, len(data))
+    wbar = 0.24
+    offsets = np.linspace(-wbar, wbar, len(data))
 
     for fname, metric_fn, ylabel, title, ylim in [
-        ("04_diagnosis_gc_drift.png", lambda c: c["means"]["gc_abs_err"], "Mean |GC − Prompt GC| at [2048:2560]", "Context Length vs. Exposure Bias (GC Drift)", (0.0, 0.102)),
-        ("05_diagnosis_kmer3_jsd.png", lambda c: c["kmer3_jsd_bits"] * 1e3, "3-mer JSD at [2048:2560] (millibits)", "Context Length vs. Exposure Bias (3-mer JSD)", (0.0, 4.7)),
+        ("04_diagnosis_gc_drift.png", lambda c: c["means"]["gc_abs_err"], "Mean |GC − Prompt GC| at [2048:2560]", "Context Length vs. Exposure Bias (GC Drift)", (0.0, 0.095)),
+        ("05_diagnosis_kmer3_jsd.png", lambda c: c["kmer3_jsd_bits"] * 1e3, "3-mer JSD at [2048:2560] (millibits)", "Context Length vs. Exposure Bias (3-mer JSD)", (0.0, 3.6)),
     ]:
         fig, ax = plt.subplots(figsize=(6.2, 4.2))
         for offset, (d, lbl, col, _) in zip(offsets, data):
             ax.bar(x + offset, [metric_fn(d["diagnosis"][c]) for c in conds],
-                   width=wbar, color=col, edgecolor="white", lw=0.5, label=lbl)
+                   width=wbar, color=col, edgecolor="white", lw=0.6, label=lbl)
         ax.axvline(3.5, color="#444444", linestyle="--", lw=1.2)
         ax.set_ylim(*ylim)
         ax.set_xticks(x); ax.set_xticklabels(clabels)
         ax.set_ylabel(ylabel)
         ax.set_title(title)
-        ax.legend(ncol=2, loc="upper left", fontsize=8.0)
+        ax.legend(loc="upper left", fontsize=8.6)
         fig.tight_layout()
         fig.savefig(COL3 / fname, bbox_inches="tight")
         plt.close(fig)
 
-    return has_w704
-
 
 if __name__ == "__main__":
-    # Clean old top-level PNGs in reports/figures/ so only clean subfolders remain
     for p in list(FIG.glob("*.png")):
         p.unlink()
     grid = load_12l_grid()
-    mup24 = load_24l_mup_2b()
-    sp24 = load_24l_sp()
-    lr500 = load_24l_500m_lr()
     models = load_all_27_benchmarks()
-    build_col1(grid, mup24, sp24, lr500)
+    build_col1(grid)
     build_col2(models)
-    has_w704 = build_col3()
-    print("ALL_SUBFOLDER_FIGURES_BUILT_OK", "has_w704=", has_w704)
+    build_col3()
+    print("ALL_PURE_12L_POSTER_FIGURES_BUILT_OK")
     for sub in [COL1, COL2, COL3]:
         print(sub.name, "->", sorted(p.name for p in sub.glob("*.png")))

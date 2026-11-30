@@ -1,0 +1,58 @@
+{
+  "L12-w512-sp-lr1e-3": {
+    "layers": 12,
+    "width": 512,
+    "parameterization": "SP",
+    "schedule": "cosine",
+    "nominal_targets": 250000000,
+    "steps": 7629,
+    "actual_targets": 249987072,
+    "warmup_steps": 76,
+    "peak_lr": 0.001,
+    "seed": 6200,
+    "gpu": 3,
+    "master_port": 33601
+  },
+  "L12-w512-sp-lr2e-3": {
+    "layers": 12,
+    "width": 512,
+    "parameterization": "SP",
+    "schedule": "cosine",
+    "nominal_targets": 250000000,
+    "steps": 7629,
+    "actual_targets": 249987072,
+    "warmup_steps": 76,
+    "peak_lr": 0.002,
+    "seed": 6200,
+    "gpu": 5,
+    "master_port": 33602
+  },
+  "L12-w512-sp-lr3e-3": {
+    "layers": 12,
+    "width": 512,
+    "parameterization": "SP",
+    "schedule": "cosine",
+    "nominal_targets": 250000000,
+    "steps": 7629,
+    "actual_targets": 249987072,
+    "warmup_steps": 76,
+    "peak_lr": 0.003,
+    "seed": 6200,
+    "gpu": 6,
+    "master_port": 33603
+  },
+  "L12-w512-sp-lr5e-3": {
+    "layers": 12,
+    "width": 512,
+    "parameterization": "SP",
+    "schedule": "cosine",
+    "nominal_targets": 250000000,
+    "steps": 7629,
+    "actual_targets": 249987072,
+    "warmup_steps": 76,
+    "peak_lr": 0.005,
+    "seed": 6200,
+    "gpu": 7,
+    "master_port": 33604
+  }
+}
