@@ -14,7 +14,7 @@ from scipy.optimize import curve_fit, least_squares
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ARCH = ROOT / "reports/archive"
-FIG = ROOT / "reports/figures"
+FIG = ROOT / "poster_and_paper/figures"
 
 COL1 = FIG / "col1_loss_scaling"
 COL2 = FIG / "col2_four_regimes"

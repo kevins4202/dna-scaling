@@ -2,21 +2,22 @@
 
 Controlled scaling study of prokaryotic (GTDB) StripedHyena-2 DNA language models trained with Savanna and official Microsoft $\mu$P, evaluated across five white-box biological benchmark suites and long-range (`3 kb`) generation diagnostics.
 
-The original project proposal is in [proposal/main.tex](proposal/main.tex) ([proposal.pdf](proposal.pdf)). The report and poster structure is outlined in [reports/report-and-poster-plan.md](reports/report-and-poster-plan.md).
+The original project proposal is in [proposal/main.tex](proposal/main.tex) ([proposal.pdf](proposal.pdf)). All poster and paper deliverables—plans, text, captions, glossary, and bare-bones figures—live together in [poster_and_paper/](poster_and_paper/) ([poster-plan.md](poster_and_paper/poster-plan.md), [paper-plan.md](poster_and_paper/paper-plan.md), [figures/](poster_and_paper/figures/)).
 
 ## Repository Layout
 
 ```text
 .
-├── configs/        # YAML training & frozen-evaluation configs for all kept studies
-├── manifests/      # GTDB dataset manifest (gtdb-100m-v1)
-├── proposal/       # Original CIS 6200 LaTeX proposal
-├── reports/        # Report/poster plan, figures, LaTeX source, and archived JSON results
-│   └── archive/    # Verified endpoint JSONs and benchmark summaries for every kept study
-├── requirements/   # Environment freeze (allegro-environment.json, allegro-pip.txt)
-├── scripts/        # Training runners, frozen white-box benchmark evaluators, and analysis scripts
-├── third_party/    # Upstream Microsoft muP (third_party/mup)
-└── vendor/         # Savanna training framework (gitignored; commit pinned in SAVANNA_COMMIT)
+├── configs/           # YAML training & frozen-evaluation configs for all kept studies
+├── manifests/         # GTDB dataset manifest (gtdb-100m-v1)
+├── poster_and_paper/  # Final poster plan, paper plan, all 15 bare-bones figures, and older drafts
+├── proposal/          # Original CIS 6200 LaTeX proposal
+├── reports/           # Verified experiment archives & active CompleteP JSON results
+│   └── archive/       # Verified endpoint JSONs and benchmark summaries for every kept study
+├── requirements/      # Environment freeze (allegro-environment.json, allegro-pip.txt)
+├── scripts/           # Training runners, frozen white-box benchmark evaluators, and analysis scripts
+├── third_party/       # Upstream Microsoft muP (third_party/mup)
+└── vendor/            # Savanna training framework (gitignored; commit pinned in SAVANNA_COMMIT)
 ```
 
 ## Kept Studies & Code Map

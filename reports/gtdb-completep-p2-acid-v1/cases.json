@@ -1,0 +1,32 @@
+{
+  "L24-w704-d2000m": {
+    "layers": 24,
+    "width": 704,
+    "schedule": "cosine",
+    "nominal_targets": 2000000000,
+    "start_step": 0,
+    "steps": 61035,
+    "actual_targets": 1999994880,
+    "warmup_steps": 610,
+    "base_peak_lr": 0.005,
+    "seed": 6200,
+    "host": "vivace",
+    "priority": 1,
+    "master_port": 33301
+  },
+  "L12-w1024-d2000m": {
+    "layers": 12,
+    "width": 1024,
+    "schedule": "cosine",
+    "nominal_targets": 2000000000,
+    "start_step": 0,
+    "steps": 61035,
+    "actual_targets": 1999994880,
+    "warmup_steps": 610,
+    "base_peak_lr": 0.005,
+    "seed": 6200,
+    "host": "vivace",
+    "priority": 2,
+    "master_port": 33302
+  }
+}
