@@ -1,4 +1,4 @@
-"""Generate an ultra-minimal bare-bones 250-DPI single-block diagram of StripedHyena-2 vs. standard Transformer."""
+"""Generate a bare-bones 250-DPI 12L StripedHyena-2 architecture diagram (no title, no why-boxes) showing exact Transformer replacements."""
 import pathlib
 import matplotlib
 matplotlib.use("Agg")
@@ -14,10 +14,10 @@ plt.rcParams.update({
 })
 
 
-def box(ax, x, y, w, h, text, fc, ec="#555555", tc="#111111", fs=9.2, bold=False, lw=1.1):
+def box(ax, x, y, w, h, text, fc, ec="#666666", tc="#111111", fs=8.0, bold=False, lw=1.0):
     p = FancyBboxPatch(
         (x, y), w, h,
-        boxstyle="round,pad=0.02,rounding_size=0.07",
+        boxstyle="round,pad=0.02,rounding_size=0.06",
         facecolor=fc, edgecolor=ec, linewidth=lw,
     )
     ax.add_patch(p)
@@ -31,63 +31,105 @@ def box(ax, x, y, w, h, text, fc, ec="#555555", tc="#111111", fs=9.2, bold=False
 def arrow(ax, x1, y1, x2, y2):
     ax.annotate(
         "", xy=(x2, y2), xytext=(x1, y1),
-        arrowprops=dict(arrowstyle="-|>", color="#444444", lw=1.3, shrinkA=0, shrinkB=0),
+        arrowprops=dict(arrowstyle="-|>", color="#444444", lw=1.2, shrinkA=0, shrinkB=0),
     )
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(5.0, 4.7))
-    ax.set_xlim(0, 5.4)
-    ax.set_ylim(0, 5.05)
+    fig, ax = plt.subplots(figsize=(8.6, 4.7))
+    ax.set_xlim(0, 10.6)
+    ax.set_ylim(0, 5.55)
     ax.axis("off")
 
+    # Left: Bare-bones 12-layer stack
+    lx, lw_box = 0.20, 4.05
+    lcx = lx + lw_box / 2
+
+    box(ax, lx, 0.14, lw_box, 0.38, "DNA Input (A/C/G/T, 4,096 bp) → Emb", "#efefef", ec="#888888", tc="#444444", fs=7.7)
+    arrow(ax, lcx, 0.54, lcx, 0.74)
+
+    layers = [
+        ("L1   Hyena-SE  (7-bp conv)", "#d9eef9", "#1f6fa8", "#0b3a5c", True),
+        ("L2   Hyena-MR  (128-bp conv)", "#b8daf0", "#1f6fa8", "#0b3a5c", True),
+        ("L3   Hyena-LI  (4,096-bp modal)", "#8ec3e6", "#1f6fa8", "#0b3a5c", True),
+        ("L4   Hyena-LI  (4,096-bp modal)", "#8ec3e6", "#1f6fa8", "#0b3a5c", True),
+        ("L5   Hyena-SE  (7-bp conv)", "#d9eef9", "#1f6fa8", "#0b3a5c", True),
+        ("L6   Hyena-MR  (128-bp conv)", "#b8daf0", "#1f6fa8", "#0b3a5c", True),
+        ("L7   Hyena-LI  (4,096-bp modal)", "#8ec3e6", "#1f6fa8", "#0b3a5c", True),
+        ("L8   Hyena-SE  (7-bp conv)", "#d9eef9", "#1f6fa8", "#0b3a5c", True),
+        ("L9   Hyena-MR  (128-bp conv)", "#b8daf0", "#1f6fa8", "#0b3a5c", True),
+        ("L10  Hyena-LI  (4,096-bp modal)", "#8ec3e6", "#1f6fa8", "#0b3a5c", True),
+        ("L11  Hyena-LI  (4,096-bp modal)", "#8ec3e6", "#1f6fa8", "#0b3a5c", True),
+        ("L12  FlashAttention-2  (RoPE)", "#efefef", "#888888", "#444444", False),
+    ]
+    y0 = 0.76
+    lh = 0.285
+    gap = 0.036
+    for i, (lbl, fc, ec, tc, is_diff) in enumerate(layers):
+        yy = y0 + i * (lh + gap)
+        box(ax, lx, yy, lw_box, lh, lbl, fc, ec=ec, tc=tc, fs=7.7, bold=is_diff, lw=1.15 if is_diff else 0.95)
+
+    top_layer_y = y0 + 11 * (lh + gap) + lh
+    arrow(ax, lcx, top_layer_y + 0.02, lcx, top_layer_y + 0.22)
+    box(ax, lx, top_layer_y + 0.24, lw_box, 0.38, "RMSNorm → Tied Readout", "#efefef", ec="#888888", tc="#444444", fs=7.8)
+
+    # Dashed zoom lines from L7 to Right block
+    rx, rw_box = 5.20, 5.20
+    l7_y = y0 + 6 * (lh + gap)
+    ax.plot([lx + lw_box + 0.02, rx - 0.04], [l7_y + lh, 5.10], "--", color="#888888", lw=0.95)
+    ax.plot([lx + lw_box + 0.02, rx - 0.04], [l7_y, 0.50], "--", color="#888888", lw=0.95)
+
+    # Right: Single Pre-Norm Block (highlighting exact removals & replacements)
     outer = FancyBboxPatch(
-        (0.18, 0.34), 5.04, 4.26,
-        boxstyle="round,pad=0.04,rounding_size=0.12",
-        facecolor="#fafafa", edgecolor="#888888", linewidth=1.2,
+        (rx, 0.50), rw_box, 4.60,
+        boxstyle="round,pad=0.04,rounding_size=0.11",
+        facecolor="#fafafa", edgecolor="#888888", linewidth=1.15,
     )
     ax.add_patch(outer)
 
-    bx, bw = 1.00, 3.90
+    bx, bw = 6.00, 4.10
     bcx = bx + bw / 2
 
-    # Input arrow into block (branches at y = 0.48)
-    arrow(ax, bcx, 0.04, bcx, 0.68)
+    # Input arrow into block
+    arrow(ax, bcx, 0.14, bcx, 0.88)
 
-    box(ax, bx, 0.70, bw, 0.36, "RMSNorm", "#efefef", ec="#888888", tc="#555555", fs=9.0)
-    arrow(ax, bcx, 1.08, bcx, 1.24)
+    box(ax, bx, 0.90, bw, 0.36, "RMSNorm", "#efefef", ec="#888888", tc="#555555", fs=8.5)
+    arrow(ax, bcx, 1.28, bcx, 1.46)
 
-    box(ax, bx, 1.26, bw, 0.62,
-        "Hyena Gated Conv  (11/12 layers)\nreplaces Attention  [L12: FlashAttention-2]",
-        "#b8daf0", ec="#1f6fa8", tc="#0b3a5c", fs=8.3, bold=True, lw=1.5)
-    arrow(ax, bcx, 1.90, bcx, 2.06)
+    box(ax, bx, 1.48, bw, 0.72,
+        "Hyena Gated Conv  (L1–L11)\n"
+        "− Removes: O(T²) Self-Attention\n"
+        "+ Replaces with: 1D Conv + Gating",
+        "#b8daf0", ec="#1f6fa8", tc="#0b3a5c", fs=7.8, bold=True, lw=1.45)
+    arrow(ax, bcx, 2.22, bcx, 2.40)
 
-    box(ax, bcx - 0.72, 2.08, 1.44, 0.30, "+ Residual", "#efefef", ec="#888888", tc="#555555", fs=8.6)
-    arrow(ax, bcx, 2.40, bcx, 2.66)
+    box(ax, bcx - 0.72, 2.42, 1.44, 0.30, "+ Residual", "#efefef", ec="#888888", tc="#555555", fs=8.2)
+    arrow(ax, bcx, 2.74, bcx, 3.00)
 
-    box(ax, bx, 2.68, bw, 0.36, "RMSNorm", "#efefef", ec="#888888", tc="#555555", fs=9.0)
-    arrow(ax, bcx, 3.06, bcx, 3.22)
+    box(ax, bx, 3.02, bw, 0.36, "RMSNorm", "#efefef", ec="#888888", tc="#555555", fs=8.5)
+    arrow(ax, bcx, 3.40, bcx, 3.58)
 
-    box(ax, bx, 3.24, bw, 0.62,
-        "Short-Hyena MLP\nadds 7-bp Gated Conv inside FFN",
-        "#cdecd0", ec="#267a34", tc="#12471b", fs=8.3, bold=True, lw=1.5)
-    arrow(ax, bcx, 3.88, bcx, 4.04)
+    box(ax, bx, 3.60, bw, 0.72,
+        "Short-Hyena MLP  (all 12 layers)\n"
+        "− Removes: 4× Pointwise FFN (GELU/SwiGLU)\n"
+        "+ Replaces with: d→3d + 7-bp Gated Conv → d",
+        "#cdecd0", ec="#267a34", tc="#12471b", fs=7.7, bold=True, lw=1.45)
+    arrow(ax, bcx, 4.34, bcx, 4.52)
 
-    box(ax, bcx - 0.72, 4.06, 1.44, 0.30, "+ Residual", "#efefef", ec="#888888", tc="#555555", fs=8.6)
+    box(ax, bcx - 0.72, 4.54, 1.44, 0.30, "+ Residual", "#efefef", ec="#888888", tc="#555555", fs=8.2)
 
     # Output arrow out of block
-    arrow(ax, bcx, 4.38, bcx, 4.95)
+    arrow(ax, bcx, 4.86, bcx, 5.42)
 
-    # Residual skip 1: branches cleanly from input trunk at y=0.50 -> left rail x=0.56 -> + Residual
-    ax.plot([bcx, 0.56], [0.50, 0.50], color="#666666", lw=1.2)
-    ax.annotate("", xy=(bcx - 0.74, 2.23), xytext=(0.56, 0.50),
-                arrowprops=dict(arrowstyle="-|>", color="#666666", lw=1.2,
+    # Clean connected residual skip rails on x = 5.56
+    ax.plot([bcx, 5.56], [0.68, 0.68], color="#666666", lw=1.15)
+    ax.annotate("", xy=(bcx - 0.74, 2.57), xytext=(5.56, 0.68),
+                arrowprops=dict(arrowstyle="-|>", color="#666666", lw=1.15,
                                 connectionstyle="angle,angleA=90,angleB=180,rad=6"))
 
-    # Residual skip 2: branches cleanly from mid trunk at y=2.52 -> left rail x=0.56 -> + Residual
-    ax.plot([bcx, 0.56], [2.52, 2.52], color="#666666", lw=1.2)
-    ax.annotate("", xy=(bcx - 0.74, 4.21), xytext=(0.56, 2.52),
-                arrowprops=dict(arrowstyle="-|>", color="#666666", lw=1.2,
+    ax.plot([bcx, 5.56], [2.86, 2.86], color="#666666", lw=1.15)
+    ax.annotate("", xy=(bcx - 0.74, 4.69), xytext=(5.56, 2.86),
+                arrowprops=dict(arrowstyle="-|>", color="#666666", lw=1.15,
                                 connectionstyle="angle,angleA=90,angleB=180,rad=6"))
 
     fig.tight_layout(pad=0.1)
