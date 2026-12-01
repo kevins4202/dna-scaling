@@ -64,14 +64,14 @@ DNA language models (like Evo 2) are trained with standard next-token prediction
 * **Caption:** *Validation loss vs. training compute (`FLOPs = 6ND`) across all 42 `12L` runs with the lower-envelope Pareto frontier (dashed black line).*
 * **Interpretation:** Every scale-up in width becomes compute-optimal once enough tokens are available to clear DNA's local-statistics plateau (`~1.27`), yielding a smooth compute frontier across two orders of magnitude in FLOPs.
 
-#### Primary Poster Figure 1C — Why Additive Chinchilla Fails on DNA (Broken Power Law, Caballero et al. 2023)
+#### Primary Poster Figure 1C — Out-of-Sample Extrapolation: Fit `5M–26M` (30 Cells) → Test `58M–103M` (12 Held-Out Cells)
 ![Scaling-Law Fit Quality](figures/col1_loss_scaling/03_chinchilla_vs_broken_law.png)
 
-* **Caption:** *Observed vs. predicted validation loss across all 42 `12L` cells for standard 5-parameter Additive Chinchilla (gray squares) vs. a 5-parameter Broken Power Law (blue circles; adapted from Caballero et al., 2023, anchored at `E = 0.8434`).*
-* **Interpretation:** Standard additive Chinchilla ($E + A N^{-\alpha} + B D^{-\beta}$) forces a constant model-size gap at every token budget, so it breaks on DNA's `8.6×` expanding gap (`RMSE = 3.78` milli-loss, `R² = 0.951`, misses `102.5M @ 2B` by `23.0` milli-loss in held-out extrapolation). Adding a smooth upper-plateau transition ($L_{\text{hi}} \approx 1.273$, same 5 parameters) cuts fit error **`3.4×`** (`1.11` milli-loss, `R² = 0.996`), halves out-of-sample extrapolation error (`7.93 → 3.93` milli-loss on the 17 held-out `57.8M / 102.5M / 2B` cells), and recovers clean compute exponents ($\alpha = 0.450, \beta = 0.567 \Rightarrow N_{\text{opt}} \propto C^{0.56}, D_{\text{opt}} \propto C^{0.44}$).
+* **Caption:** *Observed vs. predicted validation loss when both 5-parameter laws are fitted **strictly on the 30 small cells (`5.2M–26.1M × 50M–2B`, faded markers)** and evaluated out-of-sample on the **12 held-out larger runs (`57.8M` and `102.5M × 50M–2B`, bold outlined markers)**.*
+* **Interpretation:** Standard additive Chinchilla ($E + A N^{-\alpha} + B D^{-\beta}$) forces a constant model-size gap across token budgets, so it misses the 12 held-out `58M–103M` runs badly (**held-out `RMSE = 6.48` milli-loss, `R² = 0.897`**, missing `102.5M @ 2B` by **`+15.2` milli-loss**). A 5-parameter **Broken Power Law (Caballero et al., 2023)** with a smooth upper-plateau transition ($L_{\text{hi}} \approx 1.280$, anchored at `E = 0.8434`) cuts held-out error **`3.2×`** (**`RMSE = 2.03` milli-loss, `R² = 0.990`**, within `4.4` milli-loss at `102.5M @ 2B`) and recovers balanced compute-optimal scaling ($\alpha = 0.439, \beta = 0.442 \Rightarrow N_{\text{opt}} \propto C^{0.50}, D_{\text{opt}} \propto C^{0.50}$).
 
 ### Column 1 Key Takeaway Box
-> **Takeaway 1:** Because DNA's 4-letter alphabet creates a tight local-statistics ceiling (`~1.27`), sub-100M DNA models sit right at a plateau-to-power-law transition where additive Chinchilla breaks and a 5-parameter **Broken Power Law (Caballero et al., 2023)** cuts fit error **3.4×** (`R² = 0.996`).
+> **Takeaway 1:** Because DNA's 4-letter alphabet creates a tight local-statistics ceiling (`~1.28`), sub-100M DNA models sit at a plateau-to-power-law transition where additive Chinchilla fails out-of-sample (`RMSE 6.48`), while a 5-parameter **Broken Power Law (Caballero et al., 2023)** fitted only on `5M–26M` extrapolates to held-out `58M–103M` models **3.2× more accurately** (`RMSE 2.03`, `R² = 0.990`).
 
 ---
 
@@ -140,13 +140,13 @@ Short `512–1,024 bp` evaluations miss multi-kilobase failure modes. We prompt 
 ### Section 3B. Causal Intervention — Context Memory vs. Exposure Bias (`[2048:2560]`)
 
 **Poster Body Text:**
-*Why* does generated DNA degrade after `2 kb`? To separate **context forgetting** from **exposure bias (self-conditioning drift)**, we compare 5 prefixes right before `[2048:2560]`: four *real* natural prefixes (`Nat 2048, 512, 128, 32 bp`) vs. `2,048 bp` of the model's *own* generated DNA (`Gen 2048`).
+*Why* does generated DNA degrade after `2 kb`? To separate **context forgetting** from **exposure bias (self-conditioning drift)**, we compare 5 prefixes right before `[2048:2560]`: four *real* natural prefixes (`Real 2048, 512, 128, 32 bp`) vs. `2,048 bp` of the model's *own* generated DNA (`Gen 2048`).
 
 #### Primary Poster Figure 3D — Context Length vs. Exposure Bias (3-mer JSD)
 ![Context Length vs. Exposure Bias (3-mer JSD)](figures/col3_long_range_diagnosis/05_diagnosis_kmer3_jsd.png)
 
-* **Caption:** *3-mer JSD (millibits) on the `[2048:2560]` continuation conditioned on truncated natural prefixes (`Nat 2048 → 32`) vs. the model's own `2,048 bp` generated prefix (`Gen 2048`, right of dashed line).*
-* **Interpretation:** Under real natural prefixes, 3-mer divergence stays low (`0.71–0.92` mbits at `Nat 2048`). Replacing that real prefix with the model's own generated DNA (`Gen 2048`) triggers a **`2.5–3.2×` spike** (`0.80 → 2.01` on `102.5M`, `0.92 → 2.93` on `26.1M`)—directly isolating **exposure bias** as the primary failure mode.
+* **Caption:** *3-mer JSD (millibits) on the `[2048:2560]` continuation conditioned on truncated real DNA prefixes (`Real 2048 → 32`) vs. the model's own `2,048 bp` generated prefix (`Gen 2048`, right of dashed line).*
+* **Interpretation:** Under real DNA prefixes, 3-mer divergence stays low (`0.71–0.92` mbits at `Real 2048`). Replacing that real prefix with the model's own generated DNA (`Gen 2048`) triggers a **`2.5–3.2×` spike** (`0.80 → 2.01` on `102.5M`, `0.92 → 2.93` on `26.1M`)—directly isolating **exposure bias** as the primary failure mode.
 
 #### Optional Companion Figure 3E — Context Length vs. Exposure Bias (GC Drift)
 ![Context Length vs. Exposure Bias (GC Drift)](figures/col3_long_range_diagnosis/04_diagnosis_gc_drift.png)
@@ -156,13 +156,13 @@ Short `512–1,024 bp` evaluations miss multi-kilobase failure modes. We prompt 
 
 #### Compact Exposure-Bias Table (`Structure Gap Score` at `[2048:2560]`)
 
-| `12L` Model (`@ 2B` tokens) | `Nat 2048` ↓ | `Nat 512` | `Nat 128` | `Nat 32` | `Gen 2048` ↓ | Drift Ratio (`Gen/Nat 2048`) |
+| `12L` Model (`@ 2B` tokens) | `Real 2048` ↓ | `Real 512` | `Real 128` | `Real 32` | `Gen 2048` ↓ | Drift Ratio (`Gen/Real 2048`) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `12L 5.2M` (`w224`) | `0.085` | `0.159` | `0.114` | `0.225` | `0.163` | `1.9×` |
 | `12L 26.1M` (`w512`) | `0.093` | `0.108` | `0.153` | `0.228` | `0.125` | `1.3×` |
 | **`12L 102.5M`** (`w1024`) | **`0.067`** | `0.153` | `0.145` | `0.221` | `0.167` | **`2.5×`** |
 
-**One-Line Diagnosis:** Self-conditioning (`Gen 2048`) is as harmful as **discarding `75–94%` of real context**, and scaling `12L` width **20×** improves teacher-forced `Nat 2048` (`0.085 → 0.067`) **without fixing `Gen 2048` (`0.163 → 0.167`)**.
+**One-Line Diagnosis:** Self-conditioning (`Gen 2048`) is as harmful as **discarding `75–94%` of real context**, and scaling `12L` width **20×** improves teacher-forced `Real 2048` (`0.085 → 0.067`) **without fixing `Gen 2048` (`0.163 → 0.167`)**.
 
 ---
 

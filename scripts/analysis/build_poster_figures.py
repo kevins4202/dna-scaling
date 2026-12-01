@@ -271,43 +271,54 @@ def build_col1(grid):
     fig.savefig(COL1 / "02_compute_optimal_frontier.png", bbox_inches="tight")
     plt.close(fig)
 
-    # 03: Additive Chinchilla (5p) vs Broken Power Law (5p, Caballero et al. 2023)
-    rows_list = [grid[k] for k in sorted(grid)]
-    N = np.array([r["params"] for r in rows_list], dtype=float)
-    D = np.array([r["tokens"] for r in rows_list], dtype=float)
-    L = np.array([r["val_nll"] for r in rows_list], dtype=float)
+    # 03: Out-of-Sample Extrapolation — Fit ONLY on 30 small cells (5M-26M x 50M-2B), Test on 12 held-out (58M, 103M)
+    train_rows = [grid[k] for k in sorted(grid) if k[0] <= 512]
+    test_rows = [grid[k] for k in sorted(grid) if k[0] > 512]
+    assert len(train_rows) == 30 and len(test_rows) == 12
+
+    N_tr = np.array([r["params"] for r in train_rows], dtype=float)
+    D_tr = np.array([r["tokens"] for r in train_rows], dtype=float)
+    L_tr = np.array([r["val_nll"] for r in train_rows], dtype=float)
+    N_te = np.array([r["params"] for r in test_rows], dtype=float)
+    D_te = np.array([r["tokens"] for r in test_rows], dtype=float)
+    L_te = np.array([r["val_nll"] for r in test_rows], dtype=float)
 
     rng = np.random.default_rng(6200)
     best_ch = None
-    for _ in range(60):
+    for _ in range(100):
         x0 = np.array([rng.uniform(0.5, 1.1), rng.uniform(0, 10), rng.uniform(0, 10), rng.uniform(0.05, 0.5), rng.uniform(0.05, 0.5)])
-        res = least_squares(lambda p: (p[0] + np.exp(p[1] - p[3] * np.log(N)) + np.exp(p[2] - p[4] * np.log(D))) - L,
-                            x0, bounds=([0.0, -10, -10, 0.01, 0.01], [1.198, 30, 30, 2.0, 2.0]), max_nfev=3000)
+        res = least_squares(lambda p: (p[0] + np.exp(p[1] - p[3] * np.log(N_tr)) + np.exp(p[2] - p[4] * np.log(D_tr))) - L_tr,
+                            x0, bounds=([0.0, -10, -10, 0.01, 0.01], [1.198, 30, 30, 2.0, 2.0]), max_nfev=4000)
         if best_ch is None or res.cost < best_ch.cost:
             best_ch = res
-    pred_ch = best_ch.x[0] + np.exp(best_ch.x[1] - best_ch.x[3] * np.log(N)) + np.exp(best_ch.x[2] - best_ch.x[4] * np.log(D))
+    pch = best_ch.x
+    pred_ch_tr = pch[0] + np.exp(pch[1] - pch[3] * np.log(N_tr)) + np.exp(pch[2] - pch[4] * np.log(D_tr))
+    pred_ch_te = pch[0] + np.exp(pch[1] - pch[3] * np.log(N_te)) + np.exp(pch[2] - pch[4] * np.log(D_te))
 
     E_fixed = 0.8434
     best_br = None
-    for _ in range(60):
+    for _ in range(100):
         x0 = np.array([rng.uniform(1.26, 1.30), rng.uniform(-2, 4), rng.uniform(0.1, 0.9), rng.uniform(-2, 4), rng.uniform(0.1, 1.1)])
-        fn = lambda p: E_fixed + (p[0] - E_fixed) / (1.0 + 1.0 / (np.exp(p[1]) * (N / 1e7) ** (-p[2]) + np.exp(p[3]) * (D / 1e9) ** (-p[4])))
-        res = least_squares(lambda p: fn(p) - L, x0, bounds=([1.25, -15, 0.01, -15, 0.01], [1.35, 15, 2.0, 15, 2.0]), max_nfev=3000)
+        fn = lambda p, N, D: E_fixed + (p[0] - E_fixed) / (1.0 + 1.0 / (np.exp(p[1]) * (N / 1e7) ** (-p[2]) + np.exp(p[3]) * (D / 1e9) ** (-p[4])))
+        res = least_squares(lambda p: fn(p, N_tr, D_tr) - L_tr, x0, bounds=([1.25, -15, 0.01, -15, 0.01], [1.35, 15, 2.0, 15, 2.0]), max_nfev=4000)
         if best_br is None or res.cost < best_br.cost:
             best_br = res
-    p = best_br.x
-    pred_br = E_fixed + (p[0] - E_fixed) / (1.0 + 1.0 / (np.exp(p[1]) * (N / 1e7) ** (-p[2]) + np.exp(p[3]) * (D / 1e9) ** (-p[4])))
+    pbr = best_br.x
+    pred_br_tr = E_fixed + (pbr[0] - E_fixed) / (1.0 + 1.0 / (np.exp(pbr[1]) * (N_tr / 1e7) ** (-pbr[2]) + np.exp(pbr[3]) * (D_tr / 1e9) ** (-pbr[4])))
+    pred_br_te = E_fixed + (pbr[0] - E_fixed) / (1.0 + 1.0 / (np.exp(pbr[1]) * (N_te / 1e7) ** (-pbr[2]) + np.exp(pbr[3]) * (D_te / 1e9) ** (-pbr[4])))
 
-    fig, ax = plt.subplots(figsize=(5.5, 4.2))
+    fig, ax = plt.subplots(figsize=(5.6, 4.3))
     lo, hi = 1.195, 1.267
-    ax.plot([lo, hi], [lo, hi], "--", color="black", lw=1.3, label="Perfect fit")
-    ax.scatter(L, pred_ch, s=46, marker="s", color="#7f7f7f", alpha=0.85, edgecolor="white", lw=0.4, label="Additive Chinchilla (5p)")
-    ax.scatter(L, pred_br, s=50, marker="o", color="#1f77b4", edgecolor="white", lw=0.4, zorder=5, label="Broken Power Law (5p)")
+    ax.plot([lo, hi], [lo, hi], "--", color="black", lw=1.3, label="Perfect prediction")
+    ax.scatter(L_tr, pred_ch_tr, s=30, marker="s", color="#b0b0b0", alpha=0.55, edgecolor="none", label="Chinchilla fit (5M–26M)")
+    ax.scatter(L_tr, pred_br_tr, s=32, marker="o", color="#8ab8e6", alpha=0.65, edgecolor="none", label="Broken Power Law fit (5M–26M)")
+    ax.scatter(L_te, pred_ch_te, s=64, marker="s", color="#555555", edgecolor="black", lw=0.7, zorder=5, label="Chinchilla held-out (58M, 103M)")
+    ax.scatter(L_te, pred_br_te, s=68, marker="o", color="#1f77b4", edgecolor="black", lw=0.7, zorder=6, label="Broken Power Law held-out (58M, 103M)")
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_xlabel("Observed GTDB Validation Loss (NLL)")
     ax.set_ylabel("Predicted GTDB Validation Loss (NLL)")
-    ax.set_title("Scaling-Law Fit Quality (42 12L Cells)")
-    ax.legend(loc="upper left")
+    ax.set_title("Held-Out Extrapolation: Fit 5M–26M → Test 58M–103M")
+    ax.legend(loc="upper left", fontsize=7.8)
     fig.tight_layout()
     fig.savefig(COL1 / "03_chinchilla_vs_broken_law.png", bbox_inches="tight")
     plt.close(fig)
@@ -468,7 +479,7 @@ def build_col3():
 
     # 04 & 05: 5-Condition Causal Diagnosis (GC Drift and 3-mer JSD standalone)
     conds = ["nat_prefix_2048", "nat_prefix_512", "nat_prefix_128", "nat_prefix_32", "gen_prefix_2048"]
-    clabels = ["Nat 2048", "Nat 512", "Nat 128", "Nat 32", "Gen 2048"]
+    clabels = ["Real 2048", "Real 512", "Real 128", "Real 32", "Gen 2048"]
     x = np.arange(len(conds))
     wbar = 0.24
     offsets = np.linspace(-wbar, wbar, len(data))
