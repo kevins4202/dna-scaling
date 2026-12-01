@@ -222,35 +222,36 @@ def logistic4(x, a, b, c, d):
 def build_col1(grid):
     COL1.mkdir(parents=True, exist_ok=True)
     for old in list(COL1.glob("*.png")):
-        old.unlink()
+        if old.name != "00_stripedhyena2_arch.png":
+            old.unlink()
     widths = sorted(WIDTH_PARAMS_12L.keys())
     colors = plt.cm.viridis(np.linspace(0.08, 0.92, len(widths)))
 
-    # 01: Val Loss vs Token Budget (42 pure-cosine 12L runs)
+    # 01: Val Loss vs Token Budget (42 pure-cosine runs)
     fig, ax = plt.subplots(figsize=(5.8, 4.2))
     for w, col in zip(widths, colors):
         pts = sorted((r["tokens"] / 1e6, r["val_nll"]) for (ww, _), r in grid.items() if ww == w)
         xs, ys = zip(*pts)
-        ax.plot(xs, ys, "-o", color=col, lw=1.9, ms=4.8, label=f"12L {WIDTH_LABELS_12L[w]}")
+        ax.plot(xs, ys, "-o", color=col, lw=1.9, ms=4.8, label=WIDTH_LABELS_12L[w])
     ax.set_xscale("log")
     ax.set_xticks([50, 100, 250, 500, 1000, 2000])
     ax.set_xticklabels(["50M", "100M", "250M", "500M", "1B", "2B"])
     ax.set_xlabel("Training Tokens")
     ax.set_ylabel("GTDB Validation Loss (NLL)")
-    ax.set_title("Validation Loss vs. Token Budget (42 12L Runs)")
+    ax.set_title("Validation Loss vs. Token Budget (42 Runs)")
     ax.legend(ncol=2, loc="lower left")
     fig.tight_layout()
     fig.savefig(COL1 / "01_val_loss_vs_tokens.png", bbox_inches="tight")
     plt.close(fig)
 
-    # 02: Compute-Optimal Pareto Frontier (42 pure-cosine 12L runs)
+    # 02: Compute-Optimal Pareto Frontier (42 pure-cosine runs)
     fig, ax = plt.subplots(figsize=(5.8, 4.2))
     all_c, all_l = [], []
     for w, col in zip(widths, colors):
         pts = sorted((r["flops"], r["val_nll"]) for (ww, _), r in grid.items() if ww == w)
         xs, ys = zip(*pts)
         all_c.extend(xs); all_l.extend(ys)
-        ax.plot(xs, ys, "-o", color=col, lw=1.7, ms=4.4, alpha=0.88, label=f"12L {WIDTH_LABELS_12L[w]}")
+        ax.plot(xs, ys, "-o", color=col, lw=1.7, ms=4.4, alpha=0.88, label=WIDTH_LABELS_12L[w])
     pts_sorted = sorted(zip(np.log10(all_c), all_l))
     hull = []
     for p in pts_sorted:
@@ -265,7 +266,7 @@ def build_col1(grid):
     ax.set_xscale("log")
     ax.set_xlabel("Training Compute (6ND FLOPs)")
     ax.set_ylabel("GTDB Validation Loss (NLL)")
-    ax.set_title("Compute-Optimal Frontier (42 12L Runs)")
+    ax.set_title("Compute-Optimal Frontier (42 Runs)")
     ax.legend(ncol=2, loc="lower left", fontsize=8.0)
     fig.tight_layout()
     fig.savefig(COL1 / "02_compute_optimal_frontier.png", bbox_inches="tight")
@@ -364,7 +365,7 @@ def build_col2(models):
         for w in widths:
             sub = [m for m in m12 if m["width"] == w]
             ax.scatter([m["test_nll"] for m in sub], [m[key] for m in sub],
-                       color=cmap[w], s=56, edgecolor="white", lw=0.55, zorder=4, label=f"12L {WIDTH_LABELS_12L[w]}")
+                       color=cmap[w], s=56, edgecolor="white", lw=0.55, zorder=4, label=WIDTH_LABELS_12L[w])
         ax.invert_xaxis()
         ax.set_ylim(*ylim)
         ax.set_xlabel("GTDB Test Loss (NLL, better →)")
@@ -421,9 +422,9 @@ def build_col3():
     rdd = ARCH / "realism-distance-diag-v1"
 
     series = [
-        (rdd / "w224-d2000m/analysis.json", "12L 5.2M @ 2B", "#440154", "o"),
-        (rdd / "w512-d2000m/analysis.json", "12L 26.1M @ 2B", "#21918c", "s"),
-        (rdd / "w1024-d2000m/analysis.json", "12L 102.5M @ 2B", "#3b528b", "^"),
+        (rdd / "w224-d2000m/analysis.json", "5.2M @ 2B", "#440154", "o"),
+        (rdd / "w512-d2000m/analysis.json", "26.1M @ 2B", "#21918c", "s"),
+        (rdd / "w1024-d2000m/analysis.json", "102.5M @ 2B", "#3b528b", "^"),
     ]
     data = [(json.loads(p.read_text()), lbl, col, mk) for p, lbl, col, mk in series]
     bins = ["W1_0_512", "W2_512_1024", "W3_1024_1536", "W4_1536_2048", "W5_2048_2560", "W6_2560_3072"]
