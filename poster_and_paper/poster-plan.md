@@ -54,6 +54,11 @@
 | **Optimization** | AdamW ($\beta = (0.9, 0.95)$, `wd = 0.1`, `0.0` on Hyena filters, clip `1.0`), `bf16`, `32,768` tok/step (`8 × 4,096 bp`), `1%` warmup + pure cosine decay (`3e-3 → 3e-4`, independent per budget) |
 | **Evaluation** | `18` models zero-shot on Test NLL, ORF codon NLL (`Pos 1–3`), mutation AUROCs, and `Kosuri` expression; `3` models `@ 2B` (`5.2M, 26.1M, 102.5M`) on `3.0 kb` generation (`T = 1.0`) + 5-prefix causal intervention |
 
+#### What $\mu$P Does (Maximal Update Parameterization)
+* **Fixes width-dependent LR drift:** Under standard training, optimal learning rates shift as models get wider, forcing costly LR sweeps at every scale.
+* **Keeps feature updates $O(1)$ across width:** Anchored at `5.2M` ($d_0 = 224$), $\mu$P rescales hidden initialization ($\propto 1/\sqrt{m_d}$) and hidden matrix learning rates ($\propto 1/m_d$, where $m_d = d/d_0$) while holding input/embedding LR fixed.
+* **Zero-shot LR transfer:** We tune `base_lr = 3e-3` **once** at `5.2M` and transfer it directly across all 7 widths (`5.2M → 102.5M`) without per-width tuning confounds.
+
 ---
 
 ### Section 1B. Loss Scaling Curves, Pareto Frontier & Broken Power Law
