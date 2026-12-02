@@ -97,7 +97,7 @@ To test whether lower next-token loss uniformly buys biological realism, we eval
 * **Caption:** *Four biological capabilities plotted against GTDB Test Loss (inverted x-axis: better loss to the right) across all **18 benchmarked models** (`5.2M–102.5M` × `50M–2B`).*
 * **Interpretation (4 Regimes at a Glance):**
   1. **Regime 1 — Early Saturation (`Synonymous vs. Stop AUROC`, top-left):** Avoiding premature stop codons is already solved at `5.2M / 50M` (`0.968–0.977` flat across all 18 models, `R² = 0.03`).
-  2. **Regime 2 — Monotonic Loss Collapse (`Synonymous vs. Missense Pos 1–2 AUROC`, top-right):** Protein-coding mutation sensitivity climbs smoothly and linearly with Test NLL (`0.432 → 0.521`, `R² = 0.972`).
+  2. **Regime 2 — Smooth Linear Scaling (`Synonymous vs. Missense Pos 1–2 AUROC`, top-right):** Protein-coding mutation sensitivity climbs smoothly and linearly along one curve with Test NLL (`0.432 → 0.521`, `R² = 0.972`).
   3. **Regime 3 — Sharp Sigmoid Emergence (`Kosuri Expression ρ`, bottom-left):** Zero-shot promoter+RBS expression correlation stays flat/noisy above `Test NLL ≈ 1.23`, then snaps upward along an S-curve to `+0.655` (`Sigmoid R² = 0.919` vs. linear `0.759`, inflection `L_c = 1.232`).
   4. **Regime 4 — Apparent Inverse Scaling (`In-Frame 3-bp vs. 1-bp Frameshift AUROC`, bottom-right):** AUROC *drops* monotonically from `0.995 → 0.937` (`Sigmoid R² = 0.976`)—not because larger models forget reading frames, but because they learn amino-acid constraints and begin penalizing in-frame 3-bp deletions too.
 

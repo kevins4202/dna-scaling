@@ -339,7 +339,7 @@ def build_col2(models):
 
     specs = [
         ("01_regime1_early_saturation.png", "syn_stop", "Synonymous vs. Stop AUROC", "Regime 1: Early-Saturated Syntax", (0.94, 1.002), None),
-        ("02_regime2_universal_collapse.png", "syn_mis12", "Synonymous vs. Missense (pos 1–2) AUROC", "Regime 2: Monotonic Loss Collapse", (0.425, 0.545), "linear"),
+        ("02_regime2_universal_collapse.png", "syn_mis12", "Synonymous vs. Missense (pos 1–2) AUROC", "Regime 2: Smooth Linear Scaling", (0.425, 0.545), "linear"),
         ("03_regime3_sigmoid_kosuri.png", "kosuri", "Kosuri Expression (Spearman ρ)", "Regime 3: Sharp Sigmoid Emergence", (0.18, 0.72), "sigmoid"),
         ("04_regime4_inverse_scaling.png", "fs_3bp", "In-Frame 3-bp vs. 1-bp Frameshift AUROC", "Regime 4: Apparent Inverse Scaling", (0.91, 1.005), "sigmoid"),
     ]

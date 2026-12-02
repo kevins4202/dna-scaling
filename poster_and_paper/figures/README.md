@@ -19,7 +19,7 @@ All 15 figures are bare-bones, 250 DPI PNGs generated reproducibly by [build_pos
 
 | File | What It Shows | 1–2 Sentence Interpretation |
 | :--- | :--- | :--- |
-| [00_four_regimes_grid_2x2.png](col2_four_regimes/00_four_regimes_grid_2x2.png) | Combined 2×2 centerpiece across all **18 benchmarked models** | Biological realism splits into four distinct scaling regimes as Test NLL improves: early saturation, monotonic loss collapse, sharp sigmoid emergence, and apparent inverse scaling. |
+| [00_four_regimes_grid_2x2.png](col2_four_regimes/00_four_regimes_grid_2x2.png) | Combined 2×2 centerpiece across all **18 benchmarked models** | Biological realism splits into four distinct scaling regimes as Test NLL improves: early saturation, smooth linear scaling, sharp sigmoid emergence, and apparent inverse scaling. |
 | [01_regime1_early_saturation.png](col2_four_regimes/01_regime1_early_saturation.png) | Regime 1 standalone: `Synonymous vs. Stop AUROC` | Basic bacterial grammar (avoiding premature stop codons) is already solved by `5.2M / 50M` (`0.968–0.977` flat across all 18 models, `R² = 0.03`). |
 | [02_regime2_universal_collapse.png](col2_four_regimes/02_regime2_universal_collapse.png) | Regime 2 standalone: `Synonymous vs. Missense (pos 1–2) AUROC` | Protein-coding mutation sensitivity climbs tightly and linearly with Test NLL (`0.432 → 0.521`, `R² = 0.972`). |
 | [03_regime3_sigmoid_kosuri.png](col2_four_regimes/03_regime3_sigmoid_kosuri.png) | Regime 3 standalone: `Kosuri Expression (Spearman ρ)` | Gene-expression regulation follows a sharp sigmoid (`R² = 0.919` vs. linear `0.759`) turning on near `Test NLL ≈ 1.23` and reaching `+0.655` at `102.5M @ 2B`. |
