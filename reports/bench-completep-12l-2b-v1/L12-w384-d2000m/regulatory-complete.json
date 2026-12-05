@@ -1,0 +1,8 @@
+{
+  "benchmark": "b1_regulatory",
+  "manifest_sha256": "c19eaa49af91cbcd6b6d13cac7fab74ae66bd4ba7e3910eb88ae2e007db6688a",
+  "queries": 31111,
+  "exact_replay_max_mean_logp_difference": 0.0,
+  "query_scores_sha256": "8437c638358fce3931a9e830eeb4d7dd30c9c7708facaa04cd40e4a01dbace0f",
+  "elapsed_seconds": 928.7965798377991
+}

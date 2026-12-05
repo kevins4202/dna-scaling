@@ -1,0 +1,42 @@
+{
+  "method": "DPO",
+  "reward_mode": "full",
+  "run_tag": "dpo_full_b0p05",
+  "beta": 0.05,
+  "base_lr": 3e-05,
+  "epochs": 3,
+  "n_prompts": 64,
+  "k_rollouts": 8,
+  "n_pairs": 256,
+  "gen_len": 1536,
+  "opt_steps": 96,
+  "checkpoint_dir": "checkpoints/posttrain-completep-12l-w1024-v1/stage2_dpo/dpo_full_b0p05",
+  "checkpoint_step": 96,
+  "history": [
+    {
+      "epoch": 1,
+      "opt_step": 32,
+      "loss": 0.6210633306764066,
+      "pref_acc": 0.81640625,
+      "margin": 0.16336412722989735,
+      "mean_abs_logratio_per_tok": 0.001142148238917192
+    },
+    {
+      "epoch": 2,
+      "opt_step": 64,
+      "loss": 0.2976991906762123,
+      "pref_acc": 1.0,
+      "margin": 1.1766493956092745,
+      "mean_abs_logratio_per_tok": 0.007667336612939835
+    },
+    {
+      "epoch": 3,
+      "opt_step": 96,
+      "loss": 0.19259439321467653,
+      "pref_acc": 1.0,
+      "margin": 1.711354271043092,
+      "mean_abs_logratio_per_tok": 0.011153295480956634
+    }
+  ],
+  "elapsed_seconds": 258.0122127532959
+}

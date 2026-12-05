@@ -1,0 +1,150 @@
+{
+  "method": "GRPO",
+  "reward_mode": "full",
+  "run_tag": "grpo_full_kl0p05",
+  "n_iters": 12,
+  "prompts_per_iter": 8,
+  "group_size": 4,
+  "gen_len": 1024,
+  "beta_kl": 0.05,
+  "clip_eps": 0.2,
+  "base_lr": 1.5e-05,
+  "opt_steps": 48,
+  "checkpoint_dir": "checkpoints/posttrain-completep-12l-w1024-v1/stage3_grpo/grpo_full_kl0p05",
+  "checkpoint_step": 48,
+  "history": [
+    {
+      "iter": 1,
+      "opt_step": 4,
+      "mean_reward": -0.9257828096553151,
+      "mean_gc_err": 0.03460693359375,
+      "mean_jsd3_prompt_bits": 0.053899879433972106,
+      "loss": -0.02118862120551057,
+      "kl_per_tok": 0.06846019702879858,
+      "clip_frac": 0.1953277587890625,
+      "iter_seconds": 1128.8423058986664
+    },
+    {
+      "iter": 2,
+      "opt_step": 8,
+      "mean_reward": -4.845436574373382,
+      "mean_gc_err": 0.18914794921875,
+      "mean_jsd3_prompt_bits": 0.18561775532564273,
+      "loss": 0.084820675670926,
+      "kl_per_tok": 0.36383095593191683,
+      "clip_frac": 0.3740997314453125,
+      "iter_seconds": 1128.8734328746796
+    },
+    {
+      "iter": 3,
+      "opt_step": 12,
+      "mean_reward": -8.953267554946152,
+      "mean_gc_err": 0.12375995148438611,
+      "mean_jsd3_prompt_bits": 0.399882253680193,
+      "loss": 0.1930574240977876,
+      "kl_per_tok": 0.6609000936150551,
+      "clip_frac": 0.4775848388671875,
+      "iter_seconds": 1128.156709432602
+    },
+    {
+      "iter": 4,
+      "opt_step": 16,
+      "mean_reward": -13.327176754295097,
+      "mean_gc_err": 0.2778305871299722,
+      "mean_jsd3_prompt_bits": 0.3999993582775839,
+      "loss": 0.06650010860175826,
+      "kl_per_tok": 0.13957188557833433,
+      "clip_frac": 0.5,
+      "iter_seconds": 1127.471355676651
+    },
+    {
+      "iter": 5,
+      "opt_step": 20,
+      "mean_reward": -6.242498233788792,
+      "mean_gc_err": 0.16985672852340747,
+      "mean_jsd3_prompt_bits": 0.31132179249979697,
+      "loss": 0.0078055701742414385,
+      "kl_per_tok": 0.09089931193739176,
+      "clip_frac": 0.0681915283203125,
+      "iter_seconds": 1126.2432417869568
+    },
+    {
+      "iter": 6,
+      "opt_step": 24,
+      "mean_reward": -8.197012118608933,
+      "mean_gc_err": 0.129974365234375,
+      "mean_jsd3_prompt_bits": 0.3798717839718155,
+      "loss": 0.005005826344131492,
+      "kl_per_tok": 0.08047525165602565,
+      "clip_frac": 0.02252197265625,
+      "iter_seconds": 1127.2091484069824
+    },
+    {
+      "iter": 7,
+      "opt_step": 28,
+      "mean_reward": -6.248579002371329,
+      "mean_gc_err": 0.11420221198095035,
+      "mean_jsd3_prompt_bits": 0.3508609295300176,
+      "loss": 0.009499736028374173,
+      "kl_per_tok": 0.09893603064119816,
+      "clip_frac": 0.2288055419921875,
+      "iter_seconds": 1127.1794567108154
+    },
+    {
+      "iter": 8,
+      "opt_step": 32,
+      "mean_reward": -5.305832969819177,
+      "mean_gc_err": 0.11572695313811526,
+      "mean_jsd3_prompt_bits": 0.318945231883009,
+      "loss": 0.008374656114028767,
+      "kl_per_tok": 0.07247116835787892,
+      "clip_frac": 0.1406402587890625,
+      "iter_seconds": 1126.158520936966
+    },
+    {
+      "iter": 9,
+      "opt_step": 36,
+      "mean_reward": -6.1070302867555615,
+      "mean_gc_err": 0.13644115983294003,
+      "mean_jsd3_prompt_bits": 0.31893449810952035,
+      "loss": 0.0032902926759561524,
+      "kl_per_tok": 0.07834281143732369,
+      "clip_frac": 3.0517578125e-05,
+      "iter_seconds": 1129.401658296585
+    },
+    {
+      "iter": 10,
+      "opt_step": 40,
+      "mean_reward": -4.357644666276209,
+      "mean_gc_err": 0.11181663646970988,
+      "mean_jsd3_prompt_bits": 0.28856461505589737,
+      "loss": 0.0034715491565293632,
+      "kl_per_tok": 0.0794016842264682,
+      "clip_frac": 0.02935791015625,
+      "iter_seconds": 1128.3815467357635
+    },
+    {
+      "iter": 11,
+      "opt_step": 44,
+      "mean_reward": -3.441306175540918,
+      "mean_gc_err": 0.11229291594297358,
+      "mean_jsd3_prompt_bits": 0.2310563978619591,
+      "loss": 0.0031617619715689216,
+      "kl_per_tok": 0.068954550428316,
+      "clip_frac": 0.0004119873046875,
+      "iter_seconds": 1125.7916643619537
+    },
+    {
+      "iter": 12,
+      "opt_step": 48,
+      "mean_reward": -2.918263341645032,
+      "mean_gc_err": 0.1078462473184429,
+      "mean_jsd3_prompt_bits": 0.18349180559606026,
+      "loss": 0.0027509781866683625,
+      "kl_per_tok": 0.057217706460505724,
+      "clip_frac": 0.0384521484375,
+      "iter_seconds": 1128.7825276851654
+    }
+  ],
+  "elapsed_seconds": 13534.38029909134
+}

@@ -1,0 +1,15 @@
+{
+  "model_id": "L24-w160-d2000m",
+  "layers": 24,
+  "width": 160,
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "923a137628fa46be6e2d196acfa59e2c524b489d6f3775f2263ea8ee25b7e551",
+  "parameter_digest": "06f1213e34da1a6ba5c57b0af5c11d49b2b75664613efe8db8344cebff221c78",
+  "model_state_hashes": {
+    "checkpoints/gtdb-completep-24l-2b-v1/L24-w160/L24-w160-d2000m/global_step61035/mp_rank_00_model_states.pt": "7197cc89621ab5f9ad917c13c0db031d071482b0aab908af3744b5c40d03bfaa"
+  }
+}

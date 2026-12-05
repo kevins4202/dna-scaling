@@ -1,0 +1,51 @@
+{
+  "study": "gtdb-completep-24l-2b-v1",
+  "host": "vivace",
+  "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "utc": "2026-12-04T20:58:07.153661+00:00",
+  "pid": 3078315,
+  "status": "ALL_HOST_CELLS_VERIFIED",
+  "cells": {
+    "L24-w704-d2000m": "VERIFIED_COMPLETE",
+    "L24-w544-d2000m": "VERIFIED_COMPLETE",
+    "L24-w352-d2000m": "VERIFIED_COMPLETE",
+    "L24-w256-d2000m": "VERIFIED_COMPLETE",
+    "L24-w160-d2000m": "VERIFIED_COMPLETE"
+  },
+  "assignments": {
+    "L24-w704-d2000m": {
+      "pid": 3078323,
+      "gpu": 0,
+      "started_utc": "2026-12-03T01:45:30.706101+00:00"
+    },
+    "L24-w544-d2000m": {
+      "pid": 3078369,
+      "gpu": 1,
+      "started_utc": "2026-12-03T01:45:32.832352+00:00"
+    },
+    "L24-w352-d2000m": {
+      "pid": 3078407,
+      "gpu": 2,
+      "started_utc": "2026-12-03T01:45:34.932790+00:00"
+    },
+    "L24-w256-d2000m": {
+      "pid": 3078462,
+      "gpu": 3,
+      "started_utc": "2026-12-03T01:45:37.025283+00:00"
+    },
+    "L24-w160-d2000m": {
+      "pid": 3078525,
+      "gpu": 4,
+      "started_utc": "2026-12-03T01:45:39.119359+00:00"
+    }
+  }
+}

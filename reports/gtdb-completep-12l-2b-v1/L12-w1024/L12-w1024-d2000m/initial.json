@@ -1,0 +1,7 @@
+{
+  "seed": 6200,
+  "parameter_count": 102521408,
+  "parameter_buffer_sha256": "de37c6828bdabab0f994f2acbf3e44df7fcef26f9901bb57ef5e47f8fb89c58c",
+  "fp32_masters_sha256": "7d4261ee3c06794831a47b2e9c83735b6f2d832c1378012e8cf08acdb0db7178",
+  "protocol_sha256": "13b29a9b5825015f95e894f317aab184e56f7b1a6c8ce2417886e57ff95a1684"
+}

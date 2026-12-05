@@ -1,0 +1,17 @@
+{
+  "optimizer_updates": 0,
+  "layers": 12,
+  "width": 224,
+  "base_layers": 12,
+  "base_width": 224,
+  "depth_alpha": 1.0,
+  "parameter_count": 5223358,
+  "parameter_buffer_sha256": "ad4133b5487fa9a073399281da0ff4e40a36627b4d6dc3bbb9a54e27855be805",
+  "fp32_masters_sha256": "6c840809c533ee8e0137c5723c6249719a4651db2db003e2ac3082c296241226",
+  "checkpoint_dir": "checkpoints/gtdb-completep-12l-2b-v1/L12-w224/canonical-zero",
+  "files_sha256": {
+    "checkpoints/gtdb-completep-12l-2b-v1/L12-w224/canonical-zero/global_step0/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt": "093fbc601499b1bd1377141fa02d0ea28194fc569962d5915d412f217d26c69a",
+    "checkpoints/gtdb-completep-12l-2b-v1/L12-w224/canonical-zero/global_step0/mp_rank_00_model_states.pt": "75b935d40f57fd398a1f8faa77ea4af5b200c386df8b378746d85585a15690b4"
+  },
+  "protocol_sha256": "13b29a9b5825015f95e894f317aab184e56f7b1a6c8ce2417886e57ff95a1684"
+}

@@ -1,0 +1,31 @@
+{
+  "run_tag": "grpo_full_kl0p05",
+  "checkpoint_dir": "/home/ksong37/cis6200/checkpoints/posttrain-completep-12l-w1024-v1/stage3_grpo/grpo_full_kl0p05",
+  "checkpoint_step": 48,
+  "gtdb_test_nll": 1.4384402983627618,
+  "syn_stop_auroc": 0.4478778839111328,
+  "syn_mis12_auroc": 0.4576148986816406,
+  "fs_3bp_auroc": 0.44256591796875,
+  "pos2_nll": 1.4269847839304268,
+  "kosuri_rho": 0.0154032733036334,
+  "w1_gc_err": 0.12180259484733533,
+  "w6_gc_err": 0.11668662000838927,
+  "real2048_kmer3_jsd_mbits": 61.89059419629676,
+  "gen2048_kmer3_jsd_mbits": 62.21691013487638,
+  "gen2048_individual_means": {
+    "valid_acgt": 0.99896240234375,
+    "gc": 0.48536409670469505,
+    "gc_abs_err": 0.1155203277923084,
+    "longest_orf_frac": 0.5862511838988786,
+    "frame_stop_asym": 0.026614467440082543,
+    "homo6_rate": 0.012648195214247943,
+    "max_homo_len": 5.984375,
+    "mean_homo_ge4": 4.4809429643069345,
+    "repeat_k8_density": 0.01427528237964173,
+    "repeat_k8_mean_spacing": 193.1208891369048,
+    "kmer4_entropy": 7.301377765159401,
+    "zlib_ratio": 0.386962890625
+  },
+  "gen2048_structure_gap": 0.7833246828574127,
+  "elapsed_seconds": 14404.668543338776
+}

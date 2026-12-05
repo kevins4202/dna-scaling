@@ -1,0 +1,49 @@
+{
+  "study": "bench-completep-24l-2b-v1",
+  "host": "vivace",
+  "gpus": [
+    3,
+    0,
+    1,
+    2,
+    4,
+    7
+  ],
+  "utc": "2026-12-05T05:14:04.272810+00:00",
+  "pid": 710008,
+  "status": "ALL_MODELS_COMPLETE",
+  "models": {
+    "L24-w704-d2000m": "VERIFIED_COMPLETE",
+    "L24-w544-d2000m": "VERIFIED_COMPLETE",
+    "L24-w352-d2000m": "VERIFIED_COMPLETE",
+    "L24-w256-d2000m": "VERIFIED_COMPLETE",
+    "L24-w160-d2000m": "VERIFIED_COMPLETE"
+  },
+  "assignments": {
+    "L24-w544-d2000m": {
+      "pid": 710017,
+      "gpu": 3,
+      "started_utc": "2026-12-04T15:22:39.393487+00:00"
+    },
+    "L24-w352-d2000m": {
+      "pid": 1032857,
+      "gpu": 3,
+      "started_utc": "2026-12-04T20:04:19.934703+00:00"
+    },
+    "L24-w704-d2000m": {
+      "pid": 1328948,
+      "gpu": 3,
+      "started_utc": "2026-12-04T23:03:03.896333+00:00"
+    },
+    "L24-w256-d2000m": {
+      "pid": 1397326,
+      "gpu": 7,
+      "started_utc": "2026-12-04T23:45:23.777973+00:00"
+    },
+    "L24-w160-d2000m": {
+      "pid": 1457586,
+      "gpu": 1,
+      "started_utc": "2026-12-05T00:24:28.430275+00:00"
+    }
+  }
+}

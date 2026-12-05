@@ -1,0 +1,112 @@
+{
+  "L24-w160-d2000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.15230252585049406
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.5881781077477183
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.46830872074931296
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.2587048609340598
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.09557189690138995
+    }
+  },
+  "L24-w256-d2000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.2552499154031144
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.6263118229294865
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.5300073471825477
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.28046843372307706
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": 0.05270591088725714
+    }
+  },
+  "L24-w352-d2000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.19612221911981145
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.6656115819669066
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4591441395718052
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24938143676832256
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.174831468781905
+    }
+  },
+  "L24-w544-d2000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.23807981628204825
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.6361715360561476
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.45683745150035165
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.27395536109076557
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.31740758097360555
+    }
+  },
+  "L24-w704-d2000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.25264531971465143
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.6092755834291471
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.5246424115930894
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.2596402460133305
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": 0.04254404869455325
+    }
+  }
+}

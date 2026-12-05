@@ -1,0 +1,59 @@
+{
+  "study": "posttrain-completep-12l-w1024-v1",
+  "gpus": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+  ],
+  "utc": "2026-12-05T12:57:30.155411+00:00",
+  "pid": 1829850,
+  "status": "ALL_COMPLETE",
+  "jobs": {
+    "stage1_bon_seq": "COMPLETE",
+    "stage2_dpo_full": "COMPLETE",
+    "stage3_grpo_full": "COMPLETE",
+    "stage2_dpo_gc_only": "COMPLETE",
+    "stage1_topp095": "COMPLETE",
+    "stage1_temp09": "COMPLETE",
+    "stage1_bon_chunk_full": "COMPLETE",
+    "stage4_eval_dpo_full": "COMPLETE",
+    "stage4_eval_dpo_gc_only": "COMPLETE",
+    "stage4_eval_grpo_full": "COMPLETE"
+  },
+  "assignments": {
+    "stage2_dpo_full": {
+      "pid": 1829858,
+      "gpu": 0,
+      "started_utc": "2026-12-05T05:13:23.055419+00:00"
+    },
+    "stage3_grpo_full": {
+      "pid": 1829904,
+      "gpu": 1,
+      "started_utc": "2026-12-05T05:13:26.140755+00:00"
+    },
+    "stage2_dpo_gc_only": {
+      "pid": 1833443,
+      "gpu": 0,
+      "started_utc": "2026-12-05T05:18:09.553652+00:00"
+    },
+    "stage4_eval_dpo_full": {
+      "pid": 1833490,
+      "gpu": 2,
+      "started_utc": "2026-12-05T05:18:12.685555+00:00"
+    },
+    "stage4_eval_dpo_gc_only": {
+      "pid": 1836925,
+      "gpu": 0,
+      "started_utc": "2026-12-05T05:22:56.050203+00:00"
+    },
+    "stage4_eval_grpo_full": {
+      "pid": 1988097,
+      "gpu": 4,
+      "started_utc": "2026-12-05T09:00:12.148146+00:00"
+    }
+  }
+}

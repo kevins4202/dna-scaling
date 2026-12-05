@@ -1,0 +1,48 @@
+{
+  "groups": [
+    {
+      "group": 0,
+      "name": "emb",
+      "lr_multiplier": 1.0,
+      "weight_decay": 0.1,
+      "eps": 2.1875e-09,
+      "parameter_elements": 524288
+    },
+    {
+      "group": 1,
+      "name": "final_norm",
+      "lr_multiplier": 1.0,
+      "weight_decay": 0.0,
+      "eps": 2.1875e-09,
+      "parameter_elements": 1024
+    },
+    {
+      "group": 2,
+      "name": "hidden_matrix",
+      "lr_multiplier": 0.21875,
+      "weight_decay": 0.45714285714285713,
+      "eps": 2.1875e-09,
+      "parameter_elements": 100663296
+    },
+    {
+      "group": 3,
+      "name": "hyena_filter",
+      "lr_multiplier": 0.21875,
+      "weight_decay": 0.0,
+      "eps": 2.1875e-09,
+      "parameter_elements": 1259072
+    },
+    {
+      "group": 4,
+      "name": "hidden_norm_bias",
+      "lr_multiplier": 1.0,
+      "weight_decay": 0.0,
+      "eps": 2.1875e-09,
+      "parameter_elements": 73728
+    }
+  ],
+  "base_weight_decay": 0.1,
+  "base_eps": 1e-08,
+  "optimizer": "DeepSpeed FusedAdam adam_w_mode=True; CompleteP (alpha=1) + Bucket-1 Hyena filters",
+  "protocol_sha256": "13b29a9b5825015f95e894f317aab184e56f7b1a6c8ce2417886e57ff95a1684"
+}

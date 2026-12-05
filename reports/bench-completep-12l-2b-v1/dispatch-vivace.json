@@ -1,0 +1,58 @@
+{
+  "study": "bench-completep-12l-2b-v1",
+  "host": "vivace",
+  "gpus": [
+    5,
+    6,
+    7
+  ],
+  "utc": "2026-12-03T07:47:01.094519+00:00",
+  "pid": 3101023,
+  "status": "ALL_MODELS_COMPLETE",
+  "models": {
+    "L12-w1024-d2000m": "VERIFIED_COMPLETE",
+    "L12-w512-d2000m": "VERIFIED_COMPLETE",
+    "L12-w224-d2000m": "VERIFIED_COMPLETE",
+    "L12-w768-d2000m": "VERIFIED_COMPLETE",
+    "L12-w448-d2000m": "VERIFIED_COMPLETE",
+    "L12-w384-d2000m": "VERIFIED_COMPLETE",
+    "L12-w320-d2000m": "VERIFIED_COMPLETE"
+  },
+  "assignments": {
+    "L12-w1024-d2000m": {
+      "pid": 3101030,
+      "gpu": 5,
+      "started_utc": "2026-12-03T02:13:55.027933+00:00"
+    },
+    "L12-w512-d2000m": {
+      "pid": 3101075,
+      "gpu": 6,
+      "started_utc": "2026-12-03T02:13:57.124491+00:00"
+    },
+    "L12-w224-d2000m": {
+      "pid": 3101124,
+      "gpu": 7,
+      "started_utc": "2026-12-03T02:13:59.225791+00:00"
+    },
+    "L12-w768-d2000m": {
+      "pid": 3142292,
+      "gpu": 7,
+      "started_utc": "2026-12-03T03:12:20.064909+00:00"
+    },
+    "L12-w448-d2000m": {
+      "pid": 3188969,
+      "gpu": 6,
+      "started_utc": "2026-12-03T04:20:26.624446+00:00"
+    },
+    "L12-w384-d2000m": {
+      "pid": 3265437,
+      "gpu": 6,
+      "started_utc": "2026-12-03T06:11:20.962729+00:00"
+    },
+    "L12-w320-d2000m": {
+      "pid": 3277790,
+      "gpu": 7,
+      "started_utc": "2026-12-03T06:28:54.108519+00:00"
+    }
+  }
+}

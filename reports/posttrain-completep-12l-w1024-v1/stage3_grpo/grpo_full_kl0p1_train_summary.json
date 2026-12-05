@@ -1,0 +1,150 @@
+{
+  "method": "GRPO",
+  "reward_mode": "full",
+  "run_tag": "grpo_full_kl0p1",
+  "n_iters": 12,
+  "prompts_per_iter": 8,
+  "group_size": 4,
+  "gen_len": 1024,
+  "beta_kl": 0.1,
+  "clip_eps": 0.2,
+  "base_lr": 2e-05,
+  "opt_steps": 48,
+  "checkpoint_dir": "checkpoints/posttrain-completep-12l-w1024-v1/stage3_grpo/grpo_full_kl0p1",
+  "checkpoint_step": 48,
+  "history": [
+    {
+      "iter": 1,
+      "opt_step": 4,
+      "mean_reward": -0.9257828096553151,
+      "mean_gc_err": 0.03460693359375,
+      "mean_jsd3_prompt_bits": 0.053899879433972106,
+      "loss": -0.0003570858179955394,
+      "kl_per_tok": 6.875860890431795e-06,
+      "clip_frac": 0.0,
+      "iter_seconds": 1133.137610912323
+    },
+    {
+      "iter": 2,
+      "opt_step": 8,
+      "mean_reward": -0.8765961563122774,
+      "mean_gc_err": 0.028411865234375,
+      "mean_jsd3_prompt_bits": 0.05440989844759532,
+      "loss": -0.0003219685797830607,
+      "kl_per_tok": 1.5410889318445697e-05,
+      "clip_frac": 0.0,
+      "iter_seconds": 1131.9562766551971
+    },
+    {
+      "iter": 3,
+      "opt_step": 12,
+      "mean_reward": -0.9358770678426342,
+      "mean_gc_err": 0.03466796875,
+      "mean_jsd3_prompt_bits": 0.05745489428426341,
+      "loss": -0.0004905505184069625,
+      "kl_per_tok": 3.607732924137963e-05,
+      "clip_frac": 1.52587890625e-05,
+      "iter_seconds": 1132.01686501503
+    },
+    {
+      "iter": 4,
+      "opt_step": 16,
+      "mean_reward": -0.9012520489630029,
+      "mean_gc_err": 0.032867431640625,
+      "mean_jsd3_prompt_bits": 0.0537728471263436,
+      "loss": -0.00015488268581975717,
+      "kl_per_tok": 4.861241177422926e-05,
+      "clip_frac": 0.0,
+      "iter_seconds": 1132.2742395401
+    },
+    {
+      "iter": 5,
+      "opt_step": 20,
+      "mean_reward": -0.9468303635107382,
+      "mean_gc_err": 0.03564453125,
+      "mean_jsd3_prompt_bits": 0.05855022385107383,
+      "loss": -0.00029202412770246156,
+      "kl_per_tok": 6.45979725959478e-05,
+      "clip_frac": 0.0,
+      "iter_seconds": 1132.426152229309
+    },
+    {
+      "iter": 6,
+      "opt_step": 24,
+      "mean_reward": -0.9512562290470287,
+      "mean_gc_err": 0.0341796875,
+      "mean_jsd3_prompt_bits": 0.059114880717202875,
+      "loss": -0.0003477847822068725,
+      "kl_per_tok": 8.723362680029823e-05,
+      "clip_frac": 0.0,
+      "iter_seconds": 1132.459311723709
+    },
+    {
+      "iter": 7,
+      "opt_step": 28,
+      "mean_reward": -1.0431060997269173,
+      "mean_gc_err": 0.04107666015625,
+      "mean_jsd3_prompt_bits": 0.06108418283779074,
+      "loss": -0.00033470070684415987,
+      "kl_per_tok": 0.00011314228959236061,
+      "clip_frac": 4.57763671875e-05,
+      "iter_seconds": 1132.3938210010529
+    },
+    {
+      "iter": 8,
+      "opt_step": 32,
+      "mean_reward": -0.9429950683585338,
+      "mean_gc_err": 0.039794921875,
+      "mean_jsd3_prompt_bits": 0.05413837402335338,
+      "loss": -0.0002147892228094861,
+      "kl_per_tok": 0.00011671620904962765,
+      "clip_frac": 0.0,
+      "iter_seconds": 1132.6485211849213
+    },
+    {
+      "iter": 9,
+      "opt_step": 36,
+      "mean_reward": -0.9472237906845055,
+      "mean_gc_err": 0.03387451171875,
+      "mean_jsd3_prompt_bits": 0.05684335679122282,
+      "loss": -0.00023695841446169652,
+      "kl_per_tok": 0.00011993316365987994,
+      "clip_frac": 1.52587890625e-05,
+      "iter_seconds": 1132.678426027298
+    },
+    {
+      "iter": 10,
+      "opt_step": 40,
+      "mean_reward": -0.8816379078551253,
+      "mean_gc_err": 0.03350830078125,
+      "mean_jsd3_prompt_bits": 0.05422232168743085,
+      "loss": -0.00021398211447376525,
+      "kl_per_tok": 0.00011241675565543119,
+      "clip_frac": 0.0,
+      "iter_seconds": 1132.7007117271423
+    },
+    {
+      "iter": 11,
+      "opt_step": 44,
+      "mean_reward": -1.0922911982106749,
+      "mean_gc_err": 0.04095458984375,
+      "mean_jsd3_prompt_bits": 0.06760314325856748,
+      "loss": -0.00017455676425015554,
+      "kl_per_tok": 0.00013551241227105493,
+      "clip_frac": 0.0,
+      "iter_seconds": 1132.0578200817108
+    },
+    {
+      "iter": 12,
+      "opt_step": 48,
+      "mean_reward": -0.8499102697246546,
+      "mean_gc_err": 0.026763916015625,
+      "mean_jsd3_prompt_bits": 0.05680384363010778,
+      "loss": -0.00019607755120887305,
+      "kl_per_tok": 0.00013744982697971864,
+      "clip_frac": 0.0,
+      "iter_seconds": 1131.8720078468323
+    }
+  ],
+  "elapsed_seconds": 13590.481358766556
+}

@@ -1,0 +1,15 @@
+{
+  "model_id": "L24-w256-d2000m",
+  "layers": 24,
+  "width": 256,
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "923a137628fa46be6e2d196acfa59e2c524b489d6f3775f2263ea8ee25b7e551",
+  "parameter_digest": "bd91b5c085ce8bf1c6d507cee8723057eb5184b5d13e2fb84d758af39583ddb6",
+  "model_state_hashes": {
+    "checkpoints/gtdb-completep-24l-2b-v1/L24-w256/L24-w256-d2000m/global_step61035/mp_rank_00_model_states.pt": "a8cae60be9063e5ee23906842d0f7d9cbba6c944e35f20e7048586c4a90202f1"
+  }
+}

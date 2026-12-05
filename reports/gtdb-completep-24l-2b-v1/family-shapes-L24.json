@@ -1,0 +1,2812 @@
+{
+  "schema": "completep-hyena-bucket1-v1",
+  "base_width": 224,
+  "delta_width": 448,
+  "base_layers": 12,
+  "layers": 24,
+  "depth_alpha": 1.0,
+  "depth_multiplier": 2.0,
+  "mup_commit": "19814971934ef91dd546f88e913fc963e096d11c",
+  "base_gaussian_stds": {
+    "VocabParallelEmbedding": 0.042257712736425826,
+    "ColumnParallelLinear": 0.042257712736425826,
+    "RowParallelLinear": 0.01113588507968435
+  },
+  "initialization": "CompleteP (alpha=1) anchored to 12L w224: VocabParallelEmbedding uses constant 12L small_init std; ColumnParallelLinear and RowParallelLinear use 12L base stds scaled by 1/sqrt(m_d) via mup.init.normal_ (no 1/L double-shrinking); explicit 1/m_L residual branch hooks; explicit zero D; Hyena filters moved to Bucket 1b (lr=base_lr/m_d, wd=0, eps=hidden_eps).",
+  "base_shapes": {
+    "sequential.0.word_embeddings.weight": [
+      512,
+      224
+    ],
+    "sequential.2.input_layernorm.scale": [
+      224
+    ],
+    "sequential.2.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.2.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.2.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.2.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.2.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.2.mixer.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.2.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.2.mixer.dense.bias": [
+      224
+    ],
+    "sequential.2.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.2.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.2.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.2.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.2.mlp.dense.bias": [
+      224
+    ],
+    "sequential.3.input_layernorm.scale": [
+      224
+    ],
+    "sequential.3.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.3.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.3.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.3.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.3.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.3.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.3.mixer.mixer.filter.h": [
+      14,
+      4096
+    ],
+    "sequential.3.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.3.mixer.dense.bias": [
+      224
+    ],
+    "sequential.3.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.3.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.3.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.3.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.3.mlp.dense.bias": [
+      224
+    ],
+    "sequential.4.input_layernorm.scale": [
+      224
+    ],
+    "sequential.4.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.4.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.4.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.4.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.4.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.4.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.4.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.4.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.4.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.4.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.4.mixer.dense.bias": [
+      224
+    ],
+    "sequential.4.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.4.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.4.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.4.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.4.mlp.dense.bias": [
+      224
+    ],
+    "sequential.5.input_layernorm.scale": [
+      224
+    ],
+    "sequential.5.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.5.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.5.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.5.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.5.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.5.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.5.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.5.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.5.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.5.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.5.mixer.dense.bias": [
+      224
+    ],
+    "sequential.5.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.5.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.5.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.5.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.5.mlp.dense.bias": [
+      224
+    ],
+    "sequential.6.input_layernorm.scale": [
+      224
+    ],
+    "sequential.6.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.6.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.6.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.6.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.6.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.6.mixer.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.6.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.6.mixer.dense.bias": [
+      224
+    ],
+    "sequential.6.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.6.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.6.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.6.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.6.mlp.dense.bias": [
+      224
+    ],
+    "sequential.7.input_layernorm.scale": [
+      224
+    ],
+    "sequential.7.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.7.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.7.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.7.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.7.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.7.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.7.mixer.mixer.filter.h": [
+      14,
+      4096
+    ],
+    "sequential.7.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.7.mixer.dense.bias": [
+      224
+    ],
+    "sequential.7.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.7.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.7.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.7.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.7.mlp.dense.bias": [
+      224
+    ],
+    "sequential.8.input_layernorm.scale": [
+      224
+    ],
+    "sequential.8.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.8.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.8.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.8.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.8.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.8.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.8.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.8.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.8.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.8.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.8.mixer.dense.bias": [
+      224
+    ],
+    "sequential.8.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.8.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.8.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.8.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.8.mlp.dense.bias": [
+      224
+    ],
+    "sequential.9.input_layernorm.scale": [
+      224
+    ],
+    "sequential.9.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.9.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.9.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.9.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.9.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.9.mixer.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.9.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.9.mixer.dense.bias": [
+      224
+    ],
+    "sequential.9.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.9.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.9.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.9.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.9.mlp.dense.bias": [
+      224
+    ],
+    "sequential.10.input_layernorm.scale": [
+      224
+    ],
+    "sequential.10.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.10.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.10.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.10.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.10.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.10.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.10.mixer.mixer.filter.h": [
+      14,
+      4096
+    ],
+    "sequential.10.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.10.mixer.dense.bias": [
+      224
+    ],
+    "sequential.10.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.10.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.10.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.10.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.10.mlp.dense.bias": [
+      224
+    ],
+    "sequential.11.input_layernorm.scale": [
+      224
+    ],
+    "sequential.11.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.11.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.11.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.11.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.11.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.11.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.11.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.11.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.11.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.11.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.11.mixer.dense.bias": [
+      224
+    ],
+    "sequential.11.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.11.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.11.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.11.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.11.mlp.dense.bias": [
+      224
+    ],
+    "sequential.12.input_layernorm.scale": [
+      224
+    ],
+    "sequential.12.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.12.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.12.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.12.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.12.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.12.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.12.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.12.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.12.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.12.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.12.mixer.dense.bias": [
+      224
+    ],
+    "sequential.12.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.12.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.12.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.12.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.12.mlp.dense.bias": [
+      224
+    ],
+    "sequential.13.input_layernorm.scale": [
+      224
+    ],
+    "sequential.13.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.13.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.13.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.13.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.13.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.13.mixer.dense.bias": [
+      224
+    ],
+    "sequential.13.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.13.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.13.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.13.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.13.mlp.dense.bias": [
+      224
+    ],
+    "sequential.14.input_layernorm.scale": [
+      224
+    ],
+    "sequential.14.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.14.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.14.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.14.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.14.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.14.mixer.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.14.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.14.mixer.dense.bias": [
+      224
+    ],
+    "sequential.14.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.14.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.14.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.14.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.14.mlp.dense.bias": [
+      224
+    ],
+    "sequential.15.input_layernorm.scale": [
+      224
+    ],
+    "sequential.15.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.15.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.15.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.15.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.15.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.15.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.15.mixer.mixer.filter.h": [
+      14,
+      4096
+    ],
+    "sequential.15.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.15.mixer.dense.bias": [
+      224
+    ],
+    "sequential.15.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.15.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.15.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.15.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.15.mlp.dense.bias": [
+      224
+    ],
+    "sequential.16.input_layernorm.scale": [
+      224
+    ],
+    "sequential.16.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.16.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.16.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.16.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.16.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.16.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.16.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.16.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.16.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.16.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.16.mixer.dense.bias": [
+      224
+    ],
+    "sequential.16.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.16.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.16.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.16.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.16.mlp.dense.bias": [
+      224
+    ],
+    "sequential.17.input_layernorm.scale": [
+      224
+    ],
+    "sequential.17.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.17.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.17.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.17.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.17.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.17.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.17.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.17.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.17.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.17.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.17.mixer.dense.bias": [
+      224
+    ],
+    "sequential.17.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.17.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.17.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.17.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.17.mlp.dense.bias": [
+      224
+    ],
+    "sequential.18.input_layernorm.scale": [
+      224
+    ],
+    "sequential.18.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.18.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.18.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.18.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.18.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.18.mixer.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.18.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.18.mixer.dense.bias": [
+      224
+    ],
+    "sequential.18.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.18.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.18.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.18.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.18.mlp.dense.bias": [
+      224
+    ],
+    "sequential.19.input_layernorm.scale": [
+      224
+    ],
+    "sequential.19.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.19.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.19.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.19.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.19.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.19.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.19.mixer.mixer.filter.h": [
+      14,
+      4096
+    ],
+    "sequential.19.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.19.mixer.dense.bias": [
+      224
+    ],
+    "sequential.19.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.19.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.19.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.19.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.19.mlp.dense.bias": [
+      224
+    ],
+    "sequential.20.input_layernorm.scale": [
+      224
+    ],
+    "sequential.20.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.20.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.20.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.20.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.20.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.20.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.20.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.20.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.20.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.20.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.20.mixer.dense.bias": [
+      224
+    ],
+    "sequential.20.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.20.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.20.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.20.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.20.mlp.dense.bias": [
+      224
+    ],
+    "sequential.21.input_layernorm.scale": [
+      224
+    ],
+    "sequential.21.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.21.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.21.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.21.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.21.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.21.mixer.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.21.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.21.mixer.dense.bias": [
+      224
+    ],
+    "sequential.21.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.21.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.21.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.21.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.21.mlp.dense.bias": [
+      224
+    ],
+    "sequential.22.input_layernorm.scale": [
+      224
+    ],
+    "sequential.22.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.22.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.22.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.22.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.22.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.22.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.22.mixer.mixer.filter.h": [
+      14,
+      4096
+    ],
+    "sequential.22.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.22.mixer.dense.bias": [
+      224
+    ],
+    "sequential.22.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.22.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.22.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.22.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.22.mlp.dense.bias": [
+      224
+    ],
+    "sequential.23.input_layernorm.scale": [
+      224
+    ],
+    "sequential.23.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.23.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.23.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.23.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.23.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.23.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.23.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.23.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.23.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.23.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.23.mixer.dense.bias": [
+      224
+    ],
+    "sequential.23.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.23.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.23.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.23.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.23.mlp.dense.bias": [
+      224
+    ],
+    "sequential.24.input_layernorm.scale": [
+      224
+    ],
+    "sequential.24.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.24.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.24.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.24.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.24.mixer.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.24.mixer.mixer.conv_bias": [
+      224
+    ],
+    "sequential.24.mixer.mixer.filter.gamma": [
+      224,
+      16
+    ],
+    "sequential.24.mixer.mixer.filter.R": [
+      224,
+      16
+    ],
+    "sequential.24.mixer.mixer.filter.p": [
+      224,
+      16
+    ],
+    "sequential.24.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.24.mixer.dense.bias": [
+      224
+    ],
+    "sequential.24.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.24.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.24.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.24.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.24.mlp.dense.bias": [
+      224
+    ],
+    "sequential.25.input_layernorm.scale": [
+      224
+    ],
+    "sequential.25.post_attention_layernorm.scale": [
+      224
+    ],
+    "sequential.25.pre_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.25.outer_mlp_layernorm.scale": [
+      224
+    ],
+    "sequential.25.mixer.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.25.mixer.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.25.mixer.dense.bias": [
+      224
+    ],
+    "sequential.25.mlp.dense_projection.weight": [
+      672,
+      224
+    ],
+    "sequential.25.mlp.hyena_proj_conv.short_conv_weight": [
+      672,
+      1,
+      3
+    ],
+    "sequential.25.mlp.mixer.short_conv.short_conv_weight": [
+      14,
+      1,
+      7
+    ],
+    "sequential.25.mlp.dense.weight": [
+      224,
+      224
+    ],
+    "sequential.25.mlp.dense.bias": [
+      224
+    ],
+    "sequential.27.norm.scale": [
+      224
+    ]
+  },
+  "base_parameter_count": 10331804,
+  "delta_shapes": {
+    "sequential.0.word_embeddings.weight": [
+      512,
+      448
+    ],
+    "sequential.2.input_layernorm.scale": [
+      448
+    ],
+    "sequential.2.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.2.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.2.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.2.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.2.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.2.mixer.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.2.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.2.mixer.dense.bias": [
+      448
+    ],
+    "sequential.2.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.2.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.2.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.2.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.2.mlp.dense.bias": [
+      448
+    ],
+    "sequential.3.input_layernorm.scale": [
+      448
+    ],
+    "sequential.3.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.3.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.3.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.3.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.3.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.3.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.3.mixer.mixer.filter.h": [
+      28,
+      4096
+    ],
+    "sequential.3.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.3.mixer.dense.bias": [
+      448
+    ],
+    "sequential.3.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.3.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.3.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.3.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.3.mlp.dense.bias": [
+      448
+    ],
+    "sequential.4.input_layernorm.scale": [
+      448
+    ],
+    "sequential.4.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.4.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.4.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.4.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.4.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.4.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.4.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.4.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.4.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.4.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.4.mixer.dense.bias": [
+      448
+    ],
+    "sequential.4.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.4.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.4.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.4.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.4.mlp.dense.bias": [
+      448
+    ],
+    "sequential.5.input_layernorm.scale": [
+      448
+    ],
+    "sequential.5.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.5.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.5.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.5.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.5.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.5.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.5.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.5.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.5.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.5.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.5.mixer.dense.bias": [
+      448
+    ],
+    "sequential.5.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.5.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.5.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.5.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.5.mlp.dense.bias": [
+      448
+    ],
+    "sequential.6.input_layernorm.scale": [
+      448
+    ],
+    "sequential.6.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.6.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.6.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.6.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.6.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.6.mixer.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.6.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.6.mixer.dense.bias": [
+      448
+    ],
+    "sequential.6.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.6.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.6.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.6.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.6.mlp.dense.bias": [
+      448
+    ],
+    "sequential.7.input_layernorm.scale": [
+      448
+    ],
+    "sequential.7.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.7.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.7.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.7.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.7.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.7.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.7.mixer.mixer.filter.h": [
+      28,
+      4096
+    ],
+    "sequential.7.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.7.mixer.dense.bias": [
+      448
+    ],
+    "sequential.7.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.7.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.7.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.7.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.7.mlp.dense.bias": [
+      448
+    ],
+    "sequential.8.input_layernorm.scale": [
+      448
+    ],
+    "sequential.8.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.8.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.8.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.8.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.8.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.8.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.8.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.8.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.8.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.8.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.8.mixer.dense.bias": [
+      448
+    ],
+    "sequential.8.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.8.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.8.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.8.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.8.mlp.dense.bias": [
+      448
+    ],
+    "sequential.9.input_layernorm.scale": [
+      448
+    ],
+    "sequential.9.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.9.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.9.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.9.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.9.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.9.mixer.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.9.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.9.mixer.dense.bias": [
+      448
+    ],
+    "sequential.9.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.9.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.9.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.9.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.9.mlp.dense.bias": [
+      448
+    ],
+    "sequential.10.input_layernorm.scale": [
+      448
+    ],
+    "sequential.10.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.10.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.10.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.10.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.10.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.10.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.10.mixer.mixer.filter.h": [
+      28,
+      4096
+    ],
+    "sequential.10.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.10.mixer.dense.bias": [
+      448
+    ],
+    "sequential.10.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.10.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.10.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.10.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.10.mlp.dense.bias": [
+      448
+    ],
+    "sequential.11.input_layernorm.scale": [
+      448
+    ],
+    "sequential.11.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.11.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.11.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.11.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.11.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.11.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.11.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.11.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.11.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.11.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.11.mixer.dense.bias": [
+      448
+    ],
+    "sequential.11.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.11.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.11.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.11.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.11.mlp.dense.bias": [
+      448
+    ],
+    "sequential.12.input_layernorm.scale": [
+      448
+    ],
+    "sequential.12.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.12.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.12.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.12.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.12.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.12.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.12.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.12.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.12.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.12.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.12.mixer.dense.bias": [
+      448
+    ],
+    "sequential.12.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.12.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.12.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.12.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.12.mlp.dense.bias": [
+      448
+    ],
+    "sequential.13.input_layernorm.scale": [
+      448
+    ],
+    "sequential.13.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.13.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.13.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.13.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.13.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.13.mixer.dense.bias": [
+      448
+    ],
+    "sequential.13.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.13.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.13.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.13.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.13.mlp.dense.bias": [
+      448
+    ],
+    "sequential.14.input_layernorm.scale": [
+      448
+    ],
+    "sequential.14.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.14.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.14.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.14.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.14.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.14.mixer.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.14.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.14.mixer.dense.bias": [
+      448
+    ],
+    "sequential.14.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.14.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.14.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.14.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.14.mlp.dense.bias": [
+      448
+    ],
+    "sequential.15.input_layernorm.scale": [
+      448
+    ],
+    "sequential.15.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.15.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.15.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.15.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.15.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.15.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.15.mixer.mixer.filter.h": [
+      28,
+      4096
+    ],
+    "sequential.15.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.15.mixer.dense.bias": [
+      448
+    ],
+    "sequential.15.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.15.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.15.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.15.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.15.mlp.dense.bias": [
+      448
+    ],
+    "sequential.16.input_layernorm.scale": [
+      448
+    ],
+    "sequential.16.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.16.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.16.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.16.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.16.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.16.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.16.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.16.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.16.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.16.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.16.mixer.dense.bias": [
+      448
+    ],
+    "sequential.16.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.16.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.16.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.16.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.16.mlp.dense.bias": [
+      448
+    ],
+    "sequential.17.input_layernorm.scale": [
+      448
+    ],
+    "sequential.17.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.17.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.17.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.17.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.17.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.17.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.17.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.17.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.17.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.17.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.17.mixer.dense.bias": [
+      448
+    ],
+    "sequential.17.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.17.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.17.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.17.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.17.mlp.dense.bias": [
+      448
+    ],
+    "sequential.18.input_layernorm.scale": [
+      448
+    ],
+    "sequential.18.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.18.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.18.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.18.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.18.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.18.mixer.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.18.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.18.mixer.dense.bias": [
+      448
+    ],
+    "sequential.18.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.18.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.18.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.18.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.18.mlp.dense.bias": [
+      448
+    ],
+    "sequential.19.input_layernorm.scale": [
+      448
+    ],
+    "sequential.19.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.19.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.19.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.19.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.19.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.19.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.19.mixer.mixer.filter.h": [
+      28,
+      4096
+    ],
+    "sequential.19.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.19.mixer.dense.bias": [
+      448
+    ],
+    "sequential.19.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.19.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.19.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.19.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.19.mlp.dense.bias": [
+      448
+    ],
+    "sequential.20.input_layernorm.scale": [
+      448
+    ],
+    "sequential.20.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.20.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.20.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.20.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.20.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.20.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.20.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.20.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.20.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.20.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.20.mixer.dense.bias": [
+      448
+    ],
+    "sequential.20.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.20.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.20.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.20.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.20.mlp.dense.bias": [
+      448
+    ],
+    "sequential.21.input_layernorm.scale": [
+      448
+    ],
+    "sequential.21.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.21.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.21.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.21.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.21.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.21.mixer.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.21.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.21.mixer.dense.bias": [
+      448
+    ],
+    "sequential.21.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.21.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.21.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.21.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.21.mlp.dense.bias": [
+      448
+    ],
+    "sequential.22.input_layernorm.scale": [
+      448
+    ],
+    "sequential.22.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.22.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.22.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.22.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.22.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.22.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.22.mixer.mixer.filter.h": [
+      28,
+      4096
+    ],
+    "sequential.22.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.22.mixer.dense.bias": [
+      448
+    ],
+    "sequential.22.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.22.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.22.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.22.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.22.mlp.dense.bias": [
+      448
+    ],
+    "sequential.23.input_layernorm.scale": [
+      448
+    ],
+    "sequential.23.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.23.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.23.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.23.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.23.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.23.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.23.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.23.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.23.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.23.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.23.mixer.dense.bias": [
+      448
+    ],
+    "sequential.23.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.23.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.23.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.23.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.23.mlp.dense.bias": [
+      448
+    ],
+    "sequential.24.input_layernorm.scale": [
+      448
+    ],
+    "sequential.24.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.24.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.24.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.24.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.24.mixer.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.24.mixer.mixer.conv_bias": [
+      448
+    ],
+    "sequential.24.mixer.mixer.filter.gamma": [
+      448,
+      16
+    ],
+    "sequential.24.mixer.mixer.filter.R": [
+      448,
+      16
+    ],
+    "sequential.24.mixer.mixer.filter.p": [
+      448,
+      16
+    ],
+    "sequential.24.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.24.mixer.dense.bias": [
+      448
+    ],
+    "sequential.24.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.24.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.24.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.24.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.24.mlp.dense.bias": [
+      448
+    ],
+    "sequential.25.input_layernorm.scale": [
+      448
+    ],
+    "sequential.25.post_attention_layernorm.scale": [
+      448
+    ],
+    "sequential.25.pre_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.25.outer_mlp_layernorm.scale": [
+      448
+    ],
+    "sequential.25.mixer.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.25.mixer.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.25.mixer.dense.bias": [
+      448
+    ],
+    "sequential.25.mlp.dense_projection.weight": [
+      1344,
+      448
+    ],
+    "sequential.25.mlp.hyena_proj_conv.short_conv_weight": [
+      1344,
+      1,
+      3
+    ],
+    "sequential.25.mlp.mixer.short_conv.short_conv_weight": [
+      28,
+      1,
+      7
+    ],
+    "sequential.25.mlp.dense.weight": [
+      448,
+      448
+    ],
+    "sequential.25.mlp.dense.bias": [
+      448
+    ],
+    "sequential.27.norm.scale": [
+      448
+    ]
+  },
+  "delta_parameter_count": 39931192
+}
