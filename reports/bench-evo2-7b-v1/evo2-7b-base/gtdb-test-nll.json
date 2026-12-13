@@ -1,0 +1,14 @@
+{
+  "benchmark": "b4a_gtdb_test_nll",
+  "windows": 4096,
+  "genomes": 512,
+  "tokens": 16773120,
+  "ordinary_nll": 0.8390229232747191,
+  "genome_macro_nll": 0.8390229232747191,
+  "perplexity": 2.314104813854212,
+  "accuracy": 0.6345150455013736,
+  "domain_nll": {
+    "Bacteria": 0.8329794140302239,
+    "Archaea": 0.9434892973581347
+  }
+}

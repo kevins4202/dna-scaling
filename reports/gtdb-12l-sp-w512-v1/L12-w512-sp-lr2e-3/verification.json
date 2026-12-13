@@ -1,0 +1,5 @@
+{
+  "strict_reload": true,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06
+}

@@ -143,19 +143,79 @@ def fig03_completep_broken_law():
     audit = read_json(REP / "completep-scaling-audit-v1/summary.json")
     ch = audit["chinchilla_5p"]
     br = audit["broken_power_law_5p"]
+    ch_p = ch["params"]
+    br_p = br["params"]
 
-    fig, ax = plt.subplots(figsize=(5.7, 4.3))
+    def pred_ch(N, D):
+        return ch_p["E"] + np.exp(ch_p["logA"] - ch_p["alpha"] * np.log(N)) + np.exp(ch_p["logB"] - ch_p["beta"] * np.log(D))
+
+    def pred_br(N, D):
+        u = np.exp(br_p["log_cN"]) * (N / 1e7) ** (-br_p["alpha"]) + np.exp(br_p["log_cD"]) * (D / 1e9) ** (-br_p["beta"])
+        return br_p["E_fixed"] + (br_p["L_hi"] - br_p["E_fixed"]) * (u / (1.0 + u))
+
+    A_br = np.exp(br_p["log_cN"]) * (1e7 ** br_p["alpha"])
+    B_br = np.exp(br_p["log_cD"]) * (1e9 ** br_p["beta"])
+    al, be = br_p["alpha"], br_p["beta"]
+
+    def br_opt(C):
+        N = ((al * A_br / (be * B_br)) * ((C / 6.0) ** be)) ** (1.0 / (al + be))
+        D = (C / 6.0) / N
+        u = A_br * (N ** -al) + B_br * (D ** -be)
+        return br_p["E_fixed"] + (br_p["L_hi"] - br_p["E_fixed"]) * u / (1.0 + u)
+
+    def ch_opt(C):
+        A, B = np.exp(ch_p["logA"]), np.exp(ch_p["logB"])
+        a, b = ch_p["alpha"], ch_p["beta"]
+        N = ((a * A / (b * B)) * ((C / 6.0) ** b)) ** (1.0 / (a + b))
+        D = (C / 6.0) / N
+        return ch_p["E"] + A * (N ** -a) + B * (D ** -b)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.1))
+
+    # Left: Obs vs. Pred on 5M-26M -> 58M-103M
+    ax = axes[0]
     lo, hi = 1.186, 1.268
-    ax.plot([lo, hi], [lo, hi], "--", color="black", lw=1.3, label="Perfect prediction")
-    ax.scatter(ch["train30"]["obs"], ch["train30"]["preds"], s=30, marker="s", color="#b0b0b0", alpha=0.55, edgecolor="none", label="Chinchilla fit (5M–26M)")
-    ax.scatter(br["train30"]["obs"], br["train30"]["preds"], s=32, marker="o", color="#8ab8e6", alpha=0.65, edgecolor="none", label="Broken Power Law fit (5M–26M)")
-    ax.scatter(ch["heldout_12l_2b"]["obs"], ch["heldout_12l_2b"]["preds"], s=76, marker="s", color="#555555", edgecolor="black", lw=0.8, zorder=5, label="Chinchilla held-out (58M, 103M)")
-    ax.scatter(br["heldout_12l_2b"]["obs"], br["heldout_12l_2b"]["preds"], s=80, marker="o", color="#1f77b4", edgecolor="black", lw=0.8, zorder=6, label="Broken Power Law held-out (58M, 103M)")
+    ax.plot([lo, hi], [lo, hi], "--", color="black", lw=1.2, label="Perfect prediction")
+    ax.scatter(ch["train30"]["obs"], ch["train30"]["preds"], s=28, marker="s", color="#b0b0b0", alpha=0.55, edgecolor="none", label="Chinchilla fit (5M–26M)")
+    ax.scatter(br["train30"]["obs"], br["train30"]["preds"], s=30, marker="o", color="#8ab8e6", alpha=0.70, edgecolor="none", label="Broken Law fit (5M–26M)")
+    ax.scatter(ch["heldout_12l_2b"]["obs"], ch["heldout_12l_2b"]["preds"], s=74, marker="s", color="#555555", edgecolor="black", lw=0.8, zorder=5, label="Chinchilla held-out (58M, 103M)")
+    ax.scatter(br["heldout_12l_2b"]["obs"], br["heldout_12l_2b"]["preds"], s=78, marker="o", color="#1f77b4", edgecolor="black", lw=0.8, zorder=6, label="Broken Law held-out (58M, 103M)")
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_xlabel("Observed GTDB Validation Loss (NLL)")
     ax.set_ylabel("Predicted GTDB Validation Loss (NLL)")
-    ax.set_title("CompleteP Extrapolation: Fit 5M–26M → Test 58M–103M")
-    ax.legend(loc="upper left", fontsize=7.8)
+    ax.set_title("In-Grid Extrapolation (5M–26M → 58M–103M)")
+    ax.legend(loc="upper left", fontsize=7.6)
+
+    # Right: Compute frontier extrapolation to Evo2-7B
+    ax = axes[1]
+    C_grid = np.geomspace(1e15, 2e23, 300)
+    ax.plot(C_grid, [ch_opt(c) for c in C_grid], "--", color="#555555", lw=1.8, label="Chinchilla compute frontier")
+    ax.plot(C_grid, [br_opt(c) for c in C_grid], "-", color="#1f77b4", lw=2.1, label="Broken Law compute frontier")
+
+    tr = audit["train30_cells"]
+    ho = audit["heldout_12l_2b"]
+    ax.scatter([6.0 * r["params"] * r["tokens"] for r in tr], [r["val_nll"] for r in tr],
+               s=24, color="#8ab8e6", alpha=0.75, edgecolor="#1f77b4", lw=0.3, zorder=3, label="CompleteP fit (5M–26M)")
+    ax.scatter([6.0 * r["params"] * r["tokens"] for r in ho], [r["val_nll"] for r in ho],
+               s=64, color="#1f77b4", edgecolor="black", lw=0.8, zorder=5, label="Held-out 2B (58M, 103M)")
+
+    N_e, D_e = 6_481_059_584.0, 2.4e12
+    C_e = 6.0 * N_e * D_e
+    obs_e = 0.8434
+    p_br_e = pred_br(N_e, D_e)
+    p_ch_e = pred_ch(N_e, D_e)
+    ax.scatter([C_e], [p_ch_e], marker="s", s=64, facecolors="white", edgecolors="#444444", lw=1.5, zorder=6, label=f"Chinchilla @ Evo2-7B ({p_ch_e:.3f})")
+    ax.scatter([C_e], [p_br_e], marker="D", s=62, facecolors="white", edgecolors="#1f77b4", lw=1.6, zorder=6, label=f"Broken Law @ Evo2-7B ({p_br_e:.3f})")
+    ax.scatter([C_e], [obs_e], marker="*", s=195, color="#d62728", edgecolor="black", lw=0.7, zorder=7, label=f"Evo2-7B observed ({obs_e:.3f}, ref)")
+    ax.axhline(obs_e, color="#d62728", linestyle=":", lw=1.0, alpha=0.65)
+    ax.set_xscale("log")
+    ax.set_xlim(8e14, 4e23)
+    ax.set_ylim(0.80, 1.30)
+    ax.set_xlabel("Pretraining Compute 6ND (FLOPs)")
+    ax.set_ylabel("GTDB Validation Loss (NLL)")
+    ax.set_title("Frontier Extrapolation to Evo2-7B (6.48B, 2.4T)")
+    ax.legend(loc="lower left", fontsize=7.2, frameon=True, framealpha=0.90, edgecolor="none")
+
     fig.tight_layout()
     fig.savefig(OUT / "03_completep_broken_law_extrap.png", bbox_inches="tight")
     plt.close(fig)
@@ -321,6 +381,277 @@ def fig06_method_comparison():
     plt.close(fig)
 
 
+def fig07_completep_broken_law_only():
+    audit = read_json(REP / "completep-scaling-audit-v1/summary.json")
+    br = audit["broken_power_law_5p"]
+    br_p = br["params"]
+
+    A_br = np.exp(br_p["log_cN"]) * (1e7 ** br_p["alpha"])
+    B_br = np.exp(br_p["log_cD"]) * (1e9 ** br_p["beta"])
+    al, be = br_p["alpha"], br_p["beta"]
+
+    def br_opt(C):
+        N = ((al * A_br / (be * B_br)) * ((C / 6.0) ** be)) ** (1.0 / (al + be))
+        D = (C / 6.0) / N
+        u = A_br * (N ** -al) + B_br * (D ** -be)
+        return br_p["E_fixed"] + (br_p["L_hi"] - br_p["E_fixed"]) * u / (1.0 + u)
+
+    def pred_br(N, D):
+        u = np.exp(br_p["log_cN"]) * (N / 1e7) ** (-al) + np.exp(br_p["log_cD"]) * (D / 1e9) ** (-be)
+        return br_p["E_fixed"] + (br_p["L_hi"] - br_p["E_fixed"]) * u / (1.0 + u)
+
+    fig, ax = plt.subplots(figsize=(6.2, 4.3))
+    C_grid = np.geomspace(1e15, 2e23, 300)
+    ax.plot(C_grid, [br_opt(c) for c in C_grid], "-", color="#1f77b4", lw=2.1, label="Broken Law compute frontier")
+
+    tr = audit["train30_cells"]
+    ho = audit["heldout_12l_2b"]
+    ax.scatter([6.0 * r["params"] * r["tokens"] for r in tr], [r["val_nll"] for r in tr],
+               s=26, color="#8ab8e6", alpha=0.80, edgecolor="#1f77b4", lw=0.35, zorder=3, label="CompleteP fit (5M–26M)")
+    ax.scatter([6.0 * r["params"] * r["tokens"] for r in ho], [r["val_nll"] for r in ho],
+               s=68, color="#1f77b4", edgecolor="black", lw=0.85, zorder=5, label="Held-out 2B (58M, 103M)")
+
+    N_e, D_e = 6_481_059_584.0, 2.4e12
+    C_e = 6.0 * N_e * D_e
+    obs_e = 0.8434
+    p_e = pred_br(N_e, D_e)
+    ax.scatter([C_e], [p_e], marker="D", s=58, facecolors="white", edgecolors="#1f77b4", lw=1.6, zorder=6, label=f"Broken Law @ Evo2-7B ({p_e:.3f})")
+    ax.scatter([C_e], [obs_e], marker="*", s=200, color="#d62728", edgecolor="black", lw=0.7, zorder=7, label=f"Evo2-7B observed ({obs_e:.3f}, ref)")
+    ax.axhline(obs_e, color="#d62728", linestyle=":", lw=1.0, alpha=0.6)
+    ax.annotate("Evo2-7B\n(6.48B, ref)", xy=(C_e, obs_e), xytext=(C_e * 0.015, 0.855),
+                fontsize=7.8, color="#a81d1d", fontweight="bold",
+                arrowprops=dict(arrowstyle="->", color="#a81d1d", lw=0.9))
+
+    ax.set_xscale("log")
+    ax.set_xlim(8e14, 4e23)
+    ax.set_ylim(0.80, 1.30)
+    ax.set_xlabel("Pretraining Compute 6ND (FLOPs)")
+    ax.set_ylabel("GTDB Validation Loss (NLL)")
+    ax.set_title("Broken Power Law: 5M–103M Grid → Evo2-7B")
+    ax.legend(loc="upper right", fontsize=7.2)
+
+    # Inset: Obs vs. Pred zoom for 5M-26M -> 58M-103M
+    axins = ax.inset_axes([0.11, 0.12, 0.36, 0.42])
+    lo, hi = 1.186, 1.268
+    axins.plot([lo, hi], [lo, hi], "--", color="black", lw=1.0)
+    axins.scatter(br["train30"]["obs"], br["train30"]["preds"], s=14, color="#8ab8e6", edgecolor="#1f77b4", lw=0.25)
+    axins.scatter(br["heldout_12l_2b"]["obs"], br["heldout_12l_2b"]["preds"], s=34, color="#1f77b4", edgecolor="black", lw=0.6, zorder=5)
+    axins.set_xlim(lo, hi); axins.set_ylim(lo, hi)
+    axins.set_xticks([1.19, 1.23, 1.26]); axins.set_yticks([1.19, 1.23, 1.26])
+    axins.tick_params(labelsize=6.8)
+    axins.set_xlabel("Obs NLL", fontsize=7.0, labelpad=1.5)
+    axins.set_ylabel("Pred NLL", fontsize=7.0, labelpad=1.5)
+    axins.set_title("Held-out RMSE: 2.48 mloss", fontsize=7.0, pad=2.5, fontweight="bold")
+    axins.spines["top"].set_visible(True); axins.spines["right"].set_visible(True)
+
+    fig.tight_layout()
+    fig.savefig(OUT / "07_completep_broken_law_only.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig08_three_regimes_2x2():
+    from scipy.optimize import curve_fit
+    from matplotlib.gridspec import GridSpec, GridSpecFromSubplotSpec
+
+    w_params = {224: 5.2, 320: 10.4, 384: 14.8, 448: 20.1, 512: 26.1, 768: 57.8, 1024: 102.5}
+    w_list = sorted(w_params)
+    cmap = plt.cm.viridis(np.linspace(0.08, 0.92, len(w_list)))
+    w_col = {w: c for w, c in zip(w_list, cmap)}
+
+    reg_full = read_json(ARCH / "regulatory-bench-full-v1/summary.json")
+    kosuri_full = next(m["spearman"] for m in reg_full["metrics"] if m["dataset"] == "kosuri_protein" and m["subset"] == "clean_2b")
+    reg_cos_all = read_json(ARCH / "cos-bench-all-v1/regulatory-summary.json")
+    reg_cos_mid = read_json(ARCH / "cos-bench-2b-mid-v1/regulatory-summary.json")
+
+    rows = []
+    def add(folder, mid, w, kos):
+        cm = read_json(folder / "coding-mutations.json")
+        tn = float(read_json(folder / "gtdb-test-nll.json")["ordinary_nll"])
+        rows.append({
+            "w": w,
+            "nll": tn,
+            "syn_stop": float(cm["aurocs"]["syn_pos3_vs_nonsense_total_lp"]),
+            "syn_mis12": float(cm["aurocs"]["syn_pos3_vs_mis_pos12_total_lp"]),
+            "kosuri": float(kos),
+            "fs1": -float(cm["class_stats"]["frameshift_1bp"]["mean_delta_post_mut_mean_logp"]) * 1e3,
+            "del3": -float(cm["class_stats"]["inframe_3bp_del"]["mean_delta_post_mut_mean_logp"]) * 1e3,
+        })
+
+    for w in [224, 320, 384, 448, 512]:
+        mid = f"w{w}-d1000m"
+        add(ARCH / "bio-bench-suite-v1" / mid, mid, w, kosuri_full[mid])
+    for mid, w in [
+        ("w224-d2000m", 224), ("w512-d2000m", 512),
+        ("w768-d1000m", 768), ("w768-d2000m", 768),
+        ("w1024-d50m", 1024), ("w1024-d100m", 1024),
+        ("w1024-d250m", 1024), ("w1024-d500m", 1024),
+        ("w1024-d1000m", 1024), ("w1024-d2000m", 1024),
+    ]:
+        kval = reg_cos_all[mid]["kosuri_protein"]["spearman_rho"] if mid in reg_cos_all else kosuri_full[mid]
+        add(ARCH / "cos-bench-all-v1" / mid, mid, w, kval)
+    for w in [320, 384, 448]:
+        mid = f"w{w}-d2000m"
+        add(ARCH / "cos-bench-2b-mid-v1" / mid, mid, w, reg_cos_mid[mid]["kosuri_protein"]["spearman_rho"])
+
+    evo = read_json(REP / "bench-evo2-7b-v1/evo2-7b-base/complete.json")["summary"]
+    e_nll = evo["b4a/gtdb_test_ordinary_nll"]
+    e_stop = evo["b2/auroc_syn3_vs_nonsense"]
+    e_mis = evo["b2/auroc_syn3_vs_mis12"]
+    e_kos = evo["b1/kosuri_spearman_rho"]
+    e_fs1 = evo["b2/fs1_penalty_mlogp"]
+    e_del3 = evo["b2/del3_penalty_mlogp"]
+
+    xs = np.array([r["nll"] for r in rows])
+    xgrid = np.linspace(xs.min() - 0.004, xs.max() + 0.004, 200)
+
+    fig = plt.figure(figsize=(10.8, 7.9))
+    outer = GridSpec(2, 2, figure=fig, hspace=0.42, wspace=0.26)
+
+    def make_broken(slot, title, ylabel, ylim):
+        sub = GridSpecFromSubplotSpec(1, 2, subplot_spec=slot, width_ratios=[4.2, 1.0], wspace=0.05)
+        axL = fig.add_subplot(sub[0])
+        axR = fig.add_subplot(sub[1], sharey=axL)
+        axL.set_xlim(1.264, 1.186)
+        axR.set_xlim(0.865, 0.813)
+        axL.set_ylim(*ylim)
+        axR.spines["left"].set_visible(False)
+        axR.tick_params(axis="y", left=False, labelleft=False)
+        axR.set_xticks([0.84])
+        axR.set_xticklabels(["0.84"])
+        axL.set_ylabel(ylabel)
+        # Diagonal axis-break marks on bottom spine
+        d = 0.025
+        axL.plot((1 - d / 4.2, 1 + d / 4.2), (-d, +d), transform=axL.transAxes, color="black", clip_on=False, lw=1.1)
+        axR.plot((-d, +d), (-d, +d), transform=axR.transAxes, color="black", clip_on=False, lw=1.1)
+        # Centered title & xlabel across broken pair
+        bboxL = axL.get_position()
+        bboxR = axR.get_position()
+        xc = 0.5 * (bboxL.x0 + bboxR.x1)
+        fig.text(xc, bboxL.y1 + 0.014, title, ha="center", va="bottom", fontsize=11.0, fontweight="bold")
+        fig.text(xc, bboxL.y0 - 0.044, "GTDB Test Loss (NLL, better →)", ha="center", va="top", fontsize=9.8)
+        return axL, axR
+
+    # Panel 1: Early Saturation (Syn/Stop)
+    axL, axR = make_broken(outer[0, 0], "Regime 1: Early Saturation (Syn/Stop)", "Synonymous vs. Stop AUROC", (0.94, 1.005))
+    for w in w_list:
+        sub = [r for r in rows if r["w"] == w]
+        axL.scatter([r["nll"] for r in sub], [r["syn_stop"] for r in sub], s=36, color=w_col[w], label=f"{w_params[w]:g}M")
+    evo_h = axR.scatter([e_nll], [e_stop], marker="*", s=185, color="#d62728", edgecolor="black", lw=0.7, zorder=6, label="Evo2-7B (6.48B, ref)")
+    axR.annotate(f"{e_stop:.3f}", xy=(e_nll, e_stop), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8.0, color="#a81d1d", fontweight="bold")
+    handles_top, labels_top = axL.get_legend_handles_labels()
+    handles_top.append(evo_h); labels_top.append("Evo2-7B (6.48B, ref)")
+
+    # Panel 2: Smooth Linear Scaling (Syn/Mis12)
+    axL, axR = make_broken(outer[0, 1], "Regime 2: Smooth Linear Scaling (Syn/Mis12)", "Synonymous vs. Missense (Pos 1–2) AUROC", (0.41, 0.765))
+    ys = np.array([r["syn_mis12"] for r in rows])
+    coef = np.polyfit(xs, ys, 1)
+    axL.plot(xgrid, np.polyval(coef, xgrid), "--", color="#555555", lw=1.4, zorder=1)
+    for w in w_list:
+        sub = [r for r in rows if r["w"] == w]
+        axL.scatter([r["nll"] for r in sub], [r["syn_mis12"] for r in sub], s=36, color=w_col[w])
+    axR.scatter([e_nll], [e_mis], marker="*", s=185, color="#d62728", edgecolor="black", lw=0.7, zorder=6)
+    axR.annotate(f"{e_mis:.3f}", xy=(e_nll, e_mis), xytext=(0, -14), textcoords="offset points", ha="center", fontsize=8.0, color="#a81d1d", fontweight="bold")
+
+    # Panel 3: Sharp Sigmoid Emergence (Kosuri)
+    axL, axR = make_broken(outer[1, 0], "Regime 3: Sigmoid Emergence (Kosuri)", "Kosuri Expression (Spearman ρ)", (0.22, 0.74))
+    ys = np.array([r["kosuri"] for r in rows])
+    popt, _ = curve_fit(lambda t, a, b, k, t0: a + (b - a) / (1.0 + np.exp(-k * (t - t0))),
+                        -xs, ys, p0=[0.35, 0.64, 120.0, -1.232], maxfev=10000)
+    axL.plot(xgrid, popt[0] + (popt[1] - popt[0]) / (1.0 + np.exp(-popt[2] * (-xgrid - popt[3]))),
+             "--", color="#555555", lw=1.4, zorder=1)
+    axR.axhline(popt[1], color="#555555", linestyle="--", lw=1.3, zorder=1)
+    for w in w_list:
+        sub = [r for r in rows if r["w"] == w]
+        axL.scatter([r["nll"] for r in sub], [r["kosuri"] for r in sub], s=36, color=w_col[w])
+    axR.scatter([e_nll], [e_kos], marker="*", s=185, color="#d62728", edgecolor="black", lw=0.7, zorder=6)
+    axR.annotate(f"+{e_kos:.3f}", xy=(e_nll, e_kos), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8.0, color="#a81d1d", fontweight="bold")
+
+    # Panel 4: Deletion Penalties (shared y-axis in milli-logp/base)
+    axL, axR = make_broken(outer[1, 1], "Deletions: 1-bp Linear vs. 3-bp Sigmoid", "Post-Deletion Penalty (milli-logp/base)", (-1.5, 49.0))
+    y_fs = np.array([r["fs1"] for r in rows])
+    y_d3 = np.array([r["del3"] for r in rows])
+    c_fs = np.polyfit(xs, y_fs, 1)
+    p_d3, _ = curve_fit(lambda t, a, b, k, t0: a + (b - a) / (1.0 + np.exp(-k * (t - t0))),
+                        -xs, y_d3, p0=[0.2, 4.2, 80.0, -1.209], maxfev=10000)
+
+    axL.plot(xgrid, np.polyval(c_fs, xgrid), "--", color="#1f77b4", lw=1.5)
+    s1 = axL.scatter(xs, y_fs, s=34, marker="o", color="#1f77b4", alpha=0.9)
+    axL.plot(xgrid, p_d3[0] + (p_d3[1] - p_d3[0]) / (1.0 + np.exp(-p_d3[2] * (-xgrid - p_d3[3]))),
+             "-", color="#d95f02", lw=1.6)
+    s2 = axL.scatter(xs, y_d3, s=38, marker="^", color="#d95f02", alpha=0.92)
+
+    axR.scatter([e_nll], [e_fs1], marker="*", s=185, color="#1f77b4", edgecolor="black", lw=0.7, zorder=6)
+    axR.annotate(f"{e_fs1:.1f}", xy=(e_nll, e_fs1), xytext=(0, -14), textcoords="offset points", ha="center", fontsize=8.0, color="#15578a", fontweight="bold")
+    axR.scatter([e_nll], [e_del3], marker="*", s=185, color="#d95f02", edgecolor="black", lw=0.7, zorder=6)
+    axR.annotate(f"{e_del3:.1f}", xy=(e_nll, e_del3), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8.0, color="#a84700", fontweight="bold")
+    axL.legend([s1, s2], ["1-bp frameshift (Linear)", "3-bp in-frame (Sigmoid)"], loc="upper left", fontsize=8.0)
+
+    fig.legend(handles_top, labels_top, loc="upper center", ncol=8, bbox_to_anchor=(0.5, 0.99), fontsize=8.2, columnspacing=1.0, handletextpad=0.35)
+    fig.savefig(OUT / "08_three_regimes_2x2.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig09_gc_drift_completep_evo2():
+    bins = ["W1_0_512", "W2_512_1024", "W3_1024_1536", "W4_1536_2048", "W5_2048_2560", "W6_2560_3072"]
+    xlabels = ["0–0.5", "0.5–1.0", "1.0–1.5", "1.5–2.0", "2.0–2.5", "2.5–3.0"]
+    xs = np.arange(len(bins))
+
+    models = [
+        ("12L 5.2M @ 2B", REP / "bench-completep-12l-2b-v1/L12-w224-d2000m/distance-diagnosis.json", "#440154", "o", "-"),
+        ("12L 26.1M @ 2B", REP / "bench-completep-12l-2b-v1/L12-w512-d2000m/distance-diagnosis.json", "#21918c", "s", "-"),
+        ("12L 102.5M @ 2B", REP / "bench-completep-12l-2b-v1/L12-w1024-d2000m/distance-diagnosis.json", "#3b528b", "^", "-"),
+        ("Evo2-7B (6.48B, ref)", REP / "bench-evo2-7b-v1/evo2-7b-base/distance-diagnosis.json", "#d62728", "*", "--"),
+    ]
+    d0 = read_json(models[0][1])
+    nat = [d0["distance_bins"][b]["natural_means"]["gc_abs_err"] for b in bins]
+
+    fig, ax = plt.subplots(figsize=(6.0, 4.3))
+    for lbl, p, col, mk, ls in models:
+        d = read_json(p)
+        ys = [d["distance_bins"][b]["means"]["gc_abs_err"] for b in bins]
+        ms = 9.0 if mk == "*" else 6.2
+        ax.plot(xs, ys, linestyle=ls, marker=mk, color=col, lw=2.0, ms=ms, label=lbl)
+    ax.plot(xs, nat, ":", color="black", lw=1.7, label="Natural DNA")
+    ax.set_xticks(xs); ax.set_xticklabels(xlabels)
+    ax.set_ylim(0.030, 0.088)
+    ax.set_xlabel("Generated Distance from Prompt (kb)")
+    ax.set_ylabel("Mean |GC − Prompt GC|")
+    ax.set_title("GC Composition Drift vs. Distance")
+    ax.legend(loc="upper left", ncol=2, fontsize=7.9)
+    fig.tight_layout()
+    fig.savefig(OUT / "09_gc_drift_completep_evo2.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig10_diagnosis_jsd_completep_evo2():
+    keys = ["nat_prefix_2048", "nat_prefix_512", "nat_prefix_128", "nat_prefix_32", "gen_prefix_2048"]
+    xlabels = ["Real 2048", "Real 512", "Real 128", "Real 32", "Gen 2048"]
+    models = [
+        ("12L 5.2M @ 2B", REP / "bench-completep-12l-2b-v1/L12-w224-d2000m/distance-diagnosis.json", "#440154"),
+        ("12L 26.1M @ 2B", REP / "bench-completep-12l-2b-v1/L12-w512-d2000m/distance-diagnosis.json", "#21918c"),
+        ("12L 102.5M @ 2B", REP / "bench-completep-12l-2b-v1/L12-w1024-d2000m/distance-diagnosis.json", "#3b528b"),
+        ("Evo2-7B (6.48B, ref)", REP / "bench-evo2-7b-v1/evo2-7b-base/distance-diagnosis.json", "#d62728"),
+    ]
+    xs = np.arange(len(keys))
+    w = 0.19
+    offsets = [-1.5 * w, -0.5 * w, 0.5 * w, 1.5 * w]
+
+    fig, ax = plt.subplots(figsize=(6.2, 4.3))
+    for (lbl, p, col), off in zip(models, offsets):
+        d = read_json(p)
+        ys = [d["diagnosis"][k]["kmer3_jsd_bits"] * 1e3 for k in keys]
+        ax.bar(xs + off, ys, width=w, color=col, edgecolor="white", lw=0.5, label=lbl)
+    ax.axvline(3.5, color="#444444", linestyle="--", lw=1.3)
+    ax.set_xticks(xs); ax.set_xticklabels(xlabels)
+    ax.set_ylim(0.0, 2.85)
+    ax.set_ylabel("3-mer JSD at [2048:2560] (millibits)")
+    ax.set_title("Context Length vs. Exposure Bias (3-mer JSD)")
+    ax.legend(loc="upper left", fontsize=8.0)
+    fig.tight_layout()
+    fig.savefig(OUT / "10_diagnosis_jsd_completep_evo2.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     fig01_lr_transfer()
@@ -329,7 +660,11 @@ def main():
     fig04_depth_tradeoff()
     fig05_bon_scaling()
     fig06_method_comparison()
-    print("ALL_6_PAPER_FIGURES_BUILT_OK:", sorted(p.name for p in OUT.glob("*.png")))
+    fig07_completep_broken_law_only()
+    fig08_three_regimes_2x2()
+    fig09_gc_drift_completep_evo2()
+    fig10_diagnosis_jsd_completep_evo2()
+    print("ALL_10_PAPER_FIGURES_BUILT_OK:", sorted(p.name for p in OUT.glob("*.png")))
 
 
 if __name__ == "__main__":

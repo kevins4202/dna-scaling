@@ -1,0 +1,41 @@
+{
+  "study": "gtdb-completep-p1-lr-v1",
+  "host": "vivace",
+  "utc": "2026-11-29T20:52:58.237086+00:00",
+  "pid": 2148181,
+  "status": "RUNNING",
+  "cells": {
+    "L12-w224-lr3e-3": "VERIFIED_COMPLETE",
+    "L12-w224-lr5e-3": "VERIFIED_COMPLETE",
+    "L12-w224-lr2e-3": "VERIFIED_COMPLETE",
+    "L12-w224-lr8e-3": "VERIFIED_COMPLETE",
+    "L12-w224-lr1e-3": "RUNNING"
+  },
+  "assignments": {
+    "L12-w224-lr3e-3": {
+      "pid": 2148188,
+      "gpu": 0,
+      "started_utc": "2026-11-29T16:53:15.624448+00:00"
+    },
+    "L12-w224-lr5e-3": {
+      "pid": 2148246,
+      "gpu": 1,
+      "started_utc": "2026-11-29T16:53:17.716349+00:00"
+    },
+    "L12-w224-lr2e-3": {
+      "pid": 2148324,
+      "gpu": 2,
+      "started_utc": "2026-11-29T16:53:19.826289+00:00"
+    },
+    "L12-w224-lr8e-3": {
+      "pid": 2148379,
+      "gpu": 4,
+      "started_utc": "2026-11-29T16:53:21.910957+00:00"
+    },
+    "L12-w224-lr1e-3": {
+      "pid": 2252663,
+      "gpu": 4,
+      "started_utc": "2026-11-29T19:26:20.136312+00:00"
+    }
+  }
+}

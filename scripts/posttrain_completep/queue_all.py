@@ -12,7 +12,7 @@ import subprocess
 import time
 from pathlib import Path
 
-ROOT = Path("/home/ksong37/cis6200")
+ROOT = Path(__file__).resolve().parents[2]
 STUDY = "posttrain-completep-12l-w1024-v1"
 OUT = ROOT / "reports" / STUDY
 LOG = ROOT / "logs" / STUDY

@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "model": "evo2-7b-base",
+  "parameters": 6481059584,
+  "summary": {
+    "b4a/gtdb_test_ordinary_nll": 0.8390229232747191,
+    "b4a/gtdb_test_genome_macro_nll": 0.8390229232747191,
+    "b2/auroc_syn3_vs_nonsense": 0.9547042846679688,
+    "b2/auroc_syn3_vs_mis12": 0.7128639221191406,
+    "b2/fs1_penalty_mlogp": 43.90242390276467,
+    "b2/del3_penalty_mlogp": 21.61607698971417,
+    "b2/pos2_nll": 0.600349720226575,
+    "b3/p3_fft_snr_mean": 56.110372959172295,
+    "b3/p3_excess_autocorr": 0.10040664217287182,
+    "b1/kosuri_spearman_rho": 0.6576867213415684,
+    "b5/w6_gc_abs_err": 0.06833883087695695,
+    "b5/diag_real2048_kmer3_jsd": 0.0008292052737259783,
+    "b5/diag_gen2048_kmer3_jsd": 0.00146383082004298
+  }
+}

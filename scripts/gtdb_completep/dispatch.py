@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/home/ksong37/cis6200")
+ROOT = Path(__file__).resolve().parents[2]
 STUDY = os.environ.get("COMPLETEP_STUDY") or (sys.argv[1] if len(sys.argv) > 1 else "")
 assert STUDY, "Pass study name as argv[1] or COMPLETEP_STUDY"
 OUT = ROOT / "reports" / STUDY

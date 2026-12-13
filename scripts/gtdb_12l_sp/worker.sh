@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /home/ksong37/cis6200
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
 study=${1:?}; name=${2:?}; gpu=${3:?}
 mkdir -p "logs/$study" logs/research
 exec 9>"logs/$study/$name.lock"; flock -n 9
@@ -13,7 +14,7 @@ else
   export CUDA_HOME=/usr/local/cuda-12.4
 fi
 source scripts/gpu7_env.sh
-export CUDA_VISIBLE_DEVICES="$gpu" SP12L_STUDY="$study" SP12L_CELL="$name" OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 WANDB_BASE_URL=https://api.forge.coreweave.com WANDB_DIR="/home/ksong37/cis6200/logs/$study"
+export CUDA_VISIBLE_DEVICES="$gpu" SP12L_STUDY="$study" SP12L_CELL="$name" OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 WANDB_DIR="$ROOT/logs/$study"
 unset WANDB_MODE
 for mode in smoke smoke-verify train verify; do
   echo "RUNNING_$mode" > "$status"

@@ -1,10 +1,10 @@
-
 /data/
 /vendor/
 /.venv-gpu/
 /checkpoints/
 /logs/
 __pycache__/
+*.pyc
 
 /tmp/
 /wheels/
@@ -15,3 +15,14 @@ __pycache__/
 # Model weights are artifacts; source and reference manifests remain versioned.
 /artifacts/**/*.pt
 /artifacts/**/*.pth
+
+# LaTeX build intermediates (keep compiled report.pdf and proposal.pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+/proposal/build/

@@ -5,10 +5,11 @@ import torch.nn.functional as F
 def medium_fir(u,k,D,dropout_mask,gelu=True,k_rev=None,bidirectional=False,**kwargs):
     assert dropout_mask is None and k_rev is None and not bidirectional and not gelu
     kernel=k.squeeze()
-    assert u.ndim==3 and kernel.ndim==2 and kernel.shape==(u.shape[1],128)
+    klen=kernel.shape[1]
+    assert u.ndim==3 and kernel.ndim==2 and kernel.shape[0]==u.shape[1] and 1<=klen<=128, (u.shape, kernel.shape)
     with torch.autocast('cuda',enabled=False):
         # conv1d is cross-correlation: flip the kernel to equal causal FFT convolution.
-        y=F.conv1d(u.double(),kernel[:,None,:].flip(-1).double(),padding=127,groups=u.shape[1])[...,:u.shape[-1]]
+        y=F.conv1d(u.double(),kernel[:,None,:].flip(-1).double(),padding=klen-1,groups=u.shape[1])[...,:u.shape[-1]]
         result=y+u.double()*D.double().unsqueeze(-1)
     return result.to(u.dtype)
 

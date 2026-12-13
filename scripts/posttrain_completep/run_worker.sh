@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /home/ksong37/cis6200
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
 script_rel=${1:?}; cfg_rel=${2:?}; gpu=${3:?}; log_name=${4:?}
 study=${POSTTRAIN_STUDY:-posttrain-completep-12l-w1024-v1}
 mkdir -p "logs/$study" logs/research

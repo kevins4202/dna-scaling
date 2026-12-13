@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /home/ksong37/cis6200
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
 study=${1:?}; name=${2:?}; gpu=${3:?}; layers=${4:?}; width=${5:?}
 lw="L${layers}-w${width}"
 mkdir -p "logs/$study/$lw" logs/research
@@ -20,7 +21,7 @@ else
   export CUDA_HOME=/usr/local/cuda-12.4
 fi
 source scripts/gpu7_env.sh
-export CUDA_VISIBLE_DEVICES="$gpu" COMPLETEP_STUDY="$study" COMPLETEP_CELL="$name" OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 WANDB_BASE_URL=https://api.forge.coreweave.com WANDB_DIR="/home/ksong37/cis6200/logs/$study"
+export CUDA_VISIBLE_DEVICES="$gpu" COMPLETEP_STUDY="$study" COMPLETEP_CELL="$name" OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 WANDB_DIR="$ROOT/logs/$study"
 unset WANDB_MODE
 phase() {
   local mode=$1

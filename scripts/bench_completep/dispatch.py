@@ -9,7 +9,7 @@ import socket
 import subprocess
 import time
 
-ROOT = Path("/home/ksong37/cis6200")
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def read(p: Path):

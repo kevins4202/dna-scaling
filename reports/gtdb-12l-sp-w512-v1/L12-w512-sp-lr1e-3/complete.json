@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "parameterization": "SP",
+  "layers": 12,
+  "width": 512,
+  "parameters": 26094880,
+  "peak_lr": 0.001,
+  "steps": 7629,
+  "processed_tokens": 249987072,
+  "final_validation_nll": 1.2450367659043484,
+  "verification_sha256": "5dec5333d9f1e13b730560d67da306c18f474ce04d5fed3597441a20a59b67ec"
+}
