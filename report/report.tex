@@ -196,11 +196,34 @@ To directly target exposure bias on 12L CompleteP $102.5\text{M}$, we build a ze
 \begin{equation}
     R_{\text{full}}(y\mid x) = -\frac{1}{M}\sum_{m=1}^{M}\Big[10\big|\text{GC}(y^{(m)})-\text{GC}(x)\big| + 10\,\text{JSD}_3(y^{(m)}, x) + 20\big(\text{rep}_m^+ + \text{homo}_m^+\big)\Big],
 \end{equation}
-where repeat and homopolymer excess penalties activate only above train-split 95th-percentile ceilings ($0.0812$ for 8-mer repeats, $0.0469$ for $\ge 6\text{ bp}$ homopolymers). We also test a GC-only proxy $R_{\text{gc}}$ to probe reward hacking. Against base sampling ($T=1.0$), we compare four intervention families:
-(i) \emph{tail trimming} ($T=0.90$, nucleus $\text{top\_p}=0.95$),
-(ii) \emph{inference-time search} via sequence Best-of-$N$ ($N\in\{1,2,4,8\}$) and autoregressive chunk-level Best-of-4 (selecting the highest-$R_{\text{full}}$ $512\text{ bp}$ chunk at each step before appending it to the prefix),
-(iii) \emph{offline DPO} ($256$ preference pairs from $512$ on-policy $1{,}536\text{ bp}$ rollouts, $\beta=0.05$, 3 epochs, CompleteP base LR $3\times 10^{-5}$, trained under $R_{\text{gc}}$ and $R_{\text{full}}$), and
-(iv) \emph{online clipped GRPO} ($12$ iterations $\times 8$ prompts $\times 4$ rollouts of $1{,}024\text{ bp}$, 48 gradient steps, Schulman KL $\beta_{\text{KL}}=0.1$, clip $\epsilon=0.2$, CompleteP base LR $2\times 10^{-5}$, final $\text{KL}=1.4\times 10^{-4}$/tok). All methods are audited on held-out Test NLL, mutation and regulatory suites (alignment tax), 5-prefix 3-mer JSD, and unrewarded structural metrics (Table~\ref{tab:posttrain}, Appendix Table~\ref{tab:posttrain_hp}, Figs.~\ref{fig:bon}--\ref{fig:posttrain_4panel}).
+The repeat and homopolymer penalties apply only when a generated chunk exceeds
+the corresponding train-split 95th-percentile threshold: \(0.0812\) for 8-mer
+repeats and \(0.0469\) for homopolymers of at least \(6\text{ bp}\). We also
+evaluate a GC-only proxy reward, \(R_{\text{gc}}\), to test whether optimizing
+only GC composition leads to reward hacking.
+
+We compare four intervention families against base sampling (\(T=1.0\)):
+(i) \emph{tail trimming}, using \(T=0.90\) and nucleus sampling with
+\(\text{top\_p}=0.95\);
+(ii) \emph{inference-time search}, using sequence-level Best-of-\(N\)
+(\(N\in\{1,2,4,8\}\)) and autoregressive chunk-level Best-of-4, which selects
+the \(512\text{ bp}\) chunk with the highest \(R_{\text{full}}\) at each step
+and appends it to the prefix;
+(iii) \emph{offline DPO}, trained with both \(R_{\text{gc}}\) and
+\(R_{\text{full}}\) using \(256\) preference pairs drawn from \(512\)
+on-policy rollouts of \(1{,}536\text{ bp}\), \(\beta=0.05\), three epochs,
+and a CompleteP base learning rate of \(3\times10^{-5}\); and
+(iv) \emph{online clipped GRPO}, run for 12 iterations with 8 prompts and
+4 rollouts of \(1{,}024\text{ bp}\) per prompt per iteration, for 48 gradient
+steps total, using Schulman KL \(\beta_{\text{KL}}=0.1\), clip
+\(\epsilon=0.2\), a CompleteP base learning rate of \(2\times10^{-5}\), and
+a final KL of \(1.4\times10^{-4}\) per token.
+
+We evaluate every method on held-out Test NLL, mutation and regulatory suites
+(to measure alignment tax), 3-mer JSD across five prefixes, and structural
+metrics that are not included in the reward (Table~\ref{tab:posttrain},
+Appendix Table~\ref{tab:posttrain_hp}, and
+Figs.~\ref{fig:bon}--\ref{fig:posttrain_4panel}).
 
 \begin{table}[t]
 \centering
