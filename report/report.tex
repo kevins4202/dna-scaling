@@ -67,11 +67,28 @@ We train controlled 12-layer (12L) and 24-layer (24L) StripedHyena-2 models with
 \section{Results}
 
 \subsection{Broken Power Law Scaling}
-Because DNA uses a 4-base alphabet ($\ln 4 \approx 1.386$, empirical low-compute plateau $L_{\text{hi}}\approx 1.28$), small-budget models sit near the entropy ceiling where width separation is compressed, and the loss gap between widths opens as token budget grows (Appendix Fig.~\ref{fig:arch}, right). We model validation loss with a 5-parameter Broken Power Law~\citep{caballero2023broken} anchored at Evo2-7B's validation floor $E=0.8434$:
+Because DNA uses a four-base alphabet, uniform prediction corresponds to a loss of
+\(\ln 4 \approx 1.386\) nats per base (the empirical low-compute plateau is
+\(L_{\mathrm{hi}} \approx 1.28\)). At low compute, models remain near this value,
+so differences between widths are small. The loss gap widens as the token budget
+grows (Appendix Fig.~6, right). We model validation loss with a five-parameter
+Broken Power Law (Caballero et al., 2023), anchored at Evo2-7B's validation floor,
+\(E = 0.8434\):
 \begin{equation}
     \hat{L}(N, D) = E + (L_{\text{hi}} - E)\,\frac{u}{1 + u}, \qquad u = c_N N^{-\alpha} + c_D D^{-\beta}.
 \end{equation}
-Fit strictly on our 30 small 12L CompleteP cells ($5.2\text{M}$--$26.1\text{M}\times 50\text{M}$--$2\text{B}$) and evaluated out-of-sample on held-out $57.8\text{M}$ and $102.5\text{M}@2\text{B}$ (Fig.~\ref{fig:scaling}, right), the Broken Power Law fits the 30 training cells with RMSE $1.37$ milli-loss ($R^2=0.9934$, $L_{\text{hi}}=1.278$, $\alpha=0.335$, $\beta=0.597$) and predicts both held-out larger models within $+2.47$ and $+2.48$ milli-loss (held-out RMSE $2.48$ milli-loss). Extrapolated five orders of magnitude in compute to the external Evo2-7B reference ($6.48\text{B}$, $2.4\text{T}$ base-phase tokens), the 12L Broken Power Law predicts $0.981$ against Evo2-7B's observed $0.8434$ (where the residual reflects Evo2-7B's 32L depth, 8k context, and multi-domain OpenGenome2 pretraining with unknown GTDB overlap). A detailed comparison against additive Chinchilla scaling~\citep{hoffmann2022chinchilla} is deferred to Appendix~\ref{app:scaling}.
+Fit only on our 30 small 12L CompleteP cells (5.2M--26.1M parameters
+\(\times\) 50M--2B tokens), the Broken Power Law achieves a training RMSE of
+1.37 milli-loss (\(R^2 = 0.9934\), \(L_{\mathrm{hi}} = 1.278\),
+\(\alpha = 0.335\), \(\beta = 0.597\)). It predicts the two held-out larger
+models with errors of \(+2.47\) and \(+2.48\) milli-loss, respectively
+(held-out RMSE: 2.48 milli-loss). Extrapolating five orders of magnitude in
+compute to Evo2-7B (6.48B parameters; 2.4T base-phase tokens), the 12L model
+predicts a loss of 0.981, compared with Evo2-7B's observed loss of 0.8434.
+This difference may reflect architectural and training differences, including
+Evo2-7B's 32L depth, 8k context, and multi-domain OpenGenome2 pretraining;
+overlap with GTDB is unknown. Appendix~C compares this model with additive
+Chinchilla scaling (Hoffmann et al., 2022).
 
 \begin{figure}[t]
     \centering
@@ -82,9 +99,28 @@ Fit strictly on our 30 small 12L CompleteP cells ($5.2\text{M}$--$26.1\text{M}\t
 \end{figure}
 
 \subsection{CompleteP Transfer and the 12L vs.\ 24L Depth Trade-Off}
-Before full-grid pretraining, a 10-step coordinate check across 6 models spanning $4.6\times$ width and $2\times$ depth verified exact forward/backward scaling contracts ($0.0$ max diff) and $\Theta(1)$ activation and logit norms (Appendix Table~\ref{tab:coordcheck}). At $250\text{M}$ tokens (Fig.~\ref{fig:scaling}, left and Appendix Table~\ref{tab:lr_sweeps}), CompleteP aligns optimal learning rates across 12L $5.2\text{M}$, 12L $26.1\text{M}$, and 24L $24.9\text{M}$ at \texttt{base\_lr=5e-3} ($\le 0.23$ milli-loss regret), beating tuned 12L SP ($26.1\text{M}$ at its best LR \texttt{1e-3}) by $-2.71$ milli-loss. At 2B tokens, 12L CompleteP reaches $1.1900$ validation NLL at $102.5\text{M}$, matching tuned 24L SP ($1.1897$ at $97.4\text{M}$) with half the layers.
+Before full-grid pretraining, a 10-step coordinate check across six models
+spanning a \(4.6\times\) width and \(2\times\) depth range verified exact
+forward and backward scaling contracts (maximum difference: 0.0) and
+\(\Theta(1)\) activation and logit norms (Appendix Table~6). At 250M tokens,
+CompleteP aligned learning rates across 12L models with 5.2M and 26.1M
+parameters and a 24L model with 24.9M parameters: all performed within
+0.23 milli-loss regret at a base learning rate of \(5\times10^{-3}\)
+(Fig.~1, left; Appendix Table~7). This was 2.71 milli-loss lower than tuned
+12L SP, whose best result came at a learning rate of \(10^{-3}\). At 2B tokens,
+12L CompleteP reaches a validation NLL of 1.1900 at 102.5M parameters, matching
+tuned 24L SP (1.1897 at 97.4M) with half as many layers.
 
-Comparing matched 12L and 24L CompleteP ladders at 2B tokens under an identical parameterization exposes a clear \textbf{depth trade-off} (Fig.~\ref{fig:depth} and Appendix Table~\ref{tab:completep_full}). Across parameter counts ($5\text{M}$--$100\text{M}$), 12L wins raw GTDB Test NLL by $3$--$7$ milli-loss ($1.1854$ vs.\ $1.1923$ at $100\text{M}$), whereas 24L consistently wins long-range $3\text{ kb}$ generation. Specifically, 24L w544 holds GC drift nearly flat from $0\to 3\text{ kb}$ ($0.0365\to 0.0370$, matching natural DNA's $0.036$), 24L w352 reaches our highest zero-shot regulatory correlation (\texttt{Kosuri} $\rho=+0.6656$), and 24L w704 achieves lower \texttt{Gen 2048} 3-mer JSD than 12L w1024 ($1.79$ vs.\ $2.46$ mbits).
+Comparing matched 12L and 24L CompleteP ladders at 2B tokens under an identical
+parameterization reveals a clear depth trade-off (Fig.~2; Appendix Table~9).
+Across parameter counts from 5M to 100M, 12L models achieve 3--7 milli-loss
+lower raw GTDB Test NLL (1.1854 vs.\ 1.1923 at 100M), whereas 24L models
+consistently perform better on long-range generation at 3 kb. Specifically,
+the 24L w544 model keeps GC drift nearly flat from 0 to 3 kb (0.0365 to
+0.0370), close to the natural DNA value of 0.036. The 24L w352 model achieves
+the highest zero-shot regulatory correlation (\(\rho = +0.6656\) on Kosuri),
+while 24L w704 has lower 3-mer JSD at generation length 2048 than 12L w1024
+(1.79 vs.\ 2.46 mbits).
 
 \begin{figure}[t]
     \centering
