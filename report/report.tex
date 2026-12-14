@@ -134,7 +134,27 @@ Across 18 12L checkpoints spanning $50\text{M}$--$2\text{B}$ tokens (Test NLL $1
 \begin{enumerate}
     \item \textbf{Regime 1: Early Saturation (\texttt{Syn/Stop}, basic grammar).} Avoiding premature stop codons inside genes is already solved at our smallest scale ($5.2\text{M}/50\text{M}$, AUROC $0.968$--$0.977$, $R^2=0.03$) and stays flat at $0.955$ on Evo2-7B.
     \item \textbf{Regime 2: Smooth Linear Scaling (\texttt{Syn/Mis12} and 1-bp frameshifts).} Distinguishing silent 3rd-base edits from amino-acid-changing edits climbs linearly with test loss ($0.432\to 0.521$, $R^2=0.972$, reaching $0.5202$ on 24L CompleteP w704) and continues up to $0.7129$ on Evo2-7B. Likewise, the per-base log-likelihood penalty for 1-base frameshift deletions scales linearly ($13.2\to 30.4$ milli-logp/base, $R^2=0.986$, reaching $34.3$ on 12L CompleteP w1024 and $35.6$ on 24L CompleteP w704) and climbs further to $43.9$ milli-logp/base on Evo2-7B.
-    \item \textbf{Regime 3: Sigmoid Emergence (\texttt{Kosuri} regulation and 3-bp deletions).} Ranking the expression strength of non-coding regulatory control sequences stays flat ($\rho\approx 0.33$--$0.41$) above Test NLL $\approx 1.23$, then rises sharply along a logistic curve ($R^2=0.919$ vs.\ linear $0.759$, midpoint $L_c=1.232$) to $+0.655$ ($+0.666$ on 24L CompleteP w352). Strikingly, Evo2-7B lands at $+0.658$, right on the upper asymptote predicted by our $5\text{M}$--$100\text{M}$ grid with zero additional gain despite $350$ milli-loss lower Test NLL. By contrast, the penalty for 3-base in-frame deletions stays near zero ($0.28$ milli-logp/base) at high loss, turns on along a sigmoid ($R^2=0.995$ vs.\ linear $0.896$, $L_c=1.209$) to $4.41$--$4.50$ milli-logp/base at $100\text{M}$, and then rises nearly $5\times$ to $21.6$ milli-logp/base on Evo2-7B. Codon-position NLL decomposition (Appendix Fig.~\ref{fig:lr_xfer}, right) reflects this shift: amino-acid-determining \texttt{Pos 2} loss drops $2.5\times$ faster than redundant wobble \texttt{Pos 3} (slope $1.99$ vs.\ $0.80$) across our grid and reaches $0.6003$ on Evo2-7B (with 3-bp periodicity FFT SNR climbing from $15.6$ to $56.1$), showing that stronger models progressively enforce amino-acid constraints beyond 3-base reading-frame grammar.
+    \item \textbf{Regime 3: Sigmoid Emergence (\texttt{Kosuri} regulation and 3-bp deletions).} As Test NLL falls below roughly 1.23, models become better at ranking the
+expression strength of non-coding regulatory sequences. Performance stays
+around \(\rho = 0.33\)--\(0.41\) at higher NLL, then rises sharply, following
+a logistic fit (\(R^2 = 0.919\), compared with \(0.759\) for a linear fit;
+midpoint \(L_c = 1.232\)), and approaches \(\rho = +0.655\)
+(\(+0.666\) for 24L CompleteP w352). Evo2-7B reaches \(\rho = +0.658\),
+close to the upper limit predicted by our 5M--100M model grid, despite having
+350 milli-loss lower Test NLL.
+
+The penalty for in-frame deletions of three bases shows a different pattern.
+It is nearly zero at higher NLL (0.28 milli-logp per base), then rises
+sigmoidally as NLL improves (\(R^2 = 0.995\), versus \(0.896\) for a linear
+fit; midpoint \(L_c = 1.209\)). The penalty reaches 4.41--4.50 milli-logp
+per base at 100M parameters, then increases nearly fivefold to 21.6 on
+Evo2-7B. Codon-position NLL decomposition (Appendix Fig.~7, right) is
+consistent with this change: across our grid, loss at amino-acid-determining
+position 2 falls 2.5 times faster than at redundant wobble position 3
+(slopes \(1.99\) vs.\ \(0.80\)). On Evo2-7B, position 2 loss reaches 0.6003,
+while the 3-bp periodicity FFT signal-to-noise ratio rises from 15.6 to 56.1.
+Together, these results suggest that stronger models capture amino-acid
+constraints beyond the basic three-base reading-frame pattern.
 \end{enumerate}
 
 \begin{figure}[t]
