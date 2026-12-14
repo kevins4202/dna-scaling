@@ -243,10 +243,10 @@ def fig04_depth_tradeoff():
 
     fig, axes = plt.subplots(2, 2, figsize=(10.2, 7.2))
     panels = [
-        ("test_nll", "GTDB Test Loss (NLL ↓)", "Test Loss: 12L Wins"),
-        ("kosuri", "Kosuri Expression (Spearman ρ ↑)", "Regulatory Scoring: Comparable"),
-        ("w6_gc", "W6 (2.5–3.0 kb) GC Drift ↓", "3.0 kb GC Drift: 24L Wins"),
-        ("gen2048_jsd", "Gen 2048 3-mer JSD (millibits ↓)", "Exposure Bias at 2 kb: 24L Lower at 100M"),
+        ("test_nll", "GTDB Test Loss (NLL ↓)", "Test Loss (12L Lower)"),
+        ("kosuri", "Kosuri Expression (Spearman ρ ↑)", "Regulatory Scoring (Comparable)"),
+        ("w6_gc", "W6 (2.5–3.0 kb) GC Drift ↓", "3.0 kb GC Drift (24L Lower)"),
+        ("gen2048_jsd", "Gen 2048 3-mer JSD (millibits ↓)", "Exposure Bias at 2 kb (24L Lower at 100M)"),
     ]
     for ax, (key, ylabel, title) in zip(axes.flat, panels):
         ax.plot([r["params"] for r in b12], [r[key] for r in b12], "-o", color="#1f77b4", lw=2.1, ms=6, label="12L CompleteP @ 2B")
