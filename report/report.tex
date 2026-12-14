@@ -33,58 +33,113 @@ Juan Ricardo \\
 \lhead{\small CIS 6200: Emerging Theory of LLMs \hfill Final Project Report}
 
 \begin{abstract}
-DNA language models (LMs) train with next-base cross-entropy on the 4-base alphabet $\{\text{A},\text{C},\text{G},\text{T}\}$, yet genomic design demands accuracy across mutation scoring, gene regulation, and multi-kilobase DNA generation. Across controlled 12- and 24-layer StripedHyena-2 grids on microbial genomes ($5.2\text{M}$--$102.5\text{M}$, $50\text{M}$--$2\text{B}$ tokens) plus an external $6.48\text{B}$ reference (Evo2-7B), we report four findings. (1) Validation loss near DNA's 4-base ceiling follows a 5-parameter Broken Power Law that extrapolates accurately to larger held-out widths. (2) CompleteP ($\alpha=1$) transfers one learning rate across width and depth on hybrid convolution-attention stacks, revealing that 24-layer models perform better on $3\text{ kb}$ DNA generation despite having higher test loss than 12-layer models. (3) Zero-shot biological tasks follow three scaling regimes against test loss: early saturation, smooth linear scaling, and sigmoid emergence, all holding at the $6.48\text{B}$ Evo2-7B scale. (4) Scaling width fails to stop $3\text{ kb}$ compositional drift due to exposure bias rather than context forgetting. Chunk-level Best-of-$N$ search and online GRPO reduce this drift without hurting held-out accuracy, whereas temperature sharpening and offline DPO degrade sequence realism.
+DNA language models (LMs) train with next-base cross-entropy on the 4-base alphabet $\{\text{A},\text{C},\text{G},\text{T}\}$, yet genomic design requires accuracy on mutation scoring, gene regulation, and multi-kilobase generation. Across 12- and 24-layer StripedHyena-2 grids on microbial genomes plus an external $6.48\text{B}$ reference (Evo2-7B), we report four findings. (1) Validation loss near DNA's 4-base ceiling follows a 5-parameter Broken Power Law extrapolating accurately to held-out widths. (2) CompleteP ($\alpha=1$) transfers one learning rate across width and depth on hybrid convolution-attention stacks, showing that 24-layer models perform better on $3\text{ kb}$ DNA generation despite higher test loss than 12-layer models. (3) Zero-shot biological tasks follow three scaling regimes against test loss: early saturation, smooth linear scaling, and sigmoid emergence, all holding at the $6.48\text{B}$ Evo2-7B scale. (4) Scaling width fails to stop $3\text{ kb}$ compositional drift due to exposure bias rather than context forgetting. Chunk-level Best-of-$N$ search and online GRPO reduce drift without hurting held-out accuracy, whereas temperature sharpening and offline DPO degrade realism.
 \end{abstract}
 
 \section{Introduction}
-Autoregressive DNA LMs~\citep{nguyen2024evo,brixi2026evo2} predict the next nucleotide base (\texttt{A/C/G/T}) under negative log-likelihood (NLL), yet generated sequences still drift from natural genomes over thousands of bases (kilobases, or kb)~\citep{tzanakakis2026limitations}. Four scaling questions remain open: (i) what scaling law governs validation loss on DNA's 4-base alphabet, (ii) how does depth-aware parameterization behave on hybrid convolution-attention stacks, (iii) does lower test NLL uniformly buy zero-shot biology, and (iv) what causes multi-kilobase drift and which inference-time or reinforcement learning (RL) interventions fix it?
+Standard text language model scaling intuitions do not transfer cleanly to autoregressive DNA models~\citep{nguyen2024evo,brixi2026evo2}. Frontier genomic LMs use hybrid convolution-attention stacks (StripedHyena-2) rather than pure Transformers, leaving depth-aware hyperparameter transfer untested. Moreover, lower next-base loss does not guarantee biological fidelity: generated DNA drifts from natural genomes over thousands of bases (kilobases, or kb)~\citep{tzanakakis2026limitations}, and black-box classifiers do not isolate why drift occurs or how to fix it.
 
-We train controlled 12-layer (12L) and 24-layer (24L) StripedHyena-2 models with CompleteP ($\alpha=1$)~\citep{dey2025completep} on microbial (prokaryotic) genomes from GTDB~\citep{parks2022gtdb}, where roughly $90\%$ of the sequence encodes proteins, and evaluate them on five white-box biological suites:
-\begin{enumerate}
-    \item \textbf{Broken Power Law scaling:} Fit on $5.2\text{M}$--$26.1\text{M}$ CompleteP models, a 5-parameter Broken Power Law~\citep{caballero2023broken} captures the transition below DNA's 4-base ceiling ($R^2=0.9934$) and predicts held-out $58\text{M}$ and $103\text{M}$ runs within $+2.48$ milli-loss.
-    \item \textbf{CompleteP on hybrid Hyena stacks:} CompleteP transfers one learning rate across $5\times$ width and $2\times$ depth, beats tuned 12L standard parameterization (SP), matches tuned 24L SP at half the depth, and reveals a 12L-NLL vs.\ 24L-synthesis trade-off.
-    \item \textbf{Three biological scaling regimes:} Zero-shot tasks follow early saturation (stop-codon syntax), smooth linear scaling (missense edits and 1-base frameshifts), and sigmoid emergence (regulatory control sequences and 3-base amino-acid deletions).
-    \item \textbf{Exposure-bias diagnosis and post-training:} A 5-prefix test isolates exposure bias over context forgetting at $2\text{ kb}$. Comparing decoding, Best-of-$N$, offline DPO~\citep{rafailov2023dpo}, and online GRPO~\citep{shao2024grpo} on a prompt-local reward separates effective fixes from failure modes.
-\end{enumerate}
+We train 12-layer (12L) and 24-layer (24L) StripedHyena-2 ladders on microbial (prokaryotic) genomes, alongside Evo2-7B ($6.48\text{B}$) as an external frontier reference. Using CompleteP ($\alpha=1$)~\citep{dey2025completep} to transfer one learning rate across width and depth, we evaluate every checkpoint on five white-box biological suites, including a 5-prefix causal test separating exposure bias from context forgetting, and compare decoding, Best-of-$N$, offline DPO~\citep{rafailov2023dpo}, and online GRPO~\citep{shao2024grpo} on $3\text{ kb}$ generation without degrading held-out accuracy.
 
 \section{Related Work}
-\textbf{Genomic LMs and evaluation.} Evo~\citep{nguyen2024evo} and Evo~2~\citep{brixi2026evo2} scale StripedHyena architectures on nucleotide sequences and evaluate zero-shot mutation scoring and \emph{E.\ coli} gene expression~\citep{kosuri2013composability}. \citet{tzanakakis2026limitations} measure long-range degradation using a convolutional classifier. Our initial frozen CNN detector showed nearly flat scale sensitivity across $5\text{M}$--$100\text{M}$ (AUROC $0.684$ vs.\ $0.685$), motivating our white-box structural metrics and causal prefix-intervention suite.
+\textbf{Genomic LMs and evaluation.} Evo~\citep{nguyen2024evo} and Evo~2~\citep{brixi2026evo2} scale StripedHyena on nucleotide sequences and evaluate zero-shot mutation scoring and \emph{E.\ coli} expression~\citep{kosuri2013composability}. \citet{tzanakakis2026limitations} study long-range degradation in generated DNA using a convolutional classifier to separate generated from natural sequences.
 
-\textbf{Scaling, parameterization, and alignment.} \citet{hoffmann2022chinchilla} fit additive text scaling laws, while \citet{caballero2023broken} introduce Broken Neural Scaling Laws for plateau transitions. CompleteP~\citep{dey2025completep} extends maximal update parameterization ($\mu$P)~\citep{yang2022mup} to depth-invariant transfer in Transformers. We extend CompleteP to hybrid convolution-attention models and defer a baseline comparison against width-only $\mu$P to Appendix~\ref{app:mup}. Finally, Best-of-$N$, DPO~\citep{rafailov2023dpo}, and verifier-driven GRPO~\citep{shao2024grpo} are standard LLM alignment tools. We test all three head-to-head on multi-kilobase DNA generation while auditing unrewarded biological suites for reward hacking and held-out degradation.
+\textbf{Scaling, parameterization, and post-training.} \citet{hoffmann2022chinchilla} fit additive compute-optimal scaling laws for text, while \citet{caballero2023broken} introduce Broken Neural Scaling Laws for plateau transitions. CompleteP~\citep{dey2025completep} enables width- and depth-invariant learning-rate transfer in deep Transformers. Best-of-$N$ search, DPO~\citep{rafailov2023dpo}, and online GRPO~\citep{shao2024grpo} are standard post-training tools for text LMs.
 
 \section{Experimental Setup}
-\textbf{Data and architecture.} We use GTDB v220 prokaryotes~\citep{parks2022gtdb} split disjointly by genome ($25{,}359$ train, $1{,}409$ val, $1{,}409$ test), with frozen taxonomically stratified (\texttt{kingdom, phylum}) $512$-genome validation and untouched $512$-genome test panels ($4{,}096$ windows of $4{,}096$ base pairs [bp], $16.8\text{M}$ tokens each, using byte-level \texttt{CharLevelTokenizer}). Every token budget is a literal prefix of one genome-shuffled training stream. All models use StripedHyena-2 in Savanna~\citep{brixi2026evo2} (Appendix Fig.~\ref{fig:arch}, left): per 12-layer block, 11 gated-convolution layers (7-bp SE, 128-bp MR, 4,096-bp modal LI), 1 FlashAttention-2 RoPE layer, Short-Hyena 7-bp MLPs, Pre-RMSNorm, and tied input/output embeddings. We scale 12L width $d\in\{224,320,384,448,512,768,1024\}$ ($5.2\text{M}$--$102.5\text{M}$, fixed head dim $32$ and group dim $16$) and 24L width $d\in\{160,256,352,544,704\}$ ($5.4\text{M}$--$97.4\text{M}$). All runs use AdamW ($\beta=(0.9,0.95)$, $\text{wd}=0.1$ on matrices/embeddings and $0$ on Hyena filters and norms), \texttt{bf16}, $32{,}768$ tok/step, 1\% warmup, pure cosine decay per budget $D\in\{50\text{M},100\text{M},250\text{M},500\text{M},1\text{B},2\text{B}\}$, and identical step-0 initialization per width (\texttt{seed=6200}). As an external frontier reference, we also evaluate released Evo2-7B base ($6.48\text{B}$ parameters, 32L, pretrained on $\approx 2.4\text{T}$ base-phase OpenGenome2 tokens with unknown GTDB overlap) across validation ($E=0.8434$) and all five biological suites.
 
-\textbf{CompleteP parameterization and SP references.} We parameterize all main scaling runs with \textbf{CompleteP ($\alpha=1$)} anchored at $(L_0,d_0)=(12,224)$ with depth multiplier $m_L=L/12$ and width multiplier $m_d=d/224$ (full specifications in Appendix Tables~\ref{tab:arch_hp}--\ref{tab:param_rules}). Hidden matrices and channelwise Hyena filter tensors both scale learning rate as $\text{base\_lr}/m_d$ (keeping a $1{:}1$ filter-to-matrix LR ratio), residual branches scale by $1/m_L$ via explicit forward hooks, hidden weights initialize with $1/\sqrt{m_d}$ scaling, and AdamW $\epsilon$ scales per parameter group. After a single $250\text{M}$-token LR sweep on the smallest model (12L w224, peaking at \texttt{base\_lr=5e-3}), we transfer \texttt{base\_lr=5e-3} zero-shot across 32 12L runs (a 30-cell $5.2\text{M}$--$26.1\text{M}\times 50\text{M}$--$2\text{B}$ grid plus held-out $57.8\text{M}$ and $102.5\text{M}$ at 2B) and 5 24L runs at 2B. For comparison, we also tune standard parameterization (SP) LR sweeps on 12L $26.1\text{M}@250\text{M}$ and 24L $97.4\text{M}@2\text{B}$ (both peaking at \texttt{1e-3}). Every CompleteP checkpoint passes strict reload verification at $0.0$ max window NLL diff.
+\textbf{Data.} We train and evaluate on bacterial and archaeal genomes from GTDB v220~\citep{parks2022gtdb}, where each genome is one organism's full DNA sequence (typically several million bases long). We split strictly by genome so no organism appears in more than one split ($25{,}359$ train, $1{,}409$ validation, $1{,}409$ test), and slice genomes into $4{,}096$-base chunks under a single-base tokenizer. For evaluation, we select $512$ validation and $512$ test genomes balanced across major organism groups and take $8$ fixed chunks per genome ($4{,}096$ chunks, $16.8\text{M}$ tokens per split).
 
-\textbf{White-box biological suites.} In microbial DNA, genes are read as non-overlapping 3-base words (\emph{codons}) encoding amino acids (protein building blocks). Because $4^3=64$ codons map to $20$ amino acids plus $3$ stop signals, the 3rd (\emph{wobble}) base is largely redundant while bases 1--2 determine the amino acid (Appendix Table~\ref{tab:bio_glossary} summarizes all biological terms). Zero-shot benchmarks span five held-out suites:
-(1) untouched $512$-genome GTDB Test NLL,
-(2) $256$ held-out genes ($2{,}816$ mutated sequences) where models score log-likelihood drops, measuring AUROC for \emph{silent vs.\ premature-stop edits} (\texttt{Syn/Stop}: edits keeping the same amino acid vs.\ inserting a stop word that truncates the gene) and \emph{silent vs.\ amino-acid-changing edits} (\texttt{Syn/Mis12}: redundant 3rd-base edits vs.\ base 1--2 edits that change the amino acid), mean post-deletion log-likelihood penalties for \emph{1-base frameshift deletions} (shifting the reading frame and scrambling every downstream word) and \emph{3-base in-frame deletions} (removing one full codon while preserving the reading frame), plus per-position NLL across coding regions (\emph{open reading frames}, or ORFs: \texttt{Pos 1,2,3}),
-(3) \emph{gene-expression regulation} (\texttt{Kosuri}, $n=11{,}696$, Spearman $\rho$~\citep{kosuri2013composability}), testing whether model log-likelihood ranks the experimentally measured protein output of short non-coding control sequences (\emph{promoter+RBS} regions that control gene activation in \emph{E.\ coli}),
-(4) \emph{free $3{,}072\text{ bp}$ generation} ($T=1.0$, $64$ held-out $512\text{ bp}$ prompts) scored across six $512\text{ bp}$ distance bins (W1--W6) for GC drift $|\text{GC}-\text{GC}_{\text{prompt}}|$ (deviation in the $\{\text{G},\text{C}\}$ base fraction, a species-level compositional signature), 3-mer Jensen--Shannon divergence (JSD, millibits), individual structural stats (coding-region/ORF fraction, 8-mer repeat density, homopolymer runs of $\ge 6$ identical bases, 4-mer Shannon entropy, zlib compression ratio), and a z-standardized 9-feature Structure Gap (verified on an adversarial GC-preserving tandem-repeat control where $|\Delta\text{GC}|=0$ while Structure Gap spikes $0.000\to 1.416$), and
-(5) a \emph{5-prefix causal intervention} generating \texttt{[2048:2560]} conditioned on real genomic prefixes of length $2048, 512, 128, 32$ (\texttt{Real 2048..32}) vs.\ the model's own generated $2{,}048\text{ bp}$ prefix (\texttt{Gen 2048}).
+\textbf{Architecture and training grid.} Our models use StripedHyena-2 in Savanna~\citep{brixi2026evo2} (Fig.~\ref{fig:arch_main}), with Pre-RMSNorm and tied embeddings. Table~\ref{tab:grid_summary} summarizes our 12L and 24L CompleteP grids alongside the external Evo2-7B frontier reference (exact widths and shared training hyperparameters in Appendix Table~\ref{tab:arch_hp}).
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.74\linewidth]{figures/00_stripedhyena2_arch.png}
+    \caption{StripedHyena-2 12-layer block architecture used in our models (repeated twice for 24L), replacing most self-attention layers and standard FFNs with multi-scale Hyena gated convolutions.}
+    \label{fig:arch_main}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Overview of model families evaluated in this study (full widths and optimizer hyperparameters in Appendix Tables~\ref{tab:arch_hp}--\ref{tab:param_rules}). $^\star$External checkpoint pretrained on OpenGenome2 with unknown GTDB overlap.}
+\label{tab:grid_summary}
+\scriptsize
+\setlength{\tabcolsep}{6.0pt}
+\begin{tabular}{lcll}
+\toprule
+Model Family & Depth & Parameters (Widths) & Token Budgets $D$ \\
+\midrule
+12L CompleteP ($\alpha=1$) & 12L & $5.2\text{M}$--$102.5\text{M}$ ($7$ widths) & $50\text{M}$--$2\text{B}$ ($32$ runs) \\
+24L CompleteP ($\alpha=1$) & 24L & $5.4\text{M}$--$97.4\text{M}$ ($5$ widths) & $2\text{B}$ ($5$ runs) \\
+Evo2-7B base$^\star$ & 32L & $6.48\text{B}$ ($d=4096$) & $\approx 2.4\text{T}$ base phase \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{CompleteP parameterization.} Tuning a separate learning rate for every width and depth is expensive across a scaling grid. We therefore use CompleteP ($\alpha=1$)~\citep{dey2025completep}, which rescales initial weights, residual branches, and per-layer learning rates relative to our smallest 12-layer model ($d_0=224$) so one base learning rate transfers across both width and depth. Because StripedHyena-2 replaces most attention layers with convolutions, we apply the same width-scaled learning rate to the Hyena convolution filters as to the hidden weight matrices (exact per-tensor rules in Appendix Table~\ref{tab:param_rules}). We sweep the learning rate once on the smallest model and reuse that single base learning rate (\texttt{5e-3}) across all 37 runs.
+
+\textbf{White-box biological benchmarks.} We evaluate every checkpoint zero-shot on five held-out suites (glossary of biological terms in Appendix Table~\ref{tab:bio_glossary}):
+\begin{enumerate}
+    \item \textbf{Held-out next-base loss (GTDB Test NLL).} Standard cross-entropy loss on our untouched $512$-genome test split ($4{,}096$ chunks of $4{,}096$ bases, $16.8\text{M}$ tokens).
+    \item \textbf{Coding mutation scoring ($256$ held-out genes, $10$ edits per gene, $2{,}560$ mutations).} In microbial DNA, genes are read as non-overlapping 3-base words (\emph{codons}) encoding amino acids: bases 1--2 determine the amino acid while base 3 (\emph{wobble}) is largely redundant. Scoring the log-likelihood drop of edits against each unmutated gene ($2{,}816$ total sequences, exact per-class counts in Appendix A), we measure AUROC separating harmless silent edits from premature stop words (\texttt{Syn/Stop}) or amino-acid changes (\texttt{Syn/Mis12}), the per-base penalty of 1-base frameshift deletions (scrambling all downstream codons) vs.\ 3-base in-frame deletions (removing one whole codon), and per-position coding loss (\texttt{Pos 1--3}).
+    \item \textbf{Gene-expression regulation (\texttt{Kosuri}, $11{,}696$ sequences).} Short non-coding regions upstream of a gene (\emph{promoters} and ribosome binding sites) act like control switches that set how much protein a cell produces~\citep{kosuri2013composability}. We measure the Spearman rank correlation ($\rho$) between a model's zero-shot sequence log-likelihood and experimentally measured protein output in \emph{E.\ coli}.
+    \item \textbf{Long-range $3\text{ kb}$ generation ($64$ held-out prompts).} Given a $512$-base real prompt, each model generates $3{,}072$ bases ($T=1.0$), evaluated across six $512$-base distance bins (W1--W6). We measure drift in $\{\text{G},\text{C}\}$ fraction (\texttt{GC drift}, a species-level compositional signature), 3-mer Jensen--Shannon divergence (JSD, millibits), repeated 8-base patterns (8-mer repeat density), runs of $\ge 6$ identical consecutive bases (homopolymer rate), 4-mer entropy, and a standardized 9-feature \texttt{Structure Gap} against natural DNA (metric controls in Appendix~\ref{app:controls}).
+    \item \textbf{5-prefix causal test ($64$ held-out prompts).} To separate context forgetting from autoregressive exposure bias when generating the \texttt{[2048:2560]} window, we compare 3-mer JSD conditioned on real genomic prefixes of length $2{,}048$, $512$, $128$, or $32$ (\texttt{Real 2048..32}) against conditioning on the model's own generated $2{,}048$-base prefix (\texttt{Gen 2048}).
+\end{enumerate}
 
 \section{Results}
 
 \subsection{Broken Power Law Scaling}
-Because DNA uses a 4-base alphabet ($\ln 4 \approx 1.386$, empirical low-compute plateau $L_{\text{hi}}\approx 1.28$), small-budget models sit near the entropy ceiling where width separation is compressed, and the loss gap between widths opens as token budget grows (Appendix Fig.~\ref{fig:arch}, right). We model validation loss with a 5-parameter Broken Power Law~\citep{caballero2023broken} anchored at Evo2-7B's validation floor $E=0.8434$:
+Because DNA uses a four-base alphabet, uniform prediction corresponds to a loss of
+\(\ln 4 \approx 1.386\) nats per base (the empirical low-compute plateau is
+\(L_{\mathrm{hi}} \approx 1.28\)). At low compute, models remain near this value,
+so differences between widths are small. The loss gap widens as the token budget
+grows (Appendix Fig.~\ref{fig:arch}). We model validation loss with a five-parameter
+Broken Power Law~\citep{caballero2023broken}, anchored at Evo2-7B's validation floor,
+\(E = 0.8434\):
 \begin{equation}
     \hat{L}(N, D) = E + (L_{\text{hi}} - E)\,\frac{u}{1 + u}, \qquad u = c_N N^{-\alpha} + c_D D^{-\beta}.
 \end{equation}
-Fit strictly on our 30 small 12L CompleteP cells ($5.2\text{M}$--$26.1\text{M}\times 50\text{M}$--$2\text{B}$) and evaluated out-of-sample on held-out $57.8\text{M}$ and $102.5\text{M}@2\text{B}$ (Fig.~\ref{fig:scaling}, right), the Broken Power Law fits the 30 training cells with RMSE $1.37$ milli-loss ($R^2=0.9934$, $L_{\text{hi}}=1.278$, $\alpha=0.335$, $\beta=0.597$) and predicts both held-out larger models within $+2.47$ and $+2.48$ milli-loss (held-out RMSE $2.48$ milli-loss). Extrapolated five orders of magnitude in compute to the external Evo2-7B reference ($6.48\text{B}$, $2.4\text{T}$ base-phase tokens), the 12L Broken Power Law predicts $0.981$ against Evo2-7B's observed $0.8434$ (where the residual reflects Evo2-7B's 32L depth, 8k context, and multi-domain OpenGenome2 pretraining with unknown GTDB overlap). A detailed comparison against additive Chinchilla scaling~\citep{hoffmann2022chinchilla} is deferred to Appendix~\ref{app:scaling}.
+Fit only on our 30 small 12L CompleteP cells (5.2M--26.1M parameters
+\(\times\) 50M--2B tokens, Fig.~\ref{fig:scaling}), the Broken Power Law achieves a training RMSE of
+1.37 milli-loss (\(R^2 = 0.9934\), \(L_{\mathrm{hi}} = 1.278\),
+\(\alpha = 0.335\), \(\beta = 0.597\)). It predicts the two held-out larger
+models with errors of \(+2.47\) and \(+2.48\) milli-loss, respectively
+(held-out RMSE: 2.48 milli-loss). Extrapolating five orders of magnitude in
+compute to Evo2-7B (6.48B parameters, 2.4T base-phase tokens), the 12L model
+predicts a loss of 0.981, compared with Evo2-7B's observed loss of 0.8434.
+This difference may reflect architectural and training differences, including
+Evo2-7B's 32L depth, 8k context, and multi-domain OpenGenome2 pretraining,
+with unknown overlap with GTDB. Appendix~\ref{app:scaling} compares this model with additive
+Chinchilla scaling~\citep{hoffmann2022chinchilla}.
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.485\linewidth]{figures/01_completep_lr_transfer_p1_p2.png}\hfill
-    \includegraphics[width=0.485\linewidth]{figures/07_completep_broken_law_only.png}
-    \caption{\textbf{Left:} CompleteP ($\alpha=1$) width and depth LR transfer at $250\text{M}$ tokens vs.\ 12L SP. A single base LR (\texttt{5e-3}) aligns across $5\times$ width and $2\times$ depth ($\le 0.23$ milli-loss regret) and beats tuned 12L SP by $-2.71$ milli-loss. \textbf{Right:} Strict 30-cell ($5\text{M}$--$26\text{M}$) CompleteP Broken Power Law compute frontier ($R^2=0.9934$, held-out $58\text{M}, 103\text{M}$ RMSE $2.48$ milli-loss in inset) extrapolated to the external Evo2-7B frontier reference ($6.48\text{B}, 2.4\text{T}$: predicted $0.981$ vs.\ observed $0.843$).}
+    \includegraphics[width=0.62\linewidth]{figures/07_completep_broken_law_only.png}
+    \caption{Strict 30-cell ($5\text{M}$--$26\text{M}$) CompleteP Broken Power Law compute frontier ($R^2=0.9934$, held-out $58\text{M}, 103\text{M}$ RMSE $2.48$ milli-loss in inset) extrapolated to the external Evo2-7B frontier reference ($6.48\text{B}, 2.4\text{T}$: predicted $0.981$ vs.\ observed $0.843$).}
     \label{fig:scaling}
 \end{figure}
 
 \subsection{CompleteP Transfer and the 12L vs.\ 24L Depth Trade-Off}
-Before full-grid pretraining, a 10-step coordinate check across 6 models spanning $4.6\times$ width and $2\times$ depth verified exact forward/backward scaling contracts ($0.0$ max diff) and $\Theta(1)$ activation and logit norms (Appendix Table~\ref{tab:coordcheck}). At $250\text{M}$ tokens (Fig.~\ref{fig:scaling}, left and Appendix Table~\ref{tab:lr_sweeps}), CompleteP aligns optimal learning rates across 12L $5.2\text{M}$, 12L $26.1\text{M}$, and 24L $24.9\text{M}$ at \texttt{base\_lr=5e-3} ($\le 0.23$ milli-loss regret), beating tuned 12L SP ($26.1\text{M}$ at its best LR \texttt{1e-3}) by $-2.71$ milli-loss. At 2B tokens, 12L CompleteP reaches $1.1900$ validation NLL at $102.5\text{M}$, matching tuned 24L SP ($1.1897$ at $97.4\text{M}$) with half the layers.
+Before full-grid pretraining, a 10-step coordinate check across six models
+spanning a \(4.6\times\) width and \(2\times\) depth range verified exact
+forward and backward scaling contracts (maximum difference: 0.0) and
+\(\Theta(1)\) activation and logit norms (Appendix Table~\ref{tab:coordcheck}). At 250M tokens,
+CompleteP aligned learning rates across 12L models with 5.2M and 26.1M
+parameters and a 24L model with 24.9M parameters: all performed within
+0.23 milli-loss regret at a base learning rate of \(5\times10^{-3}\)
+(Appendix Fig.~\ref{fig:lr_transfer_app} and Table~\ref{tab:lr_sweeps}), enabling zero-shot transfer across all 37 runs without re-tuning (comparisons against standard parameterization and width-only $\mu$P appear in Appendices~\ref{app:coord} and~\ref{app:mup}).
 
-Comparing matched 12L and 24L CompleteP ladders at 2B tokens under an identical parameterization exposes a clear \textbf{depth trade-off} (Fig.~\ref{fig:depth} and Appendix Table~\ref{tab:completep_full}). Across parameter counts ($5\text{M}$--$100\text{M}$), 12L achieves lower raw GTDB Test NLL by $3$--$7$ milli-loss ($1.1854$ vs.\ $1.1923$ at $100\text{M}$), whereas 24L consistently performs better on long-range $3\text{ kb}$ DNA generation. Specifically, 24L w544 holds GC drift nearly flat from $0\to 3\text{ kb}$ ($0.0365\to 0.0370$, matching natural DNA's $0.036$), 24L w352 reaches our highest zero-shot regulatory correlation (\texttt{Kosuri} $\rho=+0.6656$), and 24L w704 achieves lower \texttt{Gen 2048} 3-mer JSD than 12L w1024 ($1.79$ vs.\ $2.46$ mbits).
+Comparing matched 12L and 24L CompleteP ladders at 2B tokens under an identical
+parameterization reveals a clear depth trade-off (Fig.~\ref{fig:depth} and Appendix Table~\ref{tab:completep_full}).
+Across parameter counts from 5M to 100M, 12L models achieve 3--7 milli-loss
+lower raw GTDB Test NLL (1.1854 vs.\ 1.1923 at 100M), whereas 24L models
+consistently perform better on long-range generation at 3 kb. Specifically,
+the 24L w544 model keeps GC drift nearly flat from 0 to 3 kb (0.0365 to
+0.0370), close to the natural DNA value of 0.036. The 24L w352 model achieves
+the highest zero-shot regulatory correlation (\(\rho = +0.6656\) on Kosuri),
+while 24L w704 has lower 3-mer JSD at generation length 2048 than 12L w1024
+(1.79 vs.\ 2.46 mbits).
 
 \begin{figure}[t]
     \centering
@@ -98,7 +153,27 @@ Across 18 12L checkpoints spanning $50\text{M}$--$2\text{B}$ tokens (Test NLL $1
 \begin{enumerate}
     \item \textbf{Regime 1: Early Saturation (\texttt{Syn/Stop}, basic grammar).} Avoiding premature stop codons inside genes is already solved at our smallest scale ($5.2\text{M}/50\text{M}$, AUROC $0.968$--$0.977$, $R^2=0.03$) and stays flat at $0.955$ on Evo2-7B.
     \item \textbf{Regime 2: Smooth Linear Scaling (\texttt{Syn/Mis12} and 1-bp frameshifts).} Distinguishing silent 3rd-base edits from amino-acid-changing edits climbs linearly with test loss ($0.432\to 0.521$, $R^2=0.972$, reaching $0.5202$ on 24L CompleteP w704) and continues up to $0.7129$ on Evo2-7B. Likewise, the per-base log-likelihood penalty for 1-base frameshift deletions scales linearly ($13.2\to 30.4$ milli-logp/base, $R^2=0.986$, reaching $34.3$ on 12L CompleteP w1024 and $35.6$ on 24L CompleteP w704) and climbs further to $43.9$ milli-logp/base on Evo2-7B.
-    \item \textbf{Regime 3: Sigmoid Emergence (\texttt{Kosuri} regulation and 3-bp deletions).} Ranking the expression strength of non-coding regulatory control sequences stays flat ($\rho\approx 0.33$--$0.41$) above Test NLL $\approx 1.23$, then rises sharply along a logistic curve ($R^2=0.919$ vs.\ linear $0.759$, midpoint $L_c=1.232$) to $+0.655$ ($+0.666$ on 24L CompleteP w352). Strikingly, Evo2-7B lands at $+0.658$, right on the upper asymptote predicted by our $5\text{M}$--$100\text{M}$ grid with zero additional gain despite $350$ milli-loss lower Test NLL. By contrast, the penalty for 3-base in-frame deletions stays near zero ($0.28$ milli-logp/base) at high loss, turns on along a sigmoid ($R^2=0.995$ vs.\ linear $0.896$, $L_c=1.209$) to $4.41$--$4.50$ milli-logp/base at $100\text{M}$, and then rises nearly $5\times$ to $21.6$ milli-logp/base on Evo2-7B. Codon-position NLL decomposition (Appendix Fig.~\ref{fig:lr_xfer}, right) reflects this shift: amino-acid-determining \texttt{Pos 2} loss drops $2.5\times$ faster than redundant wobble \texttt{Pos 3} (slope $1.99$ vs.\ $0.80$) across our grid and reaches $0.6003$ on Evo2-7B (with 3-bp periodicity FFT SNR climbing from $15.6$ to $56.1$), showing that stronger models progressively enforce amino-acid constraints beyond 3-base reading-frame grammar.
+    \item \textbf{Regime 3: Sigmoid Emergence (\texttt{Kosuri} regulation and 3-bp deletions).} As Test NLL falls below roughly 1.23, models become better at ranking the
+expression strength of non-coding regulatory sequences. Performance stays
+around \(\rho = 0.33\)--\(0.41\) at higher NLL, then rises sharply, following
+a logistic fit (\(R^2 = 0.919\), compared with \(0.759\) for a linear fit,
+midpoint \(L_c = 1.232\)), and approaches \(\rho = +0.655\)
+(\(+0.666\) for 24L CompleteP w352). Evo2-7B reaches \(\rho = +0.658\),
+close to the upper limit predicted by our 5M--100M model grid, despite having
+350 milli-loss lower Test NLL.
+
+The penalty for in-frame deletions of three bases shows a different pattern.
+It is nearly zero at higher NLL (0.28 milli-logp per base), then rises
+sigmoidally as NLL improves (\(R^2 = 0.995\), versus \(0.896\) for a linear
+fit, midpoint \(L_c = 1.209\)). The penalty reaches 4.41--4.50 milli-logp
+per base at 100M parameters, then increases nearly fivefold to 21.6 on
+Evo2-7B. Codon-position NLL decomposition (Appendix Fig.~\ref{fig:lr_xfer}, right) is
+consistent with this change: across our grid, loss at amino-acid-determining
+position 2 falls 2.5 times faster than at redundant wobble position 3
+(slopes \(1.99\) vs.\ \(0.80\)). On Evo2-7B, position 2 loss reaches 0.6003,
+while the 3-bp periodicity FFT signal-to-noise ratio rises from 15.6 to 56.1.
+Together, these results suggest that stronger models capture amino-acid
+constraints beyond the basic three-base reading-frame pattern.
 \end{enumerate}
 
 \begin{figure}[t]
@@ -109,7 +184,24 @@ Across 18 12L checkpoints spanning $50\text{M}$--$2\text{B}$ tokens (Test NLL $1
 \end{figure}
 
 \subsection{Long-Range Exposure Bias and Post-Training Interventions}
-Widening 12L CompleteP by $20\times$ fails to stop $0\to 3.0\text{ kb}$ compositional drift (Fig.~\ref{fig:exposure}, left): \texttt{W6} GC drift on 12L CompleteP $102.5\text{M}$ ($0.0541$) remains well above natural DNA ($0.036$), and even Evo2-7B drifts from $0.0394$ (\texttt{W1}) to $0.0801$ (\texttt{W4}) and $0.0683$ (\texttt{W6}), likely compounded by its multi-domain OpenGenome2 training mix. Our 5-prefix causal intervention at \texttt{[2048:2560]} (Fig.~\ref{fig:exposure}, right) separates context forgetting from exposure bias. Conditioned on real DNA (\texttt{Real 2048}), 3-mer JSD stays near-natural across every scale ($0.88$--$1.01$ mbits on 12L CompleteP and $0.83$ mbits on Evo2-7B), whereas conditioning on the model's own generated prefix (\texttt{Gen 2048}) triggers a sharp jump across all models: $1.3\times$--$2.8\times$ on 12L CompleteP (reaching $0.89\to 2.46$ mbits at $102.5\text{M}$, worse than giving only $32\text{ bp}$ of real context) and still $1.8\times$ ($0.83\to 1.46$ mbits) on Evo2-7B.
+Increasing 12L CompleteP width by \(20\times\) does not eliminate compositional
+drift over the \(0\to 3.0\text{ kb}\) generation distance
+(Fig.~\ref{fig:exposure}, left). At 102.5M parameters, \texttt{W6} still has a
+GC drift of \(0.0541\), above the natural-DNA value of \(0.036\). Evo2-7B also
+shows substantial variation across windows: its drift is \(0.0394\) for
+\texttt{W1}, \(0.0801\) for \texttt{W4}, and \(0.0683\) for \texttt{W6}, and its
+multi-domain OpenGenome2 training mix may contribute to this pattern.
+
+A five-prefix causal intervention at \texttt{[2048:2560]} helps distinguish
+context forgetting from exposure bias (Fig.~\ref{fig:exposure}, right). When
+conditioned on real DNA (\texttt{Real 2048}), 3-mer JSD remains close to
+natural levels across model scales: \(0.88\)--\(1.01\) mbits for 12L
+CompleteP and \(0.83\) mbits for Evo2-7B. In contrast, conditioning on each
+model's own generated prefix (\texttt{Gen 2048}) sharply increases JSD across
+all models. The increase is \(1.3\times\)--\(2.8\times\) for 12L CompleteP,
+reaching \(0.89\to 2.46\) mbits at 102.5M, worse than when given only
+\(32\text{ bp}\) of real context. For Evo2-7B, JSD increases \(1.8\times\),
+from \(0.83\) to \(1.46\) mbits.
 
 \begin{figure}[t]
     \centering
@@ -123,11 +215,34 @@ To directly target exposure bias on 12L CompleteP $102.5\text{M}$, we build a ze
 \begin{equation}
     R_{\text{full}}(y\mid x) = -\frac{1}{M}\sum_{m=1}^{M}\Big[10\big|\text{GC}(y^{(m)})-\text{GC}(x)\big| + 10\,\text{JSD}_3(y^{(m)}, x) + 20\big(\text{rep}_m^+ + \text{homo}_m^+\big)\Big],
 \end{equation}
-where repeat and homopolymer excess penalties activate only above train-split 95th-percentile ceilings ($0.0812$ for 8-mer repeats, $0.0469$ for $\ge 6\text{ bp}$ homopolymers). We also test a GC-only proxy $R_{\text{gc}}$ to probe reward hacking. Against base sampling ($T=1.0$), we compare four intervention families:
-(i) \emph{tail trimming} ($T=0.90$, nucleus $\text{top\_p}=0.95$),
-(ii) \emph{inference-time search} via sequence Best-of-$N$ ($N\in\{1,2,4,8\}$) and autoregressive chunk-level Best-of-4 (selecting the highest-$R_{\text{full}}$ $512\text{ bp}$ chunk at each step before appending it to the prefix),
-(iii) \emph{offline DPO} ($256$ preference pairs from $512$ on-policy $1{,}536\text{ bp}$ rollouts, $\beta=0.05$, 3 epochs, CompleteP base LR $3\times 10^{-5}$, trained under $R_{\text{gc}}$ and $R_{\text{full}}$), and
-(iv) \emph{online clipped GRPO} ($12$ iterations $\times 8$ prompts $\times 4$ rollouts of $1{,}024\text{ bp}$, 48 gradient steps, Schulman KL $\beta_{\text{KL}}=0.1$, clip $\epsilon=0.2$, CompleteP base LR $2\times 10^{-5}$, final $\text{KL}=1.4\times 10^{-4}$/tok). All methods are audited on held-out Test NLL, mutation and regulatory suites (to check for held-out degradation), 5-prefix 3-mer JSD, and unrewarded structural metrics (Table~\ref{tab:posttrain}, Appendix Table~\ref{tab:posttrain_hp}, Figs.~\ref{fig:bon}--\ref{fig:posttrain_4panel}).
+The repeat and homopolymer penalties apply only when a generated chunk exceeds
+the corresponding train-split 95th-percentile threshold: \(0.0812\) for 8-mer
+repeats and \(0.0469\) for homopolymers of at least \(6\text{ bp}\). We also
+evaluate a GC-only proxy reward, \(R_{\text{gc}}\), to test whether optimizing
+only GC composition leads to reward hacking.
+
+We compare four intervention families against base sampling (\(T=1.0\)):
+(i) \emph{tail trimming}, using \(T=0.90\) and nucleus sampling with
+\(\text{top\_p}=0.95\),
+(ii) \emph{inference-time search}, using sequence-level Best-of-\(N\)
+(\(N\in\{1,2,4,8\}\)) and autoregressive chunk-level Best-of-4, which selects
+the \(512\text{ bp}\) chunk with the highest \(R_{\text{full}}\) at each step
+and appends it to the prefix,
+(iii) \emph{offline DPO}, trained with both \(R_{\text{gc}}\) and
+\(R_{\text{full}}\) using \(256\) preference pairs drawn from \(512\)
+on-policy rollouts of \(1{,}536\text{ bp}\), \(\beta=0.05\), three epochs,
+and a CompleteP base learning rate of \(3\times10^{-5}\), and
+(iv) \emph{online clipped GRPO}, run for 12 iterations with 8 prompts and
+4 rollouts of \(1{,}024\text{ bp}\) per prompt per iteration, for 48 gradient
+steps total, using Schulman KL \(\beta_{\text{KL}}=0.1\), clip
+\(\epsilon=0.2\), a CompleteP base learning rate of \(2\times10^{-5}\), and
+a final KL of \(1.4\times10^{-4}\) per token.
+
+We evaluate every method on held-out Test NLL, mutation and regulatory suites
+(to check for held-out degradation), 3-mer JSD across five prefixes, and structural
+metrics that are not included in the reward (Table~\ref{tab:posttrain},
+Appendix Table~\ref{tab:posttrain_hp}, and
+Figs.~\ref{fig:bon}--\ref{fig:posttrain_4panel}).
 
 \begin{table}[t]
 \centering
@@ -160,15 +275,18 @@ Table~\ref{tab:posttrain} shows four results:
 \end{enumerate}
 
 \section{Discussion}
-For scaling prokaryotic DNA LMs, four practical takeaways follow. First, a 5-parameter Broken Power Law accurately captures validation loss near the 4-base ceiling and extrapolates reliably across width. Second, CompleteP ($\alpha=1$) enables zero-shot width and depth transfer on hybrid Hyena stacks and clarifies that shallower 12L models achieve lower test NLL while deeper 24L models perform better on $3\text{ kb}$ DNA generation. Third, compute budgeting should account for capability thresholds, such as clearing Test NLL $\approx 1.23$ for regulatory scoring and $\approx 1.21$ for 3-base amino-acid deletion sensitivity. Fourth, multi-kilobase exposure bias responds to depth (24L), chunk-level verifier search, and KL-regularized online GRPO, whereas temperature sharpening and small-dataset offline DPO degrade sequence realism.
 
-\textbf{Limitations and future work.} Pretraining runs are single-seed (with evaluation uncertainty controlled across 512 held-out genomes), all controlled pretraining runs are sub-billion scale ($5\text{M}$--$103\text{M}$) on gene-dense microbial (prokaryotic) genomes complemented by one external $6.48\text{B}$ frontier reference (Evo2-7B), and our online GRPO horizon was kept conservative at 48 steps. Scaling online GRPO to longer horizons, composing it with chunk-level Best-of-$N$, and testing whether the same three regimes hold on repeat-rich non-coding DNA in higher organisms (eukaryotes) are natural next steps.
+\textbf{Next-base loss is an incomplete proxy for DNA language models.} Two of our results show that optimizing held-out cross-entropy alone can mislead model selection and compute budgeting. First, depth affects loss and long-range generation in opposite directions: under the same CompleteP scaling rules, 12-layer models achieve lower test loss across all parameter counts, yet 24-layer models maintain far tighter base composition and lower 3-mer divergence over $3\text{ kb}$. Second, downstream biological tasks do not improve uniformly as test loss drops. Some tasks saturate immediately (\texttt{Syn/Stop}), others scale steadily (\texttt{Syn/Mis12} and 1-base frameshifts), and others emerge sharply only after crossing a loss threshold (\texttt{Kosuri} near $1.23$ and 3-base deletions near $1.21$). Notably, \texttt{Kosuri} hits its ceiling by $100\text{M}$ parameters: scaling $60\times$ larger to Evo2-7B lowers test loss dramatically without improving zero-shot expression ranking.
+
+\textbf{Fixing long-range drift requires targeting exposure bias directly.} Scaling model width $20\times$ in our 12-layer grid fails to stop $3\text{ kb}$ compositional drift, and both GC drift and self-conditioning 3-mer spikes persist even in Evo2-7B. Because the root cause is the model feeding on its own earlier errors rather than forgetting the prompt, standard decoding tricks like temperature sharpening ($T=0.90$) backfire by amplifying repetition loops, and small-batch offline DPO overfits noisy 3-mer pairs. By contrast, deeper architectures (24L), chunk-level Best-of-$N$ search that filters drifting blocks before they enter the prefix, and KL-regularized online GRPO address self-conditioning directly without hurting held-out loss or biological accuracy.
+
+\textbf{Limitations and future work.} Our pretraining runs use a single random seed (with evaluation averaged across 512 held-out genomes), and our trained models are sub-billion scale ($5\text{M}$--$103\text{M}$) on gene-dense microbial genomes where roughly $90\%$ of the sequence encodes proteins. Our frontier reference (Evo2-7B) comes from an external multi-domain pretraining corpus (OpenGenome2) whose overlap with our test genomes is unknown, and our online GRPO run used a short $48$-step horizon. Natural next steps are extending online GRPO to longer horizons, combining GRPO with chunk-level Best-of-$N$ search, and testing whether these scaling regimes hold on repeat-rich, mostly non-coding genomes from plants and animals (eukaryotes).
 
 \section*{AI Use Statement}
 We used AI coding assistants (Antigravity / Claude / Codex) to write training and evaluation harnesses around the unmodified Savanna codebase, automate verification checks (checkpoint reload replay, coordinate checks, manifest hashing), generate Matplotlib figures, and tighten LaTeX prose. All hypotheses, experimental protocols, reward designs, and conclusions were directed and verified by the authors against raw JSON outputs.
 
 \section*{What We Learned}
-Three lessons stood out. First, \textbf{parameterization and depth interact with downstream capabilities}: putting 12L and 24L models under a unified CompleteP parameterization showed that test NLL and $3\text{ kb}$ generation favor different depths. Second, \textbf{metrics need adversarial controls}: our initial CNN detector lacked scale sensitivity, GC composition alone is blind to tandem repeats, and separating 1-base from 3-base deletion penalties revealed distinct linear and sigmoid scaling laws that a pooled binary metric would confound. Third, \textbf{direct post-training tests separate real fixes from failure modes}: testing $T=0.90$, Best-of-$N$, DPO, and GRPO head-to-head showed that offline DPO overfits noisy 3-mer pairs while chunk-level verifier search breaks self-conditioning directly. For a workshop submission, we would appreciate guidance on extending online GRPO to longer horizons and adding non-coding eukaryotic controls.
+Working on DNA language models taught us several broader lessons about empirical ML research. We learned that cheap verification upfront prevents wasted compute at scale. Writing automated sanity checks before launching full grids, such as strict genome-level splits, 10-step activation coordinate checks, and exact checkpoint reload tests, caught subtle implementation and optimization issues early that would otherwise have silently distorted our scaling curves. We also learned that text-LM defaults do not transfer blindly to new modalities. On a 4-base genomic alphabet, familiar tools like standard scaling fits, black-box realism classifiers, and temperature sharpening behaved very differently than in natural language, forcing us to build domain-specific controls and interpretable white-box checks. Finally, we learned to diagnose a failure mode before trying to fix it, since building a targeted causal test to isolate why long-range generations degraded gave us a much clearer lens for choosing and debugging post-training interventions than trial-and-error tuning alone. For a workshop submission, we would appreciate guidance on what other tests or ablations we need, as well as whether our project scope and ideas are clearly defined and articulated.
 
 \bibliography{report}
 \bibliographystyle{iclr2027_conference}
@@ -177,7 +295,7 @@ Three lessons stood out. First, \textbf{parameterization and depth interact with
 \appendix
 \section{Biological-to-ML Glossary and Hyperparameters}
 
-Table~\ref{tab:bio_glossary} translates domain terms used in the paper into plain language-modeling equivalents. Table~\ref{tab:arch_hp} lists all StripedHyena-2 model geometries and shared pretraining hyperparameters. Table~\ref{tab:param_rules} specifies the exact per-tensor CompleteP ($\alpha=1$) scaling rules alongside SP and width-only $\mu$P. Table~\ref{tab:posttrain_hp} summarizes all decoding, Best-of-$N$, DPO, and GRPO hyperparameters.
+Table~\ref{tab:bio_glossary} translates domain terms used in the paper into plain language-modeling equivalents. For our coding mutation suite ($256$ held-out genes), each gene is paired with $10$ synthetic mutations ($2$ silent pos-3, $2$ missense pos-3, $2$ missense pos-1/2, $2$ premature stop, $1$ 3-bp in-frame deletion, and $1$ 1-bp frameshift deletion) plus its unmutated baseline, giving $2{,}560$ mutations and $2{,}816$ total scored sequences. Table~\ref{tab:arch_hp} lists all StripedHyena-2 model geometries and shared pretraining hyperparameters. Table~\ref{tab:param_rules} specifies the exact per-tensor CompleteP ($\alpha=1$) scaling rules alongside SP and width-only $\mu$P. Table~\ref{tab:posttrain_hp} summarizes all decoding, Best-of-$N$, DPO, and GRPO hyperparameters.
 
 \begin{table}[ht]
 \centering
@@ -278,8 +396,16 @@ Stage 3 & Online GRPO ($R_{\text{full}}$) & $12$ iters $\times 8$ prompts $\time
 \end{table}
 
 \section{CompleteP Coordinate Check and LR-Transfer Sweeps}
+\label{app:coord}
 
-Before pretraining any full-budget CompleteP model, we verified activation and gradient stability over 10 training steps across a $4.6\times$ width span and $2\times$ depth span (Table~\ref{tab:coordcheck}). All six models pass all four forward/backward contract checks at $0.0$ max discrepancy and maintain $\Theta(1)$ step-0 and step-1 hidden-state and logit RMS. Table~\ref{tab:lr_sweeps} gives the exact $250\text{M}$-token LR-transfer validation NLL values plotted in Fig.~\ref{fig:scaling} (left), showing aligned optima at \texttt{base\_lr=5e-3} ($\le 0.23$ milli-loss regret across 12L w224, 12L w512, and 24L w352) while 12L SP shifts left and trails by $+2.71$ milli-loss even at its best LR \texttt{1e-3}.
+Before pretraining any full-budget CompleteP model, we verified activation and gradient stability over 10 training steps across a $4.6\times$ width span and $2\times$ depth span (Table~\ref{tab:coordcheck}). All six models pass all four forward/backward contract checks at $0.0$ max discrepancy and maintain $\Theta(1)$ step-0 and step-1 hidden-state and logit RMS. Fig.~\ref{fig:lr_transfer_app} and Table~\ref{tab:lr_sweeps} give the $250\text{M}$-token LR-transfer validation NLL sweeps, showing aligned optima at \texttt{base\_lr=5e-3} ($\le 0.23$ milli-loss regret across 12L w224, 12L w512, and 24L w352) while 12L SP shifts left and trails by $+2.71$ milli-loss even at its best LR \texttt{1e-3}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.58\linewidth]{figures/01_completep_lr_transfer_p1_p2.png}
+    \caption{CompleteP ($\alpha=1$) width and depth learning-rate transfer at $250\text{M}$ tokens vs.\ 12L SP. A single base LR (\texttt{5e-3}) aligns across $5\times$ width and $2\times$ depth ($\le 0.23$ milli-loss regret) and beats tuned 12L SP by $-2.71$ milli-loss.}
+    \label{fig:lr_transfer_app}
+\end{figure}
 
 \begin{table}[ht]
 \centering
@@ -357,7 +483,7 @@ Table~\ref{tab:completep_full} reports full white-box benchmark results across a
 
 \begin{table}[ht]
 \centering
-\caption{CompleteP + Bucket-1 (\texttt{base\_lr=5e-3}, @ 2B) full white-box benchmarks across all 7 12L and 5 24L models ($0.0$ strict reload diff on every checkpoint), plus the external Evo2-7B frontier reference ($^\star$32L, $\approx 2.4\text{T}$ OpenGenome2 base-phase tokens, unknown GTDB overlap). Bold marks best within our controlled CompleteP grid.}
+\caption{CompleteP + Bucket-1 (\texttt{base\_lr=5e-3}, @ 2B) full white-box benchmarks across all 7 12L and 5 24L models ($0.0$ strict reload diff on every checkpoint), plus the external Evo2-7B frontier reference ($^\star$32L, $\approx 2.4\text{T}$ OpenGenome2 base-phase tokens, unknown GTDB overlap). Bold marks best within our 12L/24L CompleteP grid.}
 \label{tab:completep_full}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
@@ -409,6 +535,7 @@ Model & Params & Val$\downarrow$ & Test$\downarrow$ & Stop & Mis12$\uparrow$ & P
 \end{table}
 
 \section{Adversarial Metric Controls, Secondary Regulatory Assays, and Supporting Figures}
+\label{app:controls}
 
 \textbf{Adversarial controls.} (1) \emph{Frozen CNN detector:} following \citet{tzanakakis2026limitations}, we initially audited generated realism with a frozen convolutional classifier, which showed flat scale sensitivity between 12L $5.2\text{M}$ and $102.5\text{M}$ (AUROC $0.684$ vs.\ $0.685$), motivating our white-box structural suite. (2) \emph{GC-preserving tandem-repeat control:} injecting a composition-preserving $16\text{ bp}$ tandem repeat into natural windows keeps exact A/C/G/T counts identical ($|\Delta\text{GC}|=0.000$), yet raises 8-mer repeat density $0.033\to 0.188$ (z-gap $5.75$), zlib ratio z-gap to $2.74$, ORF fraction z-gap to $1.67$, and overall 9-feature Structure Gap from $0.000\to 1.416$, verifying that our Structure Gap catches repeat collapse even when GC drift is identically zero.
 
@@ -438,9 +565,8 @@ Model & Params & Val$\downarrow$ & Test$\downarrow$ & Stop & Mis12$\uparrow$ & P
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.52\linewidth]{figures/00_stripedhyena2_arch.png}\hfill
-    \includegraphics[width=0.45\linewidth]{figures/01_val_loss_vs_tokens.png}
-    \caption{\textbf{Left:} 12-layer StripedHyena-2 architecture and Transformer replacements. \textbf{Right:} 42 pure-cosine 12L validation loss curves ($5.2\text{M}$--$102.5\text{M}\times 50\text{M}$--$2\text{B}$) illustrating how the width gap opens $8.6\times$ ($3.2\to 27.6$ milli-loss) away from the 4-base ceiling.}
+    \includegraphics[width=0.62\linewidth]{figures/01_val_loss_vs_tokens.png}
+    \caption{42 pure-cosine 12L validation loss curves ($5.2\text{M}$--$102.5\text{M}\times 50\text{M}$--$2\text{B}$) illustrating how the width gap opens $8.6\times$ ($3.2\to 27.6$ milli-loss) away from the 4-base ceiling.}
     \label{fig:arch}
 \end{figure}
 
