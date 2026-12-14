@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REP = ROOT / "reports"
 ARCH = REP / "archive"
-OUT = ROOT / "poster_and_paper/figures/paper_additions"
+OUT = ROOT / "report/figures"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",

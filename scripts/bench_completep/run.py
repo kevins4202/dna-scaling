@@ -229,8 +229,10 @@ def main() -> None:
     b3 = bio.run_periodicity(engine, dest, mh)
     print(f"START {model_id} b4a_gtdb_test_nll", flush=True)
     b4a = bio.run_gtdb_test_nll(engine, dest, mh)
-    print(f"START {model_id} b4b_generation_structure", flush=True)
-    b4b = bio.run_generation_structure(engine, dest, mh)
+    b4b = None
+    if item.get("run_generation_structure", True):
+        print(f"START {model_id} b4b_generation_structure", flush=True)
+        b4b = bio.run_generation_structure(engine, dest, mh)
     print(f"START {model_id} b1_regulatory", flush=True)
     b1 = d24.run_regulatory_scoring(engine, dest, mh, model_id, run)
 
@@ -257,15 +259,20 @@ def main() -> None:
         "b3/p3_fft_snr_mean": b3["period3_fft_snr_mean"],
         "b4a/gtdb_test_ordinary_nll": b4a["ordinary_nll"],
         "b4a/gtdb_test_genome_macro_nll": b4a["genome_macro_nll"],
-        "b4b/gen_valid_acgt": b4b["generated"]["valid_acgt_fraction"],
-        "b4b/gen_gc_corr": b4b["generated"]["gc_corr_with_prompt"],
-        "b4b/gen_longest_orf_bp": b4b["generated"]["longest_orf_bp_mean"],
-        "b4b/gen_frame_stop_asym": b4b["generated"]["frame_stop_asymmetry"],
-        "b4b/gen_kmer3_jsd": b4b["generated"]["kmer3_jsd_bits"],
-        "b4b/gen_kmer6_jsd": b4b["generated"]["kmer6_jsd_bits"],
-        "b4b/gen_zlib_ratio": b4b["generated"]["zlib_compression_ratio"],
-        "b1/regulatory_queries": b1["queries"],
     }
+    if b4b is not None:
+        summary_metrics.update(
+            {
+                "b4b/gen_valid_acgt": b4b["generated"]["valid_acgt_fraction"],
+                "b4b/gen_gc_corr": b4b["generated"]["gc_corr_with_prompt"],
+                "b4b/gen_longest_orf_bp": b4b["generated"]["longest_orf_bp_mean"],
+                "b4b/gen_frame_stop_asym": b4b["generated"]["frame_stop_asymmetry"],
+                "b4b/gen_kmer3_jsd": b4b["generated"]["kmer3_jsd_bits"],
+                "b4b/gen_kmer6_jsd": b4b["generated"]["kmer6_jsd_bits"],
+                "b4b/gen_zlib_ratio": b4b["generated"]["zlib_compression_ratio"],
+            }
+        )
+    summary_metrics["b1/regulatory_queries"] = b1["queries"]
     if b5 is not None:
         summary_metrics.update(
             {

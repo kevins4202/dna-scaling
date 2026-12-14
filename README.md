@@ -3,8 +3,7 @@
 Controlled scaling, parameterization, and post-training study of `12L` and `24L` StripedHyena-2 prokaryotic DNA language models (`5.2M–102.5M` parameters, `50M–2B` tokens) on genome-disjoint GTDB v220 prokaryotes.
 
 - **Final Report:** [report/report.pdf](report/report.pdf) ([report/report.tex](report/report.tex))
-- **Poster & Paper Plans + All 21 Figures:** [poster_and_paper/](poster_and_paper/) ([poster-plan.md](poster_and_paper/poster-plan.md), [paper-plan.md](poster_and_paper/paper-plan.md), [figures/](poster_and_paper/figures/))
-- **Original Proposal:** [proposal.pdf](proposal.pdf) ([proposal/main.tex](proposal/main.tex))
+- **Paper Figures:** [report/figures/](report/figures/)
 
 ---
 
@@ -12,14 +11,12 @@ Controlled scaling, parameterization, and post-training study of `12L` and `24L`
 
 ```text
 .
-├── configs/           # YAML configs for all pretraining, benchmark, and post-training runs
+├── configs/           # YAML configs for pretraining, benchmark, and post-training runs
 ├── manifests/         # Frozen GTDB dataset manifest (gtdb-100m-v1)
-├── poster_and_paper/  # Poster/paper plans and all 21 bare-bones 250-DPI figures
-├── proposal/          # Original CIS 6200 project proposal
-├── report/            # Self-contained ICLR 2027 LaTeX report + compiled report.pdf
+├── report/            # Self-contained ICLR 2027 LaTeX report, figures, and compiled report.pdf
 ├── reports/           # Verified compact JSON receipts & benchmark summaries for all studies
 ├── requirements/      # Python environment freeze (allegro-pip.txt, allegro-environment.json)
-├── scripts/           # All data prep, training, benchmarking, post-training, and analysis code
+├── scripts/           # Training, benchmarking, post-training, and analysis code
 ├── third_party/mup/   # Upstream Microsoft muP
 └── SAVANNA_COMMIT     # Pinned Savanna commit (7b819b8609ce0b29deff79358a294b59d8299d07)
 ```
@@ -28,20 +25,17 @@ Controlled scaling, parameterization, and post-training study of `12L` and `24L`
 
 ## Quick Reproduction (CPU-Only — Scaling Laws, Figures, & PDF)
 
-All verified JSON receipts are checked into [reports/](reports/), so you can reproduce every scaling-law fit, all 21 figures, and the compiled PDF without GPUs:
+All verified JSON receipts are checked into [reports/](reports/), so you can reproduce every scaling-law fit, all paper figures, and the compiled PDF without GPUs:
 
 ```bash
-# 1. Refit scaling laws (CompleteP 30-cell + vanilla muP 42-cell + biological regimes)
+# 1. Refit CompleteP scaling laws
 python scripts/analysis/completep_scaling_audit.py
-python scripts/analysis/refit_all_scaling_laws.py
 
-# 2. Regenerate all 21 figures into poster_and_paper/figures/
-python scripts/analysis/build_arch_diagram.py
-python scripts/analysis/build_poster_figures.py
+# 2. Regenerate all paper figures directly into report/figures/
 python scripts/analysis/build_paper_figures.py
 
-# 3. Rebuild report/report.pdf (copy updated figures into report/figures/ if modified)
-cd report && pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.tex
+# 3. Rebuild report/report.pdf
+cd report && pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.tex && pdflatex report.tex
 ```
 
 ---
@@ -139,19 +133,21 @@ python scripts/realism_distance_diag/prepare_data.py
 Run the unified 5-suite evaluator (strict `0.0` reload check + GTDB Test NLL + coding mutations + codon-position NLL + Kosuri expression + `3,072 bp` W1–W6 drift + 5-prefix causal exposure-bias test) across all 12 CompleteP `2B` checkpoints:
 
 ```bash
-# 12L CompleteP @ 2B (7 widths)
+# 12L CompleteP low-budget grid (25 checkpoints: 50M–1B x 5.2M–26.1M, zero-shot suites)
+python scripts/bench_completep/setup_12l_grid_zeroshot.py
+python scripts/bench_completep/dispatch.py bench-completep-12l-grid-zeroshot-v1 --gpus 0,1,2,3,4,5,6,7
+
+# 12L CompleteP @ 2B (7 widths, all 5 suites)
 python scripts/bench_completep/setup_12l_2b.py
 python scripts/bench_completep/dispatch.py bench-completep-12l-2b-v1 --gpus 0,1,2,3,4,5,6
 
-# 24L CompleteP @ 2B (5 widths)
+# 24L CompleteP @ 2B (5 widths, all 5 suites)
 python scripts/bench_completep/setup_24l_2b.py
 python scripts/bench_completep/dispatch.py bench-completep-24l-2b-v1 --gpus 0,1,2,3,4
 
 # External Evo2-7B (6.48B) frontier reference across all 5 suites (8-GPU sharded)
 bash scripts/bench_evo2_7b/launch_8gpu.sh
 ```
-
-Vanilla-$\mu$P and `24L` SP checkpoints use the corresponding runners in `scripts/regulatory_bench_full/`, `scripts/bio_bench_suite/`, `scripts/cos_bench_all/`, `scripts/cos_bench_2b_mid/`, `scripts/depth_24l_bench/`, `scripts/realism_distance_diag/`, and `scripts/bench_24l_mup_2b/`.
 
 ---
 
