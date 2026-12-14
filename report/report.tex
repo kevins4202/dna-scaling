@@ -165,7 +165,24 @@ constraints beyond the basic three-base reading-frame pattern.
 \end{figure}
 
 \subsection{Long-Range Exposure Bias and Post-Training Interventions}
-Widening 12L CompleteP by $20\times$ fails to stop $0\to 3.0\text{ kb}$ compositional drift (Fig.~\ref{fig:exposure}, left): \texttt{W6} GC drift on 12L CompleteP $102.5\text{M}$ ($0.0541$) remains well above natural DNA ($0.036$), and even Evo2-7B drifts from $0.0394$ (\texttt{W1}) to $0.0801$ (\texttt{W4}) and $0.0683$ (\texttt{W6}), likely compounded by its multi-domain OpenGenome2 training mix. Our 5-prefix causal intervention at \texttt{[2048:2560]} (Fig.~\ref{fig:exposure}, right) separates context forgetting from exposure bias. Conditioned on real DNA (\texttt{Real 2048}), 3-mer JSD stays near-natural across every scale ($0.88$--$1.01$ mbits on 12L CompleteP and $0.83$ mbits on Evo2-7B), whereas conditioning on the model's own generated prefix (\texttt{Gen 2048}) triggers a sharp jump across all models: $1.3\times$--$2.8\times$ on 12L CompleteP (reaching $0.89\to 2.46$ mbits at $102.5\text{M}$, worse than giving only $32\text{ bp}$ of real context) and still $1.8\times$ ($0.83\to 1.46$ mbits) on Evo2-7B.
+Increasing 12L CompleteP width by \(20\times\) does not eliminate compositional
+drift over the \(0\to 3.0\text{ kb}\) generation distance
+(Fig.~\ref{fig:exposure}, left). At 102.5M parameters, \texttt{W6} still has a
+GC drift of \(0.0541\), above the natural-DNA value of \(0.036\). Evo2-7B also
+shows substantial variation across windows: its drift is \(0.0394\) for
+\texttt{W1}, \(0.0801\) for \texttt{W4}, and \(0.0683\) for \texttt{W6}; its
+multi-domain OpenGenome2 training mix may contribute to this pattern.
+
+A five-prefix causal intervention at \texttt{[2048:2560]} helps distinguish
+context forgetting from exposure bias (Fig.~\ref{fig:exposure}, right). When
+conditioned on real DNA (\texttt{Real 2048}), 3-mer JSD remains close to
+natural levels across model scales: \(0.88\)--\(1.01\) mbits for 12L
+CompleteP and \(0.83\) mbits for Evo2-7B. In contrast, conditioning on each
+model's own generated prefix (\texttt{Gen 2048}) sharply increases JSD across
+all models. The increase is \(1.3\times\)--\(2.8\times\) for 12L CompleteP,
+reaching \(0.89\to 2.46\) mbits at 102.5M---worse than when given only
+\(32\text{ bp}\) of real context. For Evo2-7B, JSD increases \(1.8\times\),
+from \(0.83\) to \(1.46\) mbits.
 
 \begin{figure}[t]
     \centering
