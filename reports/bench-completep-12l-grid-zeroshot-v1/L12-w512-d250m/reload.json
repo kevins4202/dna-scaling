@@ -1,0 +1,15 @@
+{
+  "model_id": "L12-w512-d250m",
+  "layers": 12,
+  "width": 512,
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "802c68daba2171fb66d6da2887d25a36d032ba25ecd3d4471ff4a4d11100cc83",
+  "parameter_digest": "3ddbad8d2048432a155fbf538adfac71eb6badd553da236f4b32ab8612c2f94d",
+  "model_state_hashes": {
+    "checkpoints/gtdb-completep-p2-xfer-v1/L12-w512/L12-w512-lr5e-3/global_step7629/mp_rank_00_model_states.pt": "9bdb9269c645d9d2947082eb0efa0306fccafa051eeab42ff55882a3611ca610"
+  }
+}

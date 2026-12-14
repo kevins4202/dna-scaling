@@ -1,0 +1,15 @@
+{
+  "model_id": "L12-w320-d250m",
+  "layers": 12,
+  "width": 320,
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "802c68daba2171fb66d6da2887d25a36d032ba25ecd3d4471ff4a4d11100cc83",
+  "parameter_digest": "a20dbe02dedd20f1ab900a7216ec1811c4114c0cfdf19781638ad4f2be0c7bea",
+  "model_state_hashes": {
+    "checkpoints/gtdb-completep-12l-grid-v1/L12-w320/L12-w320-d250m/global_step7629/mp_rank_00_model_states.pt": "a770a4044bae1316c61e00aa8f37a6da43a069f5852101a6be1079e2ded18918"
+  }
+}

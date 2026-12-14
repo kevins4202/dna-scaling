@@ -1,0 +1,171 @@
+{
+  "study": "bench-completep-12l-grid-zeroshot-v1",
+  "host": "vivace",
+  "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "utc": "2026-12-14T17:32:06.599438+00:00",
+  "pid": 4126999,
+  "status": "ALL_MODELS_COMPLETE",
+  "models": {
+    "L12-w512-d50m": "VERIFIED_COMPLETE",
+    "L12-w512-d100m": "VERIFIED_COMPLETE",
+    "L12-w512-d250m": "VERIFIED_COMPLETE",
+    "L12-w512-d500m": "VERIFIED_COMPLETE",
+    "L12-w512-d1000m": "VERIFIED_COMPLETE",
+    "L12-w448-d50m": "VERIFIED_COMPLETE",
+    "L12-w448-d100m": "VERIFIED_COMPLETE",
+    "L12-w448-d250m": "VERIFIED_COMPLETE",
+    "L12-w448-d500m": "VERIFIED_COMPLETE",
+    "L12-w448-d1000m": "VERIFIED_COMPLETE",
+    "L12-w384-d50m": "VERIFIED_COMPLETE",
+    "L12-w384-d100m": "VERIFIED_COMPLETE",
+    "L12-w384-d250m": "VERIFIED_COMPLETE",
+    "L12-w384-d500m": "VERIFIED_COMPLETE",
+    "L12-w384-d1000m": "VERIFIED_COMPLETE",
+    "L12-w320-d50m": "VERIFIED_COMPLETE",
+    "L12-w320-d100m": "VERIFIED_COMPLETE",
+    "L12-w320-d250m": "VERIFIED_COMPLETE",
+    "L12-w320-d500m": "VERIFIED_COMPLETE",
+    "L12-w320-d1000m": "VERIFIED_COMPLETE",
+    "L12-w224-d50m": "VERIFIED_COMPLETE",
+    "L12-w224-d100m": "VERIFIED_COMPLETE",
+    "L12-w224-d250m": "VERIFIED_COMPLETE",
+    "L12-w224-d500m": "VERIFIED_COMPLETE",
+    "L12-w224-d1000m": "VERIFIED_COMPLETE"
+  },
+  "assignments": {
+    "L12-w512-d50m": {
+      "pid": 4127012,
+      "gpu": 0,
+      "started_utc": "2026-12-14T16:16:53.324081+00:00"
+    },
+    "L12-w512-d100m": {
+      "pid": 4127049,
+      "gpu": 1,
+      "started_utc": "2026-12-14T16:16:55.420918+00:00"
+    },
+    "L12-w512-d250m": {
+      "pid": 4127105,
+      "gpu": 2,
+      "started_utc": "2026-12-14T16:16:57.515978+00:00"
+    },
+    "L12-w512-d500m": {
+      "pid": 4127166,
+      "gpu": 3,
+      "started_utc": "2026-12-14T16:16:59.620867+00:00"
+    },
+    "L12-w512-d1000m": {
+      "pid": 4127249,
+      "gpu": 4,
+      "started_utc": "2026-12-14T16:17:01.726983+00:00"
+    },
+    "L12-w448-d50m": {
+      "pid": 4127319,
+      "gpu": 5,
+      "started_utc": "2026-12-14T16:17:03.831469+00:00"
+    },
+    "L12-w448-d100m": {
+      "pid": 4127411,
+      "gpu": 6,
+      "started_utc": "2026-12-14T16:17:05.929711+00:00"
+    },
+    "L12-w448-d250m": {
+      "pid": 4127686,
+      "gpu": 7,
+      "started_utc": "2026-12-14T16:17:08.045110+00:00"
+    },
+    "L12-w448-d500m": {
+      "pid": 4145446,
+      "gpu": 6,
+      "started_utc": "2026-12-14T16:39:57.138847+00:00"
+    },
+    "L12-w448-d1000m": {
+      "pid": 4145971,
+      "gpu": 5,
+      "started_utc": "2026-12-14T16:40:14.273985+00:00"
+    },
+    "L12-w384-d50m": {
+      "pid": 4146025,
+      "gpu": 7,
+      "started_utc": "2026-12-14T16:40:16.367530+00:00"
+    },
+    "L12-w384-d100m": {
+      "pid": 4148315,
+      "gpu": 0,
+      "started_utc": "2026-12-14T16:42:48.686258+00:00"
+    },
+    "L12-w384-d250m": {
+      "pid": 4148362,
+      "gpu": 1,
+      "started_utc": "2026-12-14T16:42:50.778026+00:00"
+    },
+    "L12-w384-d500m": {
+      "pid": 4148446,
+      "gpu": 3,
+      "started_utc": "2026-12-14T16:42:52.871038+00:00"
+    },
+    "L12-w384-d1000m": {
+      "pid": 4149496,
+      "gpu": 4,
+      "started_utc": "2026-12-14T16:43:09.991108+00:00"
+    },
+    "L12-w320-d50m": {
+      "pid": 4150987,
+      "gpu": 2,
+      "started_utc": "2026-12-14T16:44:57.223305+00:00"
+    },
+    "L12-w320-d100m": {
+      "pid": 4161628,
+      "gpu": 7,
+      "started_utc": "2026-12-14T17:00:00.496250+00:00"
+    },
+    "L12-w320-d250m": {
+      "pid": 4163872,
+      "gpu": 0,
+      "started_utc": "2026-12-14T17:02:32.804609+00:00"
+    },
+    "L12-w320-d500m": {
+      "pid": 4163916,
+      "gpu": 1,
+      "started_utc": "2026-12-14T17:02:34.896727+00:00"
+    },
+    "L12-w320-d1000m": {
+      "pid": 4163979,
+      "gpu": 3,
+      "started_utc": "2026-12-14T17:02:36.987238+00:00"
+    },
+    "L12-w224-d50m": {
+      "pid": 4165033,
+      "gpu": 2,
+      "started_utc": "2026-12-14T17:02:54.120887+00:00"
+    },
+    "L12-w224-d100m": {
+      "pid": 4165073,
+      "gpu": 4,
+      "started_utc": "2026-12-14T17:02:56.203224+00:00"
+    },
+    "L12-w224-d250m": {
+      "pid": 4165137,
+      "gpu": 6,
+      "started_utc": "2026-12-14T17:02:58.287321+00:00"
+    },
+    "L12-w224-d500m": {
+      "pid": 4166364,
+      "gpu": 5,
+      "started_utc": "2026-12-14T17:03:30.405067+00:00"
+    },
+    "L12-w224-d1000m": {
+      "pid": 4176815,
+      "gpu": 7,
+      "started_utc": "2026-12-14T17:16:48.503612+00:00"
+    }
+  }
+}

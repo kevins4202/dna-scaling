@@ -1,0 +1,33 @@
+{
+  "complete": true,
+  "model_id": "L12-w448-d50m",
+  "layers": 12,
+  "width": 448,
+  "parameters": 20080508,
+  "parameterization": "completep_alpha1_bucket1",
+  "schedule": "cosine",
+  "base_peak_lr": 0.005,
+  "training_targets": 49971200,
+  "checkpoint_step": 1525,
+  "strict_reload": true,
+  "validation_replay_max_difference": 0.0,
+  "parameters_unchanged": true,
+  "native_checkpoint_files_unchanged": true,
+  "manifest_sha256": "802c68daba2171fb66d6da2887d25a36d032ba25ecd3d4471ff4a4d11100cc83",
+  "elapsed_seconds": 1365.0388777256012,
+  "summary": {
+    "b2/auroc_syn3_vs_mis3": 0.4496917724609375,
+    "b2/auroc_syn3_vs_mis12": 0.4244537353515625,
+    "b2/auroc_syn3_vs_nonsense": 0.9675636291503906,
+    "b2/auroc_inframe3_vs_fs1_post_orf": 0.9878692626953125,
+    "b2/pos1_nll": 1.2659248708452402,
+    "b2/pos2_nll": 1.2877115516605158,
+    "b2/pos3_wobble_nll": 1.1702478816920299,
+    "b3/wobble_excess_nll": -0.106570329560848,
+    "b3/p3_excess_autocorr": 0.04922749011839863,
+    "b3/p3_fft_snr_mean": 17.633511432490135,
+    "b4a/gtdb_test_ordinary_nll": 1.2571870844245032,
+    "b4a/gtdb_test_genome_macro_nll": 1.257187084424503,
+    "b1/regulatory_queries": 31111
+  }
+}

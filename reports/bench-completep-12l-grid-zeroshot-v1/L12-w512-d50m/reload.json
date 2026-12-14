@@ -1,0 +1,15 @@
+{
+  "model_id": "L12-w512-d50m",
+  "layers": 12,
+  "width": 512,
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "802c68daba2171fb66d6da2887d25a36d032ba25ecd3d4471ff4a4d11100cc83",
+  "parameter_digest": "c90dd4a1c22f00bfd7e5ebfd1a66d69e7a138c049ee35e9bd65abecf713f1e13",
+  "model_state_hashes": {
+    "checkpoints/gtdb-completep-12l-grid-v1/L12-w512/L12-w512-d50m/global_step1525/mp_rank_00_model_states.pt": "5915002e5fda20a0455167741a5849e3811b798501c0ee5008691eb8ecaa52dc"
+  }
+}

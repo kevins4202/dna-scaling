@@ -1,0 +1,552 @@
+{
+  "L12-w224-d1000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.18183241988535848
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.5891831841577608
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.5117550628647919
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.2554825853511881
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.18351171110806694
+    }
+  },
+  "L12-w224-d100m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.084889230794917
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.37566859243860423
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.44298900499173827
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.23143288677751747
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.168394179169215
+    }
+  },
+  "L12-w224-d250m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.08826281378148
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.40319159351880673
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.42416418081290114
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.22530042840053272
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.1719452724597387
+    }
+  },
+  "L12-w224-d500m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.09393152950376418
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.4446860047567819
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4279186787691275
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24112817202898001
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.2284929040283807
+    }
+  },
+  "L12-w224-d50m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.03654247184246392
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.31577976351458953
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.47452440286613373
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.2614494032803795
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.27478184808980227
+    }
+  },
+  "L12-w320-d1000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.20124320693947273
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.6409881624729699
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.5611211182417402
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24968378009861195
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.2939285419992986
+    }
+  },
+  "L12-w320-d100m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.0518647832384886
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.4032481714350797
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.48375244362907144
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.26536412599379794
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.42608782684341534
+    }
+  },
+  "L12-w320-d250m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.07529585826685052
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.38384001676725366
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.3876050422645986
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.22589259423644031
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.036177748206207325
+    }
+  },
+  "L12-w320-d500m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.09304304337246437
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.45705725392299545
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.3368296255186938
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.23176903004462554
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.20161731653320827
+    }
+  },
+  "L12-w320-d50m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.05807289071870075
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.3817405115385463
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.40854185821521083
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24116074310568764
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.4589369794950937
+    }
+  },
+  "L12-w384-d1000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.3024380320284699
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.6446817909856178
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.47659895466199437
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.26699818183183316
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.47495891150785147
+    }
+  },
+  "L12-w384-d100m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.05252355647251382
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.3690860909382074
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.48667076473723053
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24401852958601783
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.2596773838904039
+    }
+  },
+  "L12-w384-d250m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.07580882295471249
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.41901494986887644
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4415004276693233
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.23559370416235204
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.36728406664519686
+    }
+  },
+  "L12-w384-d500m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.06980817075901603
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.4263872865091615
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4080192126642946
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24208065090689035
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.26425538010043426
+    }
+  },
+  "L12-w384-d50m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.025438995499302272
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.3046697665160491
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.43774188352882704
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.25530194679964086
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.1478508994527227
+    }
+  },
+  "L12-w448-d1000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.24581864073282686
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.5990635745255336
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.5911288285384794
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.2400741172792361
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.11116860092220389
+    }
+  },
+  "L12-w448-d100m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.04365181218473274
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.37342002116048634
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.40385843534575555
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.23950818868659687
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.24133021279156633
+    }
+  },
+  "L12-w448-d250m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.08053026480130418
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.4127532611774071
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.3766650743326872
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24394822160106916
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.2951681706973166
+    }
+  },
+  "L12-w448-d500m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.09306604288621054
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.44705067744304217
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.42440824195461435
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24969798170470472
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.4467585134136919
+    }
+  },
+  "L12-w448-d50m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.05780798133298975
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.32403243359497796
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4234926452014651
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.25164382492325665
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": 0.10015945592737802
+    }
+  },
+  "L12-w512-d1000m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.27579289628383286
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.6493280438647916
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.5607691888251318
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.2397335453538801
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.32319430702420965
+    }
+  },
+  "L12-w512-d100m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.06220687352494856
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.3952975384633807
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4017880118388713
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.21576583950341796
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": 0.010051760540904031
+    }
+  },
+  "L12-w512-d250m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.08070667264475971
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.40949264382125006
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4524838853613453
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.24192171489800537
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.04434565148917814
+    }
+  },
+  "L12-w512-d500m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.13722204633134125
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.5021119437964369
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4529640457093616
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.2795958672172357
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.2664294819813657
+    }
+  },
+  "L12-w512-d50m": {
+    "hossain3d": {
+      "n": 4350,
+      "spearman_rho": -0.05440447928297347
+    },
+    "kosuri_protein": {
+      "n": 11696,
+      "spearman_rho": 0.33422625482286367
+    },
+    "lafleur3a": {
+      "n": 5391,
+      "spearman_rho": -0.4295279340026782
+    },
+    "urtecho3c": {
+      "n": 10898,
+      "spearman_rho": -0.26379256229377246
+    },
+    "yuS3": {
+      "n": 1493,
+      "spearman_rho": -0.3372120394042631
+    }
+  }
+}

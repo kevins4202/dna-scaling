@@ -1,0 +1,15 @@
+{
+  "model_id": "L12-w224-d250m",
+  "layers": 12,
+  "width": 224,
+  "strict_module_reload": true,
+  "optimizer_updates_forbidden": true,
+  "validation_replay_windows": 8,
+  "max_window_nll_difference": 0.0,
+  "limit": 1e-06,
+  "manifest_sha256": "802c68daba2171fb66d6da2887d25a36d032ba25ecd3d4471ff4a4d11100cc83",
+  "parameter_digest": "4a8e4080194aced96751ecce82a76faec6ab7eed23a94ce2f79bf824c4789bf5",
+  "model_state_hashes": {
+    "checkpoints/gtdb-completep-p1-lr-v1/L12-w224/L12-w224-lr5e-3/global_step7629/mp_rank_00_model_states.pt": "2075733eab58a9b7e08bc721c785477abfb882c846e734314a20c47db76cea94"
+  }
+}
